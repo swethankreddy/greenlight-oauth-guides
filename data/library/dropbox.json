@@ -1,0 +1,443 @@
+{
+  "app_name": "Dropbox",
+  "company": "Dropbox, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Apps start self-serve in development mode for up to 50 users (and can link up to 500), but uncapped production access requires submitting for and passing Dropbox's internal production status review.",
+  "tiers": [
+    {
+      "text": "Pre-built components (Chooser, Saver, Embedder) operate within the user's web session and do not require direct API access or production approval.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "use_case": "File picking, saving, or embedding via pre-built UI components",
+      "scopes": "None (UI session-based)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Development mode allows self-serve access to read and write files within an App folder or Full Dropbox for up to 50 users (or up to 500 users if additional users are enabled), without upfront review.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Development, testing, internal tools, and limited demos (<50 users)",
+      "scopes": "account_info.read, files.metadata.read, files.metadata.write, files.content.read, files.content.write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Production status review is required to uncap users beyond 50 linked users for standard user and file scopes. Once 50 users link, you have 2 weeks to obtain approval before new user linking is frozen.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "AI agent reading and modifying user files for general production users",
+      "scopes": "account_info.read, files.metadata.read, files.metadata.write, files.content.read, files.content.write, sharing.read, sharing.write",
+      "access": "review required"
+    },
+    {
+      "text": "Business/team-level admin scopes (e.g. managing team members, sessions, and auditing) require admin-level permissions on team Dropbox accounts.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": true,
+      "use_case": "Team administration, team audit logging, and domain-wide team file management",
+      "scopes": "team_info, members, sessions, team_data, event_log",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "AI agent reading and modifying user files for general production users",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 2,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "Dropbox requires submitting an application for production status once approaching 50 users. Official docs state review occurs after linking 50 users (unless an early review exception is granted) and you have a 2-week window once 50 users link to get approved before user additions freeze. Review turnaround typically takes several business days to 2 weeks.",
+    "ev": [
+      "S2"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to the Dropbox Developer Console at https://www.dropbox.com/developers/apps and click 'Create app'.",
+  "steps": [
+    {
+      "text": "Sign in to Dropbox at https://www.dropbox.com/developers/apps using an organizational or dedicated owner account.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Log in to Dropbox App Console",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'Create app', choose 'Scoped access', select content access level ('App folder' or 'Full Dropbox'), and give your app a unique name adhering to branding guidelines.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Create application in App Console",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Configure redirect URIs on the Settings tab, and configure necessary scopes (e.g., account_info.read, files.metadata.read/write, files.content.read/write) on the Permissions tab, then click 'Save changes'.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth settings and scopes",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Retrieve App key and App secret from the Settings tab and implement OAuth 2.0 authorization code flow with PKCE or client secret.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth code flow",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "In the Settings tab under 'Development users', click 'Enable additional users' to allow external test users up to the 50-user threshold.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Enable development users",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "On the Branding tab, upload 64x64 and 256x256 app icons, set publisher name, description, website URL, and privacy policy URL.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Complete branding and privacy details",
+      "owner": "you",
+      "minutes": 25
+    },
+    {
+      "text": "Click 'Apply for production' in the App configuration section of the Settings tab, explain how your app uses API scopes, and request early review if you haven't linked 50 users yet.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Submit application for production status",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Wait for Dropbox platform review to assess and approve production status.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": true,
+      "title": "Wait for production approval",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Strict branding compliance: the app name cannot contain 'Dropbox', 'DBX', 'DB', or 'DfB', and cannot begin with 'drop'.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "App logo: must provide small (64x64) and large (256x256) icons that do not mimic Dropbox's logo.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public privacy policy URL, publisher name, description, and website URL configured on the Branding tab.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Adherence to least-privilege principles: requesting Full Dropbox requires justification over App folder access during production review.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "The 50-user freeze trap: Once an app in development mode links 50 users, you have exactly 2 weeks to apply for and receive production status approval. If not approved within 2 weeks, linking additional users is frozen.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Unlinking users does not unfreeze an app: once an app is frozen for missing the 2-week deadline at 50 users, the only remedy is to apply for and obtain production status.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Standard production review does not begin until 50 users are linked unless you explicitly provide justification under 'Request early review' on the production application form.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Once an app is approved for production status, you can no longer change its name in the console without submitting a request via developer support.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Switching access type between App folder and Full Dropbox cannot be done in settings; you must delete the app and create a new one.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "To connect test accounts beyond the app owner while in development mode, you must explicitly click 'Enable additional users' in the Developer Console.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft production review application justifications explaining API usage and why Full Dropbox access is needed.",
+    "Generate code for the OAuth 2.0 authorization URL and token exchange using PKCE or code flow.",
+    "Verify OAuth scopes against API endpoints used by the AI agent.",
+    "Track token expiry and generate refresh token request logic."
+  ],
+  "you_must": [
+    "Authenticate to dropbox.com to access the Developer Console and create the app.",
+    "Upload 64x64 and 256x256 app logos and host a public Privacy Policy URL.",
+    "Click 'Enable additional users' and manage early testing connections.",
+    "Submit the 'Apply for production' form and accept developer terms."
+  ],
+  "blockers": [
+    {
+      "text": "App is frozen from linking new users because it hit 50 linked users without obtaining production status within 2 weeks.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Submit the production status review form immediately with complete app branding and scope justifications; unlinking users will not unfreeze it."
+    },
+    {
+      "text": "App rejected during production review for brand guideline violations (e.g. app name includes 'Dropbox' or logo resembles Dropbox branding).",
+      "ev": [
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Rename your app on the Branding tab while still in development status, remove any references to 'Dropbox' or 'drop' in the name/icon, and resubmit."
+    },
+    {
+      "text": "App rejected for asking for Full Dropbox access when functionality only requires an App folder.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Provide explicit business justification in the production application explaining why the AI agent must read or index existing user files across the whole drive, or migrate to App folder access."
+    }
+  ],
+  "open_questions": [
+    "What is the exact turnaround time for 'Request early review' before hitting 50 users? (Check current Dropbox developer community forum threads or submit a support ticket to verify review latency).",
+    "Are there specific automated security scanning requirements or questionnaires introduced during the production review submission form beyond the standard branding and scope descriptions? (Inspect the live production application form in the developer console)."
+  ],
+  "slug": "dropbox",
+  "input": "Dropbox",
+  "generated_at": "2026-12-05T18:37:22.040Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://www.dropbox.com/developers/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+      "title": "OAuth | Dropbox API Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+      "title": "DBX Platform developer guide | Dropbox API Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11998,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/get-started/tutorial/app-console",
+      "title": "Developer Console | Dropbox API Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8427,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.activepieces.com/blog/dropbox-api-setup-guide-access-limits-and-errors",
+      "title": "Dropbox API Setup Guide: Access, Limits and Errors",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/branding-guide",
+      "title": "Developer branding guide | Dropbox API Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4485,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.hellosign.com/docs/guides/o-auth/overview",
+      "title": "OAuth Overview | Dropbox Sign Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4179,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://uppy.io/docs/dropbox/",
+      "title": "Dropbox | Uppy",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8259,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://prismatic.io/docs/components/dropbox/",
+      "title": "Dropbox Connector | Prismatic Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://dropbox.tech/developers/customizing-scopes-in-oauth-flow",
+      "title": "Customizing scopes in the OAuth app authorization flow - Dropbox",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5901,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.dropbox.com/developer-guide",
+      "title": "https://developers.dropbox.com/developer-guide",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.dropbox.com/developer-branding-guide",
+      "title": "https://developers.dropbox.com/developer-branding-guide",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.dropbox.com/login?cont=https%3A%2F%2Fwww.dropbox.com%2Fdevelopers%2Fapps",
+      "title": "Login or Sign Up",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 88,
+      "accessed_at": "2026-12-05T18:37:04.763Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://www.dropbox.com/developers/apps",
+      "final_url": "https://www.dropbox.com/login?cont=https%3A%2F%2Fwww.dropbox.com%2Fdevelopers%2Fapps",
+      "title": "Login or Sign Up",
+      "login_wall": true,
+      "observation": "Opened https://www.dropbox.com/developers/apps → landed on https://www.dropbox.com/login?… (“Login or Sign Up”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in or sign up for free | Dropbox | Products | Features | Support | Resources. Buttons/links: English (United States) | Continue with Apple | Continue with Microsoft | Continue.",
+      "shot": "dropbox-mxar7u46-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:36:44.217Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://www.dropbox.com/developers/apps/create",
+      "final_url": "https://www.dropbox.com/login?cont=https%3A%2F%2Fwww.dropbox.com%2Fdevelopers%2Fapps%2Fcreate",
+      "title": "Login or Sign Up",
+      "login_wall": true,
+      "observation": "Opened https://www.dropbox.com/developers/apps/create → landed on https://www.dropbox.com/login?… (“Login or Sign Up”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in or sign up for free | Dropbox | Products | Features | Support | Resources. Buttons/links: English (United States) | Continue with Apple | Continue with Microsoft | Continue.",
+      "shot": "dropbox-mxar8164-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:36:53.360Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

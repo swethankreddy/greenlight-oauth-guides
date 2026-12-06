@@ -1,0 +1,473 @@
+{
+  "app_name": "Zoom",
+  "company": "Zoom Video Communications, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Building an app for external Zoom users requires completing a multi-part functional, compliance, and security review including domain ownership verification and Technical Design Evidence submission before non-account users can connect.",
+  "tiers": [
+    {
+      "text": "Internal development and testing restricted exclusively to users within your own developer Zoom account without submission.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Internal testing and automation for own Zoom account",
+      "scopes": "General API scopes (e.g., user:read, meeting scopes)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Temporary external beta testing via a shareable authorization URL valid for 4 weeks (max 100 user-level or 10 account-level additions), requiring Zoom review team approval with SAST/DAST scan evidence and SSDLC policies.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Temporary external beta testing",
+      "scopes": "General API scopes",
+      "access": "review required"
+    },
+    {
+      "text": "Full production access enabling external Zoom users across other organizations to authenticate and allow your AI agent to read and act on their Zoom data.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4",
+        "S6",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Acting on external users' Zoom data in production",
+      "scopes": "User-managed or admin-managed Zoom API scopes (e.g., user:read:user, meeting/recording scopes)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Acting on external users' Zoom data in production",
+  "hands_on_min": 180,
+  "hands_on_max": 480,
+  "wait_min_days": 3,
+  "wait_max_days": 21,
+  "wait_basis": {
+    "text": "Zoom review response turnaround starts around 3 to 4 business days per iteration, but multiple review cycles are common because few apps pass review on their first attempt.",
+    "ev": [
+      "S3",
+      "S4",
+      "S9"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to the Zoom App Marketplace, navigate to Develop > Build an app, and select General app.",
+  "steps": [
+    {
+      "text": "Sign in to Zoom App Marketplace using an account with developer role permissions and click Develop > Build an app.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Create General app in Marketplace",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Choose 'User-managed' or 'Admin-managed' based on whether individual users or workspace admins will install your agent.",
+      "ev": [
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Select app management type",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Set OAuth redirect URLs, strict mode rules, and OAuth allow lists under the Basic Info tab, and copy development credentials.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth redirect settings and credentials",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Add the specific Zoom API scopes your agent needs, and write a concrete justification for each individual scope in Scope Description.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Select scopes and draft justification statements",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Install and test the app internally using the Local Test page to ensure tokens exchange and refresh flows function properly.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Test OAuth authorization and token refresh internally",
+      "owner": "agent",
+      "minutes": 45
+    },
+    {
+      "text": "Complete domain verification for all registered URLs (OAuth redirect, privacy policy, terms) via DNS TXT record, HTML file upload, or meta tag.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Verify app domains",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Fill in Technical Design Evidence detailing your app architecture, security controls, and data retention/OWASP protections.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Complete Technical Design Evidence documentation",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Fill in app listing details, provide functional test account credentials, ensure production client ID is in use, and submit the app for review.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Submit app for Marketplace review",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Wait for Zoom Marketplace Operations and Security teams to review usability, compliance, scopes, and security posture.",
+      "ev": [
+        "S3",
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Zoom Marketplace security and usability review",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Address feedback notes from reviewers in the app status panel, modify scopes or functionality as requested, and resubmit if needed.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Remediate review feedback",
+      "owner": "you",
+      "minutes": 60
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Zoom account with developer role permissions (Zoom account owner, admin, or assigned 'Zoom for developers' role).",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Domain ownership verification for redirect URLs, Privacy Policy URL, Terms of Use URL, and callback endpoints via DNS TXT, HTML file, or meta tag.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Live, accessible Privacy Policy and Terms of Use URLs.",
+      "ev": [
+        "S4",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Written justifications for every individual OAuth scope requested explaining why minimal privilege is maintained.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Technical Design documentation/evidence covering app architecture, security controls, and data handling against OWASP risks.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Working test account credentials populated with placeholder data so Zoom reviewers can test end-to-end integration flows.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Unpublished development apps can only be installed by users in the same Zoom organization/account as the developer.",
+      "ev": [
+        "S2",
+        "S8",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Production client ID and credentials differ from development client ID and must be active when submitting for review.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire after 1 hour (3600 seconds), and refresh tokens expire after 90 days; refresh requests must submit the latest refresh token.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Few apps pass Zoom Marketplace review on the first attempt, and reviewers may require removing unused or loosely justified scopes.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An optional authorization URL beta program exists for external testing before full publishing, but it requires submitting SAST/DAST scan evidence and SSDLC policies.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate OAuth authorization URLs with state parameters and exchange authorization codes for access and refresh tokens.",
+    "Handle automatic token refresh requests when access tokens expire after 1 hour.",
+    "Draft technical descriptions and scope justifications for each requested Zoom API method.",
+    "Verify endpoints and listen for OAuth redirects on pre-approved allow-listed URLs."
+  ],
+  "you_must": [
+    "Log in to Zoom App Marketplace with an admin or developer role to create the app.",
+    "Verify domain ownership on your DNS host or web server using TXT records, HTML files, or meta tags.",
+    "Provide live Privacy Policy and Terms of Service URLs.",
+    "Complete the Technical Design Evidence questionnaire regarding security and architecture.",
+    "Supply working test credentials for Zoom reviewers to validate functionality.",
+    "Acknowledge and resolve review notes in the developer portal during remediation."
+  ],
+  "blockers": [
+    {
+      "text": "Scope rejections due to unjustified, over-privileged, or unused OAuth scopes.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Audit scopes to request only least-privilege endpoints necessary for your agent and provide clear operational justifications for each."
+    },
+    {
+      "text": "Domain verification failure for redirect or legal URLs.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Ensure you have access to DNS records or server root directories to place TXT records or HTML verification files, or request manual approval from Zoom support."
+    },
+    {
+      "text": "Reviewers cannot log in or test the integration due to invalid credentials or missing test accounts.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Provide active test credentials populated with sample data and ensure your environment uses Production Client ID credentials for authorization."
+    }
+  ],
+  "open_questions": [
+    "What specific static application security testing (SAST) and dynamic scanning (DAST) requirements apply to full Marketplace publication versus the Authorization URL beta route?",
+    "Does Zoom mandate specific Deauthorization Event Webhook compliance validation during current automated/manual review passes?"
+  ],
+  "slug": "zoom",
+  "input": "Zoom",
+  "generated_at": "2026-12-05T19:46:02.618Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://marketplace.zoom.us/develop/create",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.zoom.us/docs/integrations/oauth/",
+      "title": "OAuth 2.0 - Integrations - Zoom Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.zoom.us/docs/integrations/create/",
+      "title": "Create an OAuth app - Integrations - Zoom Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9069,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+      "title": "App Review Process - Distribute - Zoom Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6829,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058021",
+      "title": "Zoom Security Review Process for Applications on App Marketplace",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7463,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.recall.ai/blog/explaining-the-zoom-app-submission-process",
+      "title": "Explaining the Zoom App Submission Process | Recall.ai Blog",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13564,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/",
+      "title": "Submit apps for review - Distribute - Zoom Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6035,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.activepieces.com/blog/zoom-api-authentication-and-rate-limits-for-developers",
+      "title": "Zoom API Authentication and Rate Limits for Developers",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.recall.ai/blog/how-can-i-allow-multiple-users-to-test-my-zoom-oauth-app-in-development-mode",
+      "title": "How can I allow multiple users to test my Zoom OAuth app in development mode? | Recall.ai Blog",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4346,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/",
+      "title": "Sharing Private and Beta Apps - Distribute - Zoom Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5492,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://devforum.zoom.us/t/how-hard-is-the-review-process-should-my-app-be-published-in-the-first-place/17952",
+      "title": "**How Hard Is The Review Process?** / should my app be published in the first place!?!?! - App Marketplace - Zoom Developer Forum",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3306,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.zoom.us/docs/distribute/guidelines-and-principles/",
+      "title": "https://developers.zoom.us/docs/distribute/guidelines-and-principles/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.zoom.us/docs/distribute/submit-apps-for-review/",
+      "title": "https://developers.zoom.us/docs/distribute/submit-apps-for-review/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://marketplace.zoom.us/develop/create",
+      "title": "App Marketplace",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 23,
+      "accessed_at": "2026-12-05T19:45:42.588Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://marketplace.zoom.us/develop/create",
+      "final_url": "https://marketplace.zoom.us/",
+      "title": "App Marketplace",
+      "login_wall": false,
+      "observation": "Opened https://marketplace.zoom.us/develop/create → landed on https://marketplace.zoom.us/ (“App Marketplace”). No sign-in wall; page content was readable. Headings: Cookie Preference Center | Manage Consent Preferences | Back Button Performance Cookies. Buttons/links: Sign In | View more | View more | View more | Do Not Sell My Personal Information | Cookies Settings | Accept All Cookies | Cookies Details‎.",
+      "shot": "zoom-mxato76x-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:45:26.892Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

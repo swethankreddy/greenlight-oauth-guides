@@ -1,0 +1,448 @@
+{
+  "app_name": "Shopify",
+  "company": "Shopify Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Multi-tenant public apps connecting arbitrary merchant stores require a mandatory Shopify App Store review and Protected Customer Data approval before general access.",
+  "tiers": [
+    {
+      "text": "Single-store custom apps installed directly via custom distribution require no Shopify App Store review, but only install on specific client stores.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": true,
+      "use_case": "Single-store custom integration",
+      "scopes": "read_products, write_products, read_orders, write_orders, etc.",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public multi-merchant apps accessing standard store data require full Shopify App Store review before public installation.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Multi-merchant app with standard product and catalog access",
+      "scopes": "read_products, write_products, read_inventory, write_inventory",
+      "access": "review required"
+    },
+    {
+      "text": "Public multi-merchant apps reading or acting on personal customer details require both App Store review and specific Protected Customer Data approval.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Multi-merchant AI agent reading orders and managing customer details",
+      "scopes": "read_customers, write_customers, read_orders, write_orders (with customer personal data)",
+      "access": "review required"
+    },
+    {
+      "text": "Specific platform capabilities such as Payment Gateway integrations require dedicated authorization and separate application approval processes.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Payment Gateway app",
+      "scopes": "Payments API scopes",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Multi-merchant AI agent reading orders and managing customer details",
+  "hands_on_min": 240,
+  "hands_on_max": 720,
+  "wait_min_days": 3,
+  "wait_max_days": 21,
+  "wait_basis": {
+    "text": "Developer reports cite fast approvals around 3 days while standard review cycles and back-and-forth iteration often span 1 to 3 weeks.",
+    "ev": [
+      "S7",
+      "S10"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign up for a Shopify Partner account at partners.shopify.com and create an app record in the Dev Dashboard.",
+  "steps": [
+    {
+      "text": "Register for a free Shopify Partner account and navigate to the Developer Dashboard.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Create Shopify Partner account",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Create an app to generate client ID and client secret, then configure app URLs and redirect URIs.",
+      "ev": [
+        "S2",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Register OAuth app and redirect URLs",
+      "owner": "agent",
+      "minutes": 20
+    },
+    {
+      "text": "Implement OAuth authorization code grant flow including HMAC-SHA256 signature validation and state parameter nonce verification.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth callback and token exchange",
+      "owner": "agent",
+      "minutes": 90
+    },
+    {
+      "text": "Implement mandatory compliance webhook endpoints and subscribe to them in the app configuration.",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Implement compliance webhooks",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Integrate Shopify App Pricing or Shopify Billing API for any paid SaaS plans, as off-platform billing is prohibited.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Implement Shopify Billing API",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Create a 1200x1200 icon, upload 1600x900 screenshots, record a 60-90 second demo screencast, provide an emergency contact, and set up your privacy policy URL.",
+      "ev": [
+        "S3",
+        "S10"
+      ],
+      "unsure": true,
+      "title": "Prepare App Store listing assets",
+      "owner": "you",
+      "minutes": 90
+    },
+    {
+      "text": "Apply for access to Protected Customer Data fields via the review page form if the agent accesses customer personal details.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Request Protected Customer Data approval",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Run automated checks on the review page, fix any highlighted errors, and submit the app for App Store review.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Submit app for review",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Wait for Shopify App Review team feedback or approval; monitor noreply@shopify.com.",
+      "ev": [
+        "S3",
+        "S7",
+        "S10"
+      ],
+      "unsure": true,
+      "title": "App review wait",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid Shopify Partner account is required to register and manage applications.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A public App URL and matching HTTPS redirect URI configured in Dev Dashboard or shopify.app.toml.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Subscription and active handling for mandatory compliance webhooks.",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A 1200x1200 px PNG/JPEG app icon and an emergency contact email and phone number.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Use of Shopify App Pricing or the Shopify Billing API for all app charges.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A screencast demo video URL and listing screenshots meeting dimension guidelines.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Apps created on or after April 1, 2026 must use expiring offline access tokens (valid for 3600 seconds) and rotate via refresh tokens (valid for 90 days).",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Only one new app can be in review at a time per organization, and existing published apps must have 10 or more paid installs before submitting another new app.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Protected customer data access must be requested and approved prior to review submission and cannot be requested while review is underway.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "OAuth install flow must initiate immediately without intermediate external login or registration screens.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Embedded apps must authenticate via session tokens / ID tokens rather than relying on third-party cookies or local storage.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Scaffold app project and configuration files using Shopify CLI",
+    "Generate authorization URLs and compute timing-safe HMAC-SHA256 signature verification code",
+    "Implement token exchange endpoints and refresh token rotation logic",
+    "Implement webhook listener endpoints for mandatory compliance topics",
+    "Draft technical descriptions and permission scopes for the App Store listing form"
+  ],
+  "you_must": [
+    "Create and log into the Shopify Partner organization",
+    "Record the app screencast demo video demonstrating install and core functionality",
+    "Provide and maintain developer emergency contact details (email and phone)",
+    "Provide legal business information and privacy policy URL",
+    "Complete the Protected Customer Data request justification questionnaire",
+    "Respond to App Review team communications and feedback"
+  ],
+  "blockers": [
+    {
+      "text": "Failing to implement or properly respond to mandatory compliance webhooks causes immediate review rejection.",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": true,
+      "fix": "Ensure all compliance webhook endpoints exist, validate Shopify HMAC signatures, and return HTTP 200 responses before submitting."
+    },
+    {
+      "text": "Another new app is already under review, or published apps in the organization lack 10 paid installs.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Wait for the pending app review to finalize, or withdraw it if pending initial reviewer assignment, and ensure existing apps meet paid install thresholds."
+    },
+    {
+      "text": "Repeatedly failing to resolve reviewer issues causes the app to be placed in a cooldown period.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Thoroughly test all reported issues in a fresh dev store and only resubmit when fully addressed."
+    }
+  ],
+  "open_questions": [
+    "Does Shopify currently require a mandatory one-time Partner account registration fee (e.g. $19 USD) or Stripe Identity verification before app submission? Check Partner account settings or submission billing screen to verify.",
+    "Will unlisted public distribution bypass public App Store discovery while still requiring full compliance review? Check the Partner Dashboard App Distribution configuration tab."
+  ],
+  "slug": "shopify",
+  "input": "Shopify",
+  "generated_at": "2026-12-05T16:15:54.325Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://partners.shopify.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+      "title": "https://shopify.dev/docs/apps/build/authentication-authorization",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13401,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+      "title": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13825,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+      "title": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7387,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
+      "title": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://shopify.dev/docs/apps/launch/app-store-review/about-app-reviews",
+      "title": "https://shopify.dev/docs/apps/launch/app-store-review/about-app-reviews",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.shopify.com/partners",
+      "title": "Build. Earn. Grow. – Become a Shopify Partner Today - Shopify",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3610,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.pub-lish.com/en/read/f244a7b4-f72c-4918-a1e1-000e65f1ffca",
+      "title": "Why Shopify keeps rejecting your app, and what actually gets it approved | PUBlish",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6464,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://marketplace-doc.webkul.com/zenith/configuration/shopify-custom-apps",
+      "title": "Shopify Custom Apps | Multivendor Marketplace For Shopify",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6127,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://accesstokengen.com/shopify-custom-app-vs-public-app",
+      "title": "Shopify Custom App vs Public App vs Private App (2026 Guide)",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7488,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://dev.to/amrita-labs/shopify-app-store-submission-14-things-i-wish-i-knew-before-my-first-submit-2oj6",
+      "title": "Shopify App Store Submission — 14 Things I Wish I Knew Before My First Submit - DEV Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5478,
+      "accessed_at": "2026-12-05T16:15:38.172Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://partners.shopify.com",
+      "final_url": "https://www.shopify.com/partners",
+      "title": "Build. Earn. Grow. – Become a Shopify Partner Today - Shopify",
+      "login_wall": false,
+      "observation": "Opened https://partners.shopify.com → landed on https://www.shopify.com/partners (“Build. Earn. Grow. – Become a Shopify Partner Today - Shopify”). No sign-in wall; page content was readable. Headings: SHOPIFY PARTNER PROGRAM | GET PAID | Build apps | Build stores | Build businesses | BUILD FOR MILLIONS OF MERCHANTS WORLDWIDE. Buttons/links: USA | English.",
+      "shot": "shopify-mxam5nsd-1",
+      "via": "local Chrome (headless)",
+      "at": "2026-12-05T16:15:04.622Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://partners.shopify.com/organizations",
+      "final_url": "https://accounts.shopify.com/lookup?rid=3d9e38fb-0c03-4268-a3ac-bd52234b094c&verify=1796487305-vnBs0PaGYRFu9poC6nCUE5Tu797i9hWCHHvmozQs0NI%3D",
+      "title": "Log in — Partners",
+      "login_wall": true,
+      "observation": "Opened https://partners.shopify.com/organizations → landed on https://accounts.shopify.com/lookup?rid=3d9e38fb-0c03-4268-a3ac-bd52234b094c&verify=1796487305-vnBs0PaGYRFu9poC6nCUE5Tu797i9hWCHHvmozQs0NI%3D (“Log in — Partners”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: You are offline | Log in | Continue to Partners. Buttons/links: Refresh | @. | Continue with email | Sign in with passkey.",
+      "shot": "shopify-mxam5rpn-2",
+      "via": "local Chrome (headless)",
+      "at": "2026-12-05T16:15:09.709Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  },
+  "human_review": {
+    "by": "spot-check against official docs (exact-quote match)",
+    "at": "2026-12-05",
+    "notes": [
+      "Confirmed on shopify.dev (submit app for review): you must provide an emergency contact “email and phone number”.",
+      "Not verified: review turnaround. No official SLA was found, so the wait range is labelled uncertain."
+    ]
+  }
+}

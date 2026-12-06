@@ -1,0 +1,401 @@
+{
+  "app_name": "Trello",
+  "company": "Atlassian",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Trello OAuth 2.0 (3LO) is completely self-serve with granular scopes and no mandatory app review or user caps for standalone agents.",
+  "tiers": [
+    {
+      "text": "Self-serve OAuth 2.0 3LO access allowing an external integration or agent to read and write boards, workspaces, and member profiles.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on boards, cards, and member data via standard external OAuth 2.0",
+      "scopes": "read:board:trello, write:board:trello, read:organization:trello, write:organization:trello, read:member:trello, write:member:trello, offline_access",
+      "access": "self-serve"
+    },
+    {
+      "text": "Submitting an official Power-Up to the public Trello directory requires signing a Joint Developer Agreement, submitting an application form, and undergoing a formal manual review.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Public listing in the Trello Power-Up Directory",
+      "scopes": "read:board:trello, write:board:trello (and optional Power-Up capabilities)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and act on boards, cards, and member data via standard external OAuth 2.0",
+  "hands_on_min": 20,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "External integrations using OAuth 2.0 3LO do not require app approval before real users can authenticate. Power-Up directory review takes 2+ weeks, but is only required for directory listings.",
+    "ev": [
+      "S2",
+      "S3",
+      "S5",
+      "S8",
+      "S9"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the Trello apps admin portal at https://trello.com/power-ups/admin with your Atlassian account to create your app container.",
+  "steps": [
+    {
+      "text": "Sign in to the developer portal at https://trello.com/power-ups/admin with your Atlassian account.",
+      "ev": [
+        "S1",
+        "S4",
+        "S5",
+        "A1",
+        "A2"
+      ],
+      "unsure": false,
+      "title": "Sign in to Trello Developer Portal",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Create a new app/Power-Up container under your workspace to manage OAuth settings.",
+      "ev": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Create new app container",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Navigate to the OAuth 2.0 tab, set Security Type to Confidential, specify your HTTPS redirect URI(s), and select the scopes your agent requires.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth 2.0 client",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Generate and securely store the Client ID and Client Secret.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Store OAuth credentials",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Implement OAuth 2.0 authorization code flow with PKCE (S256), requesting offline_access at https://auth.atlassian.com/authorize and exchanging codes at https://auth.atlassian.com/oauth/token.",
+      "ev": [
+        "S3",
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Implement PKCE auth flow",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "An active Atlassian/Trello account.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Pre-registered HTTPS redirect URIs (or localhost for local development) registered under the client configuration.",
+      "ev": [
+        "S1",
+        "S5",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Compliance with Trello data privacy and personal data/GDPR storage requirements if storing user data.",
+      "ev": [
+        "S2",
+        "S4",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A signed Joint Developer Agreement, support email, and privacy policy URL if submitting a Power-Up for public directory review.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Trello mandates PKCE (RFC 7636, S256 code challenge method) for authorization code grants even for confidential clients.",
+      "ev": [
+        "S3",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The offline_access scope is required in the authorization URL parameter to receive a refresh token, but it does not appear as a selectable checkbox in the UI config.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire after 1 hour (3600 seconds) and refresh tokens expire after 90 days with single-use refresh token rotation.",
+      "ev": [
+        "S3",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Power-Up OAuth 2.0 clients are restricted to a single workspace per token, but standalone non-Power-Up integrations do not have this restriction.",
+      "ev": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Client credentials grant types are not supported for Trello OAuth 2.0; only authorization_code and refresh_token 3LO flows are offered.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate PKCE code_verifier and code_challenge (S256).",
+    "Construct the authorization URL with required parameters and scopes.",
+    "Perform authorization code exchange and handle token refresh requests.",
+    "Make authenticated bearer-token HTTP calls to the Trello REST API."
+  ],
+  "you_must": [
+    "Log in to https://trello.com/power-ups/admin with your Atlassian credentials.",
+    "Create the app container and select Confidential client security type in the OAuth 2.0 tab.",
+    "Input your backend callback/redirect URLs.",
+    "Copy and secure the Client Secret in your backend environment."
+  ],
+  "blockers": [
+    {
+      "text": "Redirect blocked due to callback URL mismatch.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Ensure the redirect_uri query parameter matches the exact callback URL configured in the OAuth 2.0 tab in the admin portal."
+    },
+    {
+      "text": "Missing refresh token on code exchange.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Include offline_access in the space-separated scope parameter when redirecting users to https://auth.atlassian.com/authorize."
+    },
+    {
+      "text": "Refresh token invalidation error due to reuse.",
+      "ev": [
+        "S3",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Store the new refresh token returned with each refresh request, as refresh tokens rotate and can only be used once."
+    }
+  ],
+  "open_questions": [
+    "Whether Atlassian enforces any unannounced soft limits on the total number of connected external users before requiring an app assessment or listing review."
+  ],
+  "slug": "trello",
+  "input": "Trello",
+  "generated_at": "2026-12-05T18:20:37.143Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://trello.com/power-ups/admin",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/",
+      "title": "Authorization",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9720,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-getting-started/",
+      "title": "Getting Started with OAuth 2.0",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3197,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-is-now-available-for-trello/102691",
+      "title": "OAuth 2.0 3LO is now available for Trello - Trello - The Atlassian Developer Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5497,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-for-existing-apps/",
+      "title": "OAuth 2.0 For Existing Apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5341,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration/",
+      "title": "OAuth 2.0 Client Configuration",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5919,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.versa-networks.com/Security_Service_Edge_(SSE)/Configuration_from_Concerto/Service_Provider_Configuration_of_Cloud_Applications_for_API-Based_Data_Protection",
+      "title": "Service Provider Configuration of Cloud Applications for API-Based Data Protection - Versa Networks",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.atlassian.com/platform/forge/limits-app-developer/",
+      "title": "App and developer limits",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1464,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/power-ups/submitting-your-power-up/",
+      "title": "Submit Your Power-Up",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5834,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-confidential-client-usage/",
+      "title": "OAuth 2.0 Confidential Client Usage",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://hoop.dev/blog/the-simplest-way-to-make-oauth-trello-work-like-it-should",
+      "title": "The simplest way to make OAuth Trello work like it should",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4771,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-0/",
+      "title": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-0/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-0-client-configuration/",
+      "title": "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-0-client-configuration/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developer.atlassian.com/cloud/trello/power-ups/listing-your-power-up/",
+      "title": "https://developer.atlassian.com/cloud/trello/power-ups/listing-your-power-up/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:26.397Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://trello.com/power-ups/admin",
+      "final_url": "https://id.atlassian.com/login?application=trello&continue=https%3A%2F%2Ftrello.com%2Fauth%2Fatlassian%2Fcallback%3FreturnUrl%3D%252Fpower-ups%252Fadmin%26aaOnboarding%3D%26updateEmail%3D%26traceId%3D%26ssoVerified%3D%26createMember%3D%26jiraInviteLink%3D",
+      "title": "Log in to continue - Log in with Atlassian account",
+      "login_wall": true,
+      "observation": "Opened https://trello.com/power-ups/admin → landed on https://id.atlassian.com/login?… (“Log in to continue - Log in with Atlassian account”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in to continue. Buttons/links: Continue | Passkey | Google | Microsoft | Apple | Slack.",
+      "shot": "trello-mxaqmjic-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:20:10.928Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://trello.com/power-ups/admin/new",
+      "final_url": "https://id.atlassian.com/login?application=trello&continue=https%3A%2F%2Ftrello.com%2Fauth%2Fatlassian%2Fcallback%3FreturnUrl%3D%252Fpower-ups%252Fadmin%252Fnew%26aaOnboarding%3D%26updateEmail%3D%26traceId%3D%26ssoVerified%3D%26createMember%3D%26jiraInviteLink%3D",
+      "title": "Log in to continue - Log in with Atlassian account",
+      "login_wall": true,
+      "observation": "Opened https://trello.com/power-ups/admin/new → landed on https://id.atlassian.com/login?… (“Log in to continue - Log in with Atlassian account”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in to continue. Buttons/links: Continue | Passkey | Google | Microsoft | Apple | Slack.",
+      "shot": "trello-mxaqmpxt-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:20:19.679Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

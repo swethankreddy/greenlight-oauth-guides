@@ -1,0 +1,112 @@
+{
+  "portal_fields": [
+    {
+      "field": "Use OAuth",
+      "value": "true",
+      "note": "Tick 'Use OAuth' in Authentication settings"
+    },
+    {
+      "field": "Redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Redirect URLs must use secure HTTPS (TLS/SSL)."
+    },
+    {
+      "field": "App description",
+      "value": "{{YOUR_APP_NAME}} enables AI agent workflows to read and act on Intercom conversations, manage user and company contacts, and process tickets.",
+      "note": ""
+    },
+    {
+      "field": "Test credentials / setup instructions",
+      "value": "Test account credentials: username {{TEST_USERNAME}}, password {{TEST_PASSWORD}}. Setup instructions: Navigate to https://{{YOUR_DOMAIN}}/setup and follow onboarding steps.",
+      "note": "Provided so Intercom reviewers can access and test your external service."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "Read conversations",
+      "purpose": "Read conversations so the AI agent can parse context and messages",
+      "justification": "Required to retrieve incoming user messages and conversation history to understand the customer context and generate responses. The agent only reads messages necessary for conversation handling.",
+      "in_guide": true
+    },
+    {
+      "scope": "Write conversations",
+      "purpose": "Send replies and updates to conversations",
+      "justification": "Allows the AI agent to post automated replies and updates back into conversation threads. Without write access, the agent cannot take action on behalf of the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "Read and list users and companies",
+      "purpose": "Look up contact and company profiles associated with incoming conversations",
+      "justification": "Needed to query customer profile and company metadata linked to active inquiries. This provides the context necessary for the agent to resolve issues accurately.",
+      "in_guide": true
+    },
+    {
+      "scope": "Read and write users",
+      "purpose": "Manage and update user records during interactions",
+      "justification": "Enables the agent to update user attributes and details based on interaction outcomes. This keeps customer records synchronized across systems.",
+      "in_guide": true
+    },
+    {
+      "scope": "Read tickets",
+      "purpose": "Retrieve ticket details to monitor and assist with support requests",
+      "justification": "Allows the agent to read support ticket data to track issue progress and details. This ensures appropriate context when assisting with ticket workflows.",
+      "in_guide": true
+    },
+    {
+      "scope": "Write tickets",
+      "purpose": "Create and update support tickets",
+      "justification": "Required for the agent to create new tickets or modify statuses of existing tickets. This enables automated support resolution workflows directly in Intercom.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How does your app use the requested OAuth scopes?",
+      "draft": "Our application requests read and write permissions for conversations, tickets, and user/company contacts strictly to operate automated AI agent workflows. It ingests conversations and tickets to analyze customer requests, updates records, and posts replies directly to resolve inquiries."
+    },
+    {
+      "question": "How can reviewers access and test your application?",
+      "draft": "Reviewers can log in at https://{{YOUR_DOMAIN}} using test username {{TEST_USERNAME}} and password {{TEST_PASSWORD}}. Once logged in, reviewers can follow the onboarding prompt to initiate the Intercom OAuth authorization flow and verify conversation and ticket actions."
+    },
+    {
+      "question": "How does the app handle uninstallation and access revocation?",
+      "draft": "Users can revoke OAuth access at any time through Intercom's App settings or via our platform's settings dashboard. Upon receiving revocation or uninstall signals, all active sync operations cease immediately."
+    }
+  ],
+  "demo_video_script": [
+    "Show the OAuth installation initiation screen with client_id and state parameters clearly visible in the browser address bar.",
+    "Authorize the app and show redirection back to the service dashboard.",
+    "Demonstrate core app functionality: AI agent reading and responding to an Intercom conversation.",
+    "Demonstrate ticket and user/company contact interactions within the app.",
+    "Show complete OAuth uninstallation flow to demonstrate clean disconnection."
+  ],
+  "privacy_checklist": [
+    "Compliance with Intercom developer terms and platform guidelines",
+    "Clear disclosure of conversation and contact data handling and processing"
+  ],
+  "env": [
+    {
+      "name": "INTERCOM_CLIENT_ID",
+      "note": "OAuth Client ID from Developer Hub Authentication settings"
+    },
+    {
+      "name": "INTERCOM_CLIENT_SECRET",
+      "note": "OAuth Client Secret from Developer Hub Authentication settings"
+    },
+    {
+      "name": "INTERCOM_REDIRECT_URI",
+      "note": "Configured HTTPS callback URL matching Developer Hub"
+    }
+  ],
+  "caveats": [
+    "The guide lists 'Read and list users and companies' alongside 'Read and write users'; both are included as named in the headline tier requirements.",
+    "Intercom uses regional endpoints (US, EU, AU); Google sign-in fails if routed to the incorrect regional host. Ensure your implementation routes users to their specific regional host."
+  ],
+  "slug": "intercom",
+  "generated_at": "2026-12-05T19:20:10.867Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:19:48.351Z"
+}

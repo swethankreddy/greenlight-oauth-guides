@@ -1,0 +1,470 @@
+Create a token - Notion Docs
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+## Documentation Index
+Fetch the complete documentation index at: /llms.txt
+Use this file to discover all available pages before exploring further.
+-
+- Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
+TypeScript SDK
+JavaScript
+import { Client } from "@notionhq/client"
+const notion = new Client ({ notionVersion: "2026-12-01" })
+const response = await notion . oauth . token ({
+client_id: process . env . OAUTH_CLIENT_ID ,
+client_secret: process . env . OAUTH_CLIENT_SECRET ,
+grant_type: "authorization_code" ,
+code: "abc123-authorization-code" ,
+redirect_uri: "https://example.com/callback"
+})
+curl --request POST \
+--url https://api.notion.com/v1/oauth/token \
+--header &#x27;Authorization: Basic <encoded-value>&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &#x27;Notion-Version: <notion-version>&#x27; \
+--data &#x27;
+{
+"grant_type": "authorization_code",
+"code": "<string>",
+"redirect_uri": "<string>"
+}
+&#x27;
+import requests
+url = "https://api.notion.com/v1/oauth/token"
+payload = {
+"grant_type": "authorization_code",
+"code": "<string>",
+"redirect_uri": "<string>"
+}
+headers = {
+"Notion-Version": "<notion-version>",
+"Authorization": "Basic <encoded-value>",
+"Content-Type": "application/json"
+}
+response = requests.post(url, json=payload, headers=headers)
+print(response.text)
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, [
+CURLOPT_URL => "https://api.notion.com/v1/oauth/token",
+CURLOPT_RETURNTRANSFER => true,
+CURLOPT_ENCODING => "",
+CURLOPT_MAXREDIRS => 10,
+CURLOPT_TIMEOUT => 30,
+CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+CURLOPT_CUSTOMREQUEST => "POST",
+CURLOPT_POSTFIELDS => json_encode([
+&#x27;grant_type&#x27; => &#x27;authorization_code&#x27;,
+&#x27;code&#x27; => &#x27;<string>&#x27;,
+&#x27;redirect_uri&#x27; => &#x27;<string>&#x27;
+]),
+CURLOPT_HTTPHEADER => [
+"Authorization: Basic <encoded-value>",
+"Content-Type: application/json",
+"Notion-Version: <notion-version>"
+],
+]);
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+if ($err) {
+echo "cURL Error #:" . $err;
+} else {
+echo $response;
+}
+package main
+import (
+"fmt"
+"strings"
+"net/http"
+"io"
+)
+func main() {
+url := "https://api.notion.com/v1/oauth/token"
+payload := strings.NewReader("{\n \"grant_type\": \"authorization_code\",\n \"code\": \"<string>\",\n \"redirect_uri\": \"<string>\"\n}")
+req, _ := http.NewRequest("POST", url, payload)
+req.Header.Add("Notion-Version", "<notion-version>")
+req.Header.Add("Authorization", "Basic <encoded-value>")
+req.Header.Add("Content-Type", "application/json")
+res, _ := http.DefaultClient.Do(req)
+defer res.Body.Close()
+body, _ := io.ReadAll(res.Body)
+fmt.Println(string(body))
+}
+HttpResponse<String> response = Unirest.post("https://api.notion.com/v1/oauth/token")
+.header("Notion-Version", "<notion-version>")
+.header("Authorization", "Basic <encoded-value>")
+.header("Content-Type", "application/json")
+.body("{\n \"grant_type\": \"authorization_code\",\n \"code\": \"<string>\",\n \"redirect_uri\": \"<string>\"\n}")
+.asString();
+require &#x27;uri&#x27;
+require &#x27;net/http&#x27;
+url = URI("https://api.notion.com/v1/oauth/token")
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+request = Net::HTTP::Post.new(url)
+request["Notion-Version"] = &#x27;<notion-version>&#x27;
+request["Authorization"] = &#x27;Basic <encoded-value>&#x27;
+request["Content-Type"] = &#x27;application/json&#x27;
+request.body = "{\n \"grant_type\": \"authorization_code\",\n \"code\": \"<string>\",\n \"redirect_uri\": \"<string>\"\n}"
+response = http.request(request)
+puts response.read_body
+200
+400
+401
+403
+500
+{
+"access_token" : "&#x3C;string>" ,
+"token_type" : "bearer" ,
+"refresh_token" : "&#x3C;string>" ,
+"bot_id" : "3c90c3cc-0d44-4b50-8888-8dd25736052a" ,
+"workspace_icon" : "&#x3C;string>" ,
+"workspace_name" : "&#x3C;string>" ,
+"workspace_id" : "3c90c3cc-0d44-4b50-8888-8dd25736052a" ,
+"owner" : {
+"type" : "user" ,
+"user" : {
+"type" : "person" ,
+"person" : {
+"email" : "&#x3C;string>" ,
+"email_verified" : true
+},
+"name" : "&#x3C;string>" ,
+"avatar_url" : "&#x3C;string>" ,
+"id" : "&#x3C;string>" ,
+"object" : "user"
+}
+},
+"duplicated_template_id" : "3c90c3cc-0d44-4b50-8888-8dd25736052a"
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "invalid_request",
+"status": 400,
+"additional_data": {}
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "invalid_client",
+"status": 401,
+"additional_data": {}
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "test_env_error",
+"status": 403,
+"additional_data": {}
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "internal_server_error",
+"status": 500,
+"additional_data": {}
+}
+POST
+/
+v1
+/
+oauth
+/
+token
+Try it
+TypeScript SDK
+JavaScript
+import { Client } from "@notionhq/client"
+const notion = new Client ({ notionVersion: "2026-12-01" })
+const response = await notion . oauth . token ({
+client_id: process . env . OAUTH_CLIENT_ID ,
+client_secret: process . env . OAUTH_CLIENT_SECRET ,
+grant_type: "authorization_code" ,
+code: "abc123-authorization-code" ,
+redirect_uri: "https://example.com/callback"
+})
+curl --request POST \
+--url https://api.notion.com/v1/oauth/token \
+--header &#x27;Authorization: Basic <encoded-value>&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &#x27;Notion-Version: <notion-version>&#x27; \
+--data &#x27;
+{
+"grant_type": "authorization_code",
+"code": "<string>",
+"redirect_uri": "<string>"
+}
+&#x27;
+import requests
+url = "https://api.notion.com/v1/oauth/token"
+payload = {
+"grant_type": "authorization_code",
+"code": "<string>",
+"redirect_uri": "<string>"
+}
+headers = {
+"Notion-Version": "<notion-version>",
+"Authorization": "Basic <encoded-value>",
+"Content-Type": "application/json"
+}
+response = requests.post(url, json=payload, headers=headers)
+print(response.text)
+<?php
+$curl = curl_init();
+curl_setopt_array($curl, [
+CURLOPT_URL => "https://api.notion.com/v1/oauth/token",
+CURLOPT_RETURNTRANSFER => true,
+CURLOPT_ENCODING => "",
+CURLOPT_MAXREDIRS => 10,
+CURLOPT_TIMEOUT => 30,
+CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+CURLOPT_CUSTOMREQUEST => "POST",
+CURLOPT_POSTFIELDS => json_encode([
+&#x27;grant_type&#x27; => &#x27;authorization_code&#x27;,
+&#x27;code&#x27; => &#x27;<string>&#x27;,
+&#x27;redirect_uri&#x27; => &#x27;<string>&#x27;
+]),
+CURLOPT_HTTPHEADER => [
+"Authorization: Basic <encoded-value>",
+"Content-Type: application/json",
+"Notion-Version: <notion-version>"
+],
+]);
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+if ($err) {
+echo "cURL Error #:" . $err;
+} else {
+echo $response;
+}
+package main
+import (
+"fmt"
+"strings"
+"net/http"
+"io"
+)
+func main() {
+url := "https://api.notion.com/v1/oauth/token"
+payload := strings.NewReader("{\n \"grant_type\": \"authorization_code\",\n \"code\": \"<string>\",\n \"redirect_uri\": \"<string>\"\n}")
+req, _ := http.NewRequest("POST", url, payload)
+req.Header.Add("Notion-Version", "<notion-version>")
+req.Header.Add("Authorization", "Basic <encoded-value>")
+req.Header.Add("Content-Type", "application/json")
+res, _ := http.DefaultClient.Do(req)
+defer res.Body.Close()
+body, _ := io.ReadAll(res.Body)
+fmt.Println(string(body))
+}
+HttpResponse<String> response = Unirest.post("https://api.notion.com/v1/oauth/token")
+.header("Notion-Version", "<notion-version>")
+.header("Authorization", "Basic <encoded-value>")
+.header("Content-Type", "application/json")
+.body("{\n \"grant_type\": \"authorization_code\",\n \"code\": \"<string>\",\n \"redirect_uri\": \"<string>\"\n}")
+.asString();
+require &#x27;uri&#x27;
+require &#x27;net/http&#x27;
+url = URI("https://api.notion.com/v1/oauth/token")
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+request = Net::HTTP::Post.new(url)
+request["Notion-Version"] = &#x27;<notion-version>&#x27;
+request["Authorization"] = &#x27;Basic <encoded-value>&#x27;
+request["Content-Type"] = &#x27;application/json&#x27;
+request.body = "{\n \"grant_type\": \"authorization_code\",\n \"code\": \"<string>\",\n \"redirect_uri\": \"<string>\"\n}"
+response = http.request(request)
+puts response.read_body
+200
+400
+401
+403
+500
+{
+"access_token" : "&#x3C;string>" ,
+"token_type" : "bearer" ,
+"refresh_token" : "&#x3C;string>" ,
+"bot_id" : "3c90c3cc-0d44-4b50-8888-8dd25736052a" ,
+"workspace_icon" : "&#x3C;string>" ,
+"workspace_name" : "&#x3C;string>" ,
+"workspace_id" : "3c90c3cc-0d44-4b50-8888-8dd25736052a" ,
+"owner" : {
+"type" : "user" ,
+"user" : {
+"type" : "person" ,
+"person" : {
+"email" : "&#x3C;string>" ,
+"email_verified" : true
+},
+"name" : "&#x3C;string>" ,
+"avatar_url" : "&#x3C;string>" ,
+"id" : "&#x3C;string>" ,
+"object" : "user"
+}
+},
+"duplicated_template_id" : "3c90c3cc-0d44-4b50-8888-8dd25736052a"
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "invalid_request",
+"status": 400,
+"additional_data": {}
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "invalid_client",
+"status": 401,
+"additional_data": {}
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "test_env_error",
+"status": 403,
+"additional_data": {}
+}
+{
+"object": "error",
+"message": "<string>",
+"code": "internal_server_error",
+"status": 500,
+"additional_data": {}
+}
+For step-by-step instructions on how to use this endpoint to create a public connection, check out the Authorization guide .
+For step-by-step instructions on how to use this endpoint to rotate an internal connection’s API token, check out the token rotation guide .
+Redirect URI requirements for public connections The redirect_uri is a required field in the request body for this endpoint if:
+- the redirect_uri query parameter was set in the Authorization URL provided to users, or ;
+- there are more than one redirect_uri s included in the connection’s settings under OAuth Domain & URIs .
+In most cases, the redirect_uri field is required. This field is not allowed in the request body if:
+- there is one redirect_uri included in the connection’s settings under OAuth Domain & URIs , and the redirect_uri query parameter was not included in the Authorization URL.
+Learn more in the public connection section of the Authorization Guide . Note: Each Public API endpoint can return several possible error codes. To see a full description of each type of error code, see the Error codes section of the Status codes documentation.
+## Authorizations
+Authorization
+string
+header
+required
+Basic authentication header of the form Basic &#x3C;encoded-value> , where &#x3C;encoded-value> is the base64-encoded string username:password .
+## Headers
+Notion-Version
+enum<string>
+required
+The API version to use for this request. The latest version is 2026-12-01 .
+Available options : 2026-03-11 ,
+2026-12-01
+## Body
+application/json
+- Authorization code
+- Refresh token
+- Token exchange
+grant_type
+string
+required
+Allowed value: "authorization_code"
+code
+string
+required
+redirect_uri
+string
+external_account
+object
+Show child attributes
+## Response
+200
+application/json
+- Authorization code or refresh token
+- Token exchange
+access_token
+string
+required
+token_type
+string
+required
+Allowed value: "bearer"
+refresh_token
+string | null
+required
+bot_id
+string<uuid>
+required
+workspace_icon
+string | null
+required
+workspace_name
+string | null
+required
+workspace_id
+string<uuid>
+required
+owner
+User · object
+required
+- User
+- Workspace
+Show child attributes
+duplicated_template_id
+string<uuid> | null
+required
+{"docsConfig":{"theme":"aspen","$schema":"https://mintlify.com/docs.json","name":"Notion Docs","colors":{"primary":"#000","light":"#097fe8","dark":"#0075de"},"logo":{"light":"https://mintcdn.com/notion-demo/5YdhSbldE14t5Rna/logo/light.svg?fit=max\u0026auto=format\u0026n=5YdhSbldE14t5Rna\u0026q=85\u0026s=249f5693ad929397409bf9b51d6d539d","dark":"https://mintcdn.com/notion-demo/5YdhSbldE14t5Rna/logo/dark.svg?fit=max\u0026auto=format\u0026n=5YdhSbldE14t5Rna\u0026q=85\u0026s=a8404879d171debac543bb6c1482c909","href":"/"},"favicon":"https://mintcdn.com/notion-demo/LHm9qfrJYJOPRxs6/favicon.png?fit=max\u0026auto=format\u0026n=LHm9qfrJYJOPRxs6\u0026q=85\u0026s=0668f0b3334eef21f0cdc65b390d22d9","api":{"openapi":["openapi.json","openapi-undocumented.json","openapi-adminApi.json"]},"appearance":{"default":"system"},"background":{"color":{"light":"#ffffff","dark":"#0f0f0f"}},"navbar":{"links":[{"href":"https://www.notion.com/login","label":"Log in"}],"primary":{"type":"button","label":"Developer portal","href":"https://www.notion.so/developers"}},"footer":{"socials":{"x":"https://x.com/NotionDevs","slack":"https://join.slack.com/t/notiondevs/shared_invite/zt-3u9oid9q8-HLUBmMVWYK~g9HFo4U4raA"}},"seo":{"metatags":{"og:image":"/images/og-image.png"}},"fonts":{"family":"NotionInter"},"contextual":{"options":["copy","view","chatgpt","claude","perplexity","mcp","cursor","vscode"],"display":"header"},"interaction":{"drilldown":true},"styling":{"latex":false},"navigation":{"global":{"anchors":[]},"pages":[]}},"deployment":{"deploymentMetadataValue":{"subdomain":"notion-demo","hasAudioNarration":false,"actualSubdomain":"notion-demo","customDomains":["developers.notion.com"],"gitSource":{"type":"github","owner":"makenotion","repo":"notion-next","deployBranch":"main","contentDirectory":"src/server-publicApiDocs","isPrivate":true,"mountPath":"","label":"","_id":"6b10bc7d9ffae5051c4033d8"},"entitlements":{"AI_CHAT":{"status":"ENABLED"},"REMOVE_BRANDING":{"status":"ENABLED"},"CONTEXTUAL_FEEDBACK":{"status":"ENABLED"},"CODE_SNIPPET_FEEDBACK":{"status":"ENABLED"},"WEB_MCP":{"status":"ENABLED"},"NARRATION":{"status":"ENABLED"}},"buildId":"6b13d0822f4dc2a53bd5ce9e","clientVersion":"0.0.4453","searchFilterCounts":[{"language":"default","tag":"Endpoints","count":145},{"language":"default","tag":"API Reference","count":143},{"language":"default","tag":"Guides","count":80},{"language":"default","tag":"Admin API","count":68},{"language":"default","tag":"Webhook events","count":32},{"language":"default","tag":"Notion API","count":25},{"l

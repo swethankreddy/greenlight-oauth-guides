@@ -1,0 +1,426 @@
+{
+  "app_name": "Reddit",
+  "company": "Reddit, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 5,
+  "band": "partner-gated",
+  "one_liner": "Creating OAuth client credentials is fast, but commercial and AI agent use requires mandatory approval and enterprise licensing under Reddit's Responsible Builder Policy.",
+  "tiers": [
+    {
+      "text": "Personal automation and scripts using the password grant flow to manage only developer accounts.",
+      "ev": [
+        "S1",
+        "S2",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Personal scripts and bots",
+      "scopes": "identity, read, submit, privatemessages, history, vote, edit",
+      "access": "self-serve"
+    },
+    {
+      "text": "Web applications authenticating external users using the standard authorization code grant flow without commercial monetization or automated AI ingestion.",
+      "ev": [
+        "S1",
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": true,
+      "use_case": "Non-commercial third-party user authentication and interactions",
+      "scopes": "identity, read, submit, privatemessages, history, vote, edit, save",
+      "access": "review required"
+    },
+    {
+      "text": "Commercial SaaS, AI agent workflows, automated data ingestion, and model interaction acting on user accounts.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7",
+        "S9"
+      ],
+      "unsure": true,
+      "use_case": "Commercial AI agent reading and acting on behalf of users",
+      "scopes": "identity, read, submit, privatemessages, history, vote, edit",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Commercial AI agent reading and acting on behalf of users",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 14,
+  "wait_max_days": 60,
+  "wait_basis": {
+    "text": "Approval queues for Data API access under the Responsible Builder Policy and commercial licensing typically require 2 to 4 weeks or longer.",
+    "ev": [
+      "S7",
+      "S9"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to https://www.reddit.com/prefs/apps and register a web application to obtain client credentials.",
+  "steps": [
+    {
+      "text": "Sign in to Reddit and navigate to the application registration settings at reddit.com/prefs/apps.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Log in to developer preferences",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'create an app' or 'create another app' to open the app registration modal.",
+      "ev": [
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Create app definition",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Select the 'web app' type (do not choose 'script', as scripts only access your own account) and supply the app name, description, about URL, and redirect URI.",
+      "ev": [
+        "S1",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Configure web application settings",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Note the assigned client ID and client secret, and ensure client secrets are stored securely in backend configuration.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Save client credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Draft and configure the OAuth2 authorization URL targeting /api/v1/authorize with response_type=code, duration=permanent, state, and specific scopes.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Build OAuth authorization flow",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Format all outbound API calls with a descriptive User-Agent header following the mandatory syntax <platform>:<appid>:<version> (by /u/<username>).",
+      "ev": [
+        "S2",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure custom User-Agent headers",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Submit an API approval request under Reddit's Responsible Builder Policy and negotiate commercial licensing if offering a paid tool or AI workflow.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7",
+        "S9"
+      ],
+      "unsure": true,
+      "title": "Apply for API access and commercial approval",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Wait for Reddit Data API compliance review and contract approval before pointing production multi-user traffic to the API.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": true,
+      "title": "Wait for provider review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A live Reddit account with verified credentials to register applications at reddit.com/prefs/apps.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A compliant User-Agent header sent on all API calls matching the pattern <platform>:<appid>:<version> (by /u/<username>).",
+      "ev": [
+        "S2",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid public redirect URL and about URL pointing to your controlled domain.",
+      "ev": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Approval under Reddit's Responsible Builder Policy and compliance with Developer and Data API Terms for non-personal or commercial access.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7",
+        "S9"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Script apps only work for developer accounts using the password grant; you must use a 'web app' for external users.",
+      "ev": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire after 1 hour (3600 seconds); apps requiring long-term access must request duration=permanent to obtain a refresh token.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The free API rate limit is 100 queries per minute per client ID, and unauthenticated API endpoints return HTTP 403.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Commercial use and training or operating AI models on Reddit data are strictly restricted without explicit commercial agreements.",
+      "ev": [
+        "S3",
+        "S4",
+        "S9"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Developers are required to purge stored Reddit content within 48 hours when users delete it.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": true
+    }
+  ],
+  "agent_can": [
+    "Draft code for standard OAuth2 authorization redirection and token exchange.",
+    "Format HTTP requests with proper Basic Auth headers and required User-Agent formatting.",
+    "Handle refresh token exchange when access tokens expire after 1 hour."
+  ],
+  "you_must": [
+    "Log into Reddit preferences to manually register the app and accept platform agreements.",
+    "Submit business documentation and sign commercial licensing contracts if offering a monetized AI agent.",
+    "Safeguard the client secret and maintain compliance with data deletion rules."
+  ],
+  "blockers": [
+    {
+      "text": "Selecting 'script' instead of 'web app' during creation will prevent external users from authorizing your application.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Create a new app registration under reddit.com/prefs/apps and explicitly select 'web app'."
+    },
+    {
+      "text": "Unapproved commercial or AI agent access faces rate limits, revocation, or 403 blocks under the Responsible Builder Policy.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": true,
+      "fix": "Submit an official API review request to Reddit's developer intake for approval and negotiate commercial terms."
+    },
+    {
+      "text": "Missing or improperly formatted User-Agent headers will result in automatic request throttling or blocking.",
+      "ev": [
+        "S2",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Set your User-Agent header strictly to the format '<platform>:<app ID>:<version string> (by /u/<reddit username>)'."
+    }
+  ],
+  "open_questions": [
+    "What is the exact URL and form structure for the current Responsible Builder Policy review submission?",
+    "Does Reddit grant commercial Data API exceptions for AI agent workflows without requiring an enterprise contract?"
+  ],
+  "slug": "reddit",
+  "input": "Reddit",
+  "generated_at": "2026-12-05T18:23:51.943Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://www.reddit.com/prefs/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://github.com/reddit-archive/reddit/wiki/OAuth2",
+      "title": "OAuth2 · reddit-archive/reddit Wiki · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:23:35.065Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example",
+      "title": "OAuth2 Quick Start Example · reddit-archive/reddit Wiki · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4877,
+      "accessed_at": "2026-12-05T18:23:35.065Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://redditinc.com/policies/developer-terms",
+      "title": "Developer Terms",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:23:35.065Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://redditinc.com/policies/data-api-terms",
+      "title": "Data API Terms",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:23:35.065Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://ads-api.reddit.com/docs/v3/guides/quick-start/create-dev-app",
+      "title": "Create a Developer Application | Reddit Ads API",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3526,
+      "accessed_at": "2026-12-05T18:23:35.065Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://stateful.com/blog/reddit-oauth",
+      "title": "Reddit OAuth: Let Users Sign into Your App With Reddit Login · Stateful",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:23:35.065Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://data365.co/blog/reddit-oauth-api-documentation",
+      "title": "Reddit OAuth API Documentation: top 10 Things You Need to Know | Data365.co",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:23:35.065Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/reddit-archive/reddit/wiki/oauth2-quick-start-example",
+      "title": "OAuth2 Quick Start Example · reddit-archive/reddit Wiki · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4877,
+      "accessed_at": "2026-12-05T18:23:35.066Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://prowlo.com/blog/reddit-data-api",
+      "title": "Reddit Data API Terms & Commercial Use (2026): Rate Limits, Pricing, Approval",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:23:35.066Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.redditinc.com/policies/developer-terms",
+      "title": "https://www.redditinc.com/policies/developer-terms",
+      "ok": false,
+      "status": 0,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:23:35.066Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki",
+      "title": "https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki",
+      "ok": false,
+      "status": 403,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:23:35.066Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.reddit.com/login/?dest=https%3A%2F%2Fwww.reddit.com%2Fprefs%2Fapps",
+      "title": "Reddit",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 8,
+      "accessed_at": "2026-12-05T18:23:35.066Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://www.reddit.com/prefs/apps",
+      "final_url": "https://www.reddit.com/prefs/apps",
+      "title": "",
+      "login_wall": false,
+      "observation": "Opened https://www.reddit.com/prefs/apps → landed on https://www.reddit.com/prefs/apps (“”). No sign-in wall; page content was readable.",
+      "shot": "reddit-mxaqqlrt-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:23:23.780Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "app_name": "Intercom",
+  "company": "Intercom, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Private internal workspace apps are self-serve via access tokens, but any public OAuth app letting external users connect Intercom requires mandatory manual app review and a video demonstration.",
+  "tiers": [
+    {
+      "text": "Private internal apps touching only your own paid Intercom workspace data can use Access Tokens without OAuth or review.",
+      "ev": [
+        "S1",
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Internal workspace automation (single-tenant)",
+      "scopes": "Internal Access Token",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public apps requiring external users to connect their Intercom workspaces via OAuth (for reading/writing conversations, contacts, tickets, and workspace data) require mandatory manual review and approval by Intercom, even if unlisted.",
+      "ev": [
+        "S1",
+        "S2",
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Multi-tenant AI agent reading and acting on user conversations and contacts",
+      "scopes": "Read conversations, Write conversations, Read and list users and companies, Read and write users, Read tickets, Write tickets",
+      "access": "review required"
+    },
+    {
+      "text": "Certain advanced enterprise capabilities such as managing custom partner terms or deeper Fin/platform distribution may require partner program agreements.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": true,
+      "use_case": "App store co-selling and negotiated partner revenue integrations",
+      "scopes": "App Partner Program terms",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Multi-tenant AI agent reading and acting on user conversations and contacts",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 7,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "Intercom's review banner states reviews take up to 7 business days, while third-party benchmarks note 7 to 14 business days.",
+    "ev": [
+      "S5",
+      "S9"
+    ],
+    "unsure": false
+  },
+  "next_step": "Sign up for a free developer workspace at https://developers.intercom.com and create a new app in Developer Hub.",
+  "steps": [
+    {
+      "text": "Sign up for a free development workspace on Intercom to access the Developer Hub.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Create Developer Workspace",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "In Developer Hub, create a new app associated with your development workspace.",
+      "ev": [
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Create Developer App",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Navigate to Authentication, tick 'Use OAuth', enter HTTPS redirect URLs, and select required permissions.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth Settings and Scopes",
+      "owner": "agent",
+      "minutes": 20
+    },
+    {
+      "text": "Implement regional authorization code endpoints (US, EU, or AU) and code-for-token exchange.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth Handshake",
+      "owner": "agent",
+      "minutes": 25
+    },
+    {
+      "text": "Record an end-to-end video showing OAuth installation with visible client_id and state params, core functionality, and OAuth uninstallation.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Record End-to-End Demo Video",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Complete the 'Submit for a review' form in Developer Hub with an app description, test credentials or setup instructions, and the demo video.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Submit App for Review",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for Intercom to conduct manual review; respond to any feedback via the Developer Hub Messenger conversation.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Intercom App Review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Redirect URLs must use secure HTTPS (TLS/SSL).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An end-to-end demo video showing OAuth install (with client_id and state visible), full app functionality, and uninstall.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Test account credentials or setup instructions provided in the submission description so Intercom can test functionality.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Adherence to developer terms, platform guidelines, and minimal scope justification.",
+      "ev": [
+        "S2",
+        "S4",
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Conversation access is strictly limited by the installing teammate: if an admin with restricted inbox permissions authorizes the app, the app receives 403 token_unauthorized on conversations outside their scope.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Intercom maintains separate regional authorization endpoints for US (app.intercom.com), EU (app.eu.intercom.com), and AU (app.au.intercom.com); Google sign-in fails outright if routed to the incorrect regional host.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Developer workspaces have operational limitations, including a 20-contact cap and US hosting only.",
+      "ev": [
+        "S4",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public apps must be reviewed even if you keep them unlisted (installed through your own site rather than the Intercom App Store).",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Requesting unnecessary or over-privileged scopes is the primary cause of rejection during Intercom review.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft OAuth redirect parameters and scope configurations matching API operations",
+    "Implement code exchange logic supporting US, EU, and AU regional endpoints",
+    "Prepare written submission descriptions and test steps for the review team"
+  ],
+  "you_must": [
+    "Sign up for the Intercom Developer Workspace and accept terms",
+    "Record the required end-to-end demo video showing OAuth flow and uninstall",
+    "Provide test credentials for Intercom reviewers and submit the form in Developer Hub",
+    "Handle any review questions sent via the Intercom Messenger in Developer Hub"
+  ],
+  "blockers": [
+    {
+      "text": "Over-privileged OAuth scopes requested without direct functional need in the app.",
+      "ev": [
+        "S2",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Remove any scopes not demonstrated in your video and core app logic before resubmitting."
+    },
+    {
+      "text": "Demo video missing OAuth parameters, uninstall flow, or full functionality demonstration.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Re-record the video ensuring the full URL showing client_id and state, feature execution, and uninstall are clearly visible."
+    },
+    {
+      "text": "Intercom reviewers cannot access your external service to test features.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Provide working test credentials and clear login instructions in the App Description field."
+    }
+  ],
+  "open_questions": [
+    "Whether OAuth access tokens expire or require periodic refresh tokens (documentation details token exchange but does not explicitly confirm token TTL).",
+    "Whether unlisted public apps have rate limits or user volume caps compared to listed App Store integrations."
+  ],
+  "slug": "intercom",
+  "input": "Intercom",
+  "generated_at": "2026-12-05T18:19:48.351Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.intercom.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "title": "Setting up OAuth | Intercom and Fin Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:29.775Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes",
+      "title": "OAuth Scopes | Intercom and Fin Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8108,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.intercom.com/",
+      "title": "Intercom Developers | Intercom and Fin Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2191,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.intercom.com/docs",
+      "title": "Overview | Intercom and Fin Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5537,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.platformappstores.com/categories/service-helpdesk-platforms/intercom-app-store",
+      "title": "Intercom App Store developer profile — PlatformAppStores",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6623,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.intercom.com/help/en/articles/9086429-create-a-developer-workspace-in-intercom",
+      "title": "Create a developer workspace in Intercom | Intercom Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2078,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://appreply.co/integrations/intercom",
+      "title": "Intercom integration for app store reviews | AppReply",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5555,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.obsidiansecurity.com/blog/oauth-scopes-permissions-security-best-practices",
+      "title": "OAuth Scopes: Permissions & Security Best Practices",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app",
+      "title": "App Review and Publishing | Intercom and Fin Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11180,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.intercom.com/docs/build-an-integration/publish/review-and-publishing",
+      "title": "https://developers.intercom.com/docs/build-an-integration/publish/review-and-publishing",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.intercom.com/docs/build-an-integration/publish/listing-your-app",
+      "title": "https://developers.intercom.com/docs/build-an-integration/publish/listing-your-app",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://bollardai.com/404.html",
+      "title": "Bollard AI — paused",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 165,
+      "accessed_at": "2026-12-05T18:19:29.776Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.intercom.com",
+      "final_url": "https://developers.intercom.com/",
+      "title": "Intercom Developers | Intercom and Fin Developer Platform",
+      "login_wall": false,
+      "observation": "Opened https://developers.intercom.com/ → landed on https://developers.intercom.com/ (“Intercom Developers | Intercom and Fin Developer Platform”). No sign-in wall; page content was readable. Headings: Intercom for Developers | Install Intercom | Build and list an app | Create a custom integration | Join the brands who build\non Intercom | Need help?. Buttons/links: Start building | See App Store | Join community.",
+      "shot": "intercom-mxaql6dl-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:19:07.421Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://app.intercom.com/a/apps/_/developer-hub",
+      "final_url": "https://app.intercom.com/admins/sign_in?redirect_url=https%3A%2F%2Fapp.intercom.com%2Fa%2Fapps%2F_%2Fdeveloper-hub",
+      "title": "Intercom Login",
+      "login_wall": true,
+      "observation": "Opened https://app.intercom.com/a/apps/_/developer-hub → landed on https://app.intercom.com/admins/sign_in?… (“Intercom Login”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in to your account. Buttons/links: 🇺🇸\nUnited States | Sign in with Google | Continue | Your Privacy Choices.",
+      "shot": "intercom-mxaqlelg-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:19:17.887Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

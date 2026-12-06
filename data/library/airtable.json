@@ -1,0 +1,422 @@
+{
+  "app_name": "Airtable",
+  "company": "Formagrid Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Airtable OAuth registration is completely self-serve with zero vendor review required, but mandatory PKCE and strict token rotation rules apply.",
+  "tiers": [
+    {
+      "text": "Self-serve access to standard scopes for reading and writing records, comments, base schemas, and user profile information across user-selected bases.",
+      "ev": [
+        "S1",
+        "S3",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Read and modify records, schema, and base data",
+      "scopes": "data.records:read, data.records:write, data.recordComments:read, data.recordComments:write, schema.bases:read, schema.bases:write, user.email:read",
+      "access": "self-serve"
+    },
+    {
+      "text": "Admin and enterprise-level scopes require authorization by an Enterprise workspace or admin account, though no distinct OAuth vendor app review is documented.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": true,
+      "use_case": "Enterprise org and audit management",
+      "scopes": "enterprise.*",
+      "access": "self-serve"
+    }
+  ],
+  "headline_tier": "Read and modify records, schema, and base data",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "No vendor review is required for standalone OAuth integrations; apps can be used by external users immediately upon registration.",
+    "ev": [
+      "S7"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to Airtable and navigate to the Developer Hub at https://airtable.com/create/oauth to register your OAuth integration.",
+  "steps": [
+    {
+      "text": "Navigate to https://airtable.com/create/oauth or open Profile > Developer hub > OAuth integrations.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Open Airtable Developer Hub",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Click 'Register new OAuth integration', enter an integration name, and add your application's OAuth redirect URL.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Register OAuth integration and redirect URI",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Configure the required scopes (e.g. data.records:read, data.records:write, schema.bases:read) and enter support email, privacy policy URL, and terms of service URL.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Select scopes and metadata",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Generate a client secret in the developer console, copy both Client ID and Client Secret, and store them securely.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Generate and save client credentials",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Implement the OAuth 2.0 PKCE flow in your AI agent backend, generating code_verifier, code_challenge (S256), and state for the authorization and token requests.",
+      "ev": [
+        "S4",
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth PKCE flow",
+      "owner": "agent",
+      "minutes": 20
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid Airtable account with permissions to access the Developer Hub.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public Privacy Policy URL and Terms of Service URL configured in the integration settings before sharing with external users.",
+      "ev": [
+        "S6",
+        "S7"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "One or more valid OAuth redirect URLs configured in the developer portal.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Airtable OAuth 2.0 requires PKCE (code_challenge and code_challenge_method using S256 during authorization, and code_verifier on token exchange).",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Refresh tokens expire automatically after 60 days of inactivity.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Refresh tokens are single-use and rotate on every refresh; attempting to reuse a previously rotated refresh token will revoke the grant.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A single Airtable user can authorize the same integration a maximum of 20 times. Additional authorizations fail until an existing one is revoked.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "During authorization, users explicitly pick which bases or workspaces to grant access to; tokens cannot access bases the user omitted.",
+      "ev": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "API rate limits are 5 requests per second per base, shared across all tokens hitting that base.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Enterprise plan admins can restrict third-party integrations unless explicitly allowlisted.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate cryptographically secure PKCE code_verifier, code_challenge (S256), and state parameters",
+    "Construct the authorization URL with client ID, redirect URI, PKCE parameters, and requested scopes",
+    "Handle OAuth authorization code callbacks and exchange codes for access and refresh tokens",
+    "Persist and automatically rotate refresh tokens before the 60-day inactivity threshold",
+    "Execute REST API queries to inspect base schemas and read or write records on authorized bases"
+  ],
+  "you_must": [
+    "Sign in to your Airtable account and open the Developer Hub / OAuth creation page",
+    "Register the application name, redirect URI, and scopes in the developer portal",
+    "Generate and copy the client secret when it is displayed",
+    "Provide public URLs for your Privacy Policy and Terms of Service if sharing with third parties"
+  ],
+  "blockers": [
+    {
+      "text": "The user reaches the 20-authorization limit for your integration ('You have reached the maximum access authorizations for this integration').",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Instruct the user to navigate to Account > Integrations > Third-party integrations in Airtable and revoke obsolete authorizations, and ensure your agent refreshes existing tokens rather than initiating new OAuth flows."
+    },
+    {
+      "text": "Authorization fails or returns 502/bad request due to missing PKCE parameters.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Ensure your authorization request includes code_challenge and code_challenge_method=S256, and that code_verifier is passed during token exchange."
+    },
+    {
+      "text": "An Enterprise workspace admin has blocked unapproved third-party integrations.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Have the enterprise customer's workspace admin add your OAuth integration to their allowlist in the Admin Panel."
+    }
+  ],
+  "open_questions": [
+    "Does Airtable enforce any automated user-count threshold where privacy policy or terms of service URLs become hard-blocked if omitted? (Check current developer portal validation rules on https://airtable.com/create/oauth)."
+  ],
+  "slug": "airtable",
+  "input": "Airtable",
+  "generated_at": "2026-12-05T18:21:53.350Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://airtable.com/developers/web/api/introduction",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://support.airtable.com/articles/6811769763-third-party-integrations-via-oauth-overview",
+      "title": "Third-party integrations via OAuth overview | Airtable Help Center",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8267,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://apps.make.com/airtable",
+      "title": "Airtable - Apps Documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4234,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.klavis.ai/docs/knowledge-base/oauth_app/airtable",
+      "title": "Setting Up Airtable OAuth App - Klavis AI",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://community.retool.com/t/how-to-connect-to-airtable-via-oauth/39187",
+      "title": "How to connect to AirTable via OAuth? - 💬 Queries and Resources - Retool Forum",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8864,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://dev.to/playfulprogramming/secure-airtable-integration-mastering-oauth-20-pkce-with-nodejs-22-and-angular-20-71a",
+      "title": "Secure Airtable Integration: Mastering OAuth 2.0 PKCE with Node.js 22 and Angular 20 - DEV Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://nango.dev/docs/api-integrations/airtable/how-to-register-your-own-airtable-api-oauth-app",
+      "title": "Set up Airtable with Nango - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://docs.appmixer.com/connector-configuration/airtable",
+      "title": "Airtable | Connector Configuration | Appmixer Docs Site",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5279,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/Airtable/oauth-example",
+      "title": "GitHub - Airtable/oauth-example: Example of integrating with Airtable via OAuth · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3578,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://voltagent.dev/actions-triggers-docs/triggers/airtable/",
+      "title": "Airtable Trigger | VoltAgent",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5006,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://apis.io/apis/airtable/airtable-fields-api/",
+      "title": "Airtable Fields API — OpenAPI & Docs | APIs.io",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13412,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://airtable.com/developers/web/api/oauth-reference",
+      "title": "Airtable Web API",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 36,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://airtable.com/developers/web/api/scopes",
+      "title": "Airtable Web API",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 36,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://airtable.com/developers/web/api/introduction",
+      "title": "Airtable Web API",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 36,
+      "accessed_at": "2026-12-05T18:21:38.450Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://airtable.com/developers/web/api/introduction",
+      "final_url": "https://airtable.com/developers/web/api/introduction",
+      "title": "Introduction - Airtable Web API",
+      "login_wall": false,
+      "observation": "Opened https://airtable.com/developers/web/api/introduction → landed on https://airtable.com/developers/web/api/introduction (“Introduction - Airtable Web API”). No sign-in wall; page content was readable. Headings: API Reference.",
+      "shot": "airtable-mxaqo2vz-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:21:22.933Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://airtable.com/create/oauth",
+      "final_url": "https://airtable.com/login?continue=%2Fcreate%2Foauth",
+      "title": "Sign in - Airtable",
+      "login_wall": true,
+      "observation": "Opened https://airtable.com/create/oauth → landed on https://airtable.com/login?continue=%2Fcreate%2Foauth (“Sign in - Airtable”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Welcome to Airtable. Buttons/links: Continue | Continue with Single Sign On | Continue with Google | Continue with Apple ID | Continue with ChatGPT | here.",
+      "shot": "airtable-mxaqo9up-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:21:31.753Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

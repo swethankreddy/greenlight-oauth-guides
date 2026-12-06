@@ -1,0 +1,112 @@
+{
+  "portal_fields": [
+    {
+      "field": "App type",
+      "value": "Business",
+      "note": ""
+    },
+    {
+      "field": "Valid OAuth Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Publicly accessible URL"
+    },
+    {
+      "field": "User Data Deletion Callback URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/data-deletion",
+      "note": "Publicly accessible URL"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "instagram_business_basic",
+      "purpose": "Read user profile and basic media info for external professional accounts.",
+      "justification": "Allows the AI agent to read the connected Instagram Professional profile and basic account details. This is necessary to identify the business account and verify account status before executing automated operations. Without this permission, the agent cannot access account context.",
+      "in_guide": true
+    },
+    {
+      "scope": "instagram_business_content_publish",
+      "purpose": "Publish posts and content to the connected professional account.",
+      "justification": "Enables the AI agent to publish content directly to the user's Instagram Professional feed on their behalf. The user designs and approves posts within the agent, which then runs the publishing container flow to post the media. Without this permission, the core publishing feature cannot function.",
+      "in_guide": true
+    },
+    {
+      "scope": "instagram_business_manage_comments",
+      "purpose": "Monitor and manage comments on user posts.",
+      "justification": "Allows the AI agent to read, reply to, and moderate incoming comments on the business's published posts. The agent uses this permission to assist with community moderation and automated customer responses. Without it, the agent cannot interact with or manage comments.",
+      "in_guide": true
+    },
+    {
+      "scope": "instagram_business_manage_messages",
+      "purpose": "Read and respond to direct messages sent to the professional account.",
+      "justification": "Enables the AI agent to receive incoming direct messages and reply to customer inquiries on behalf of the business. The agent provides automated customer assistance directly inside Instagram messaging. Without this scope, the agent cannot access or send direct messages.",
+      "in_guide": true
+    },
+    {
+      "scope": "instagram_manage_insights",
+      "purpose": "Retrieve metrics and performance data for published media and accounts.",
+      "justification": "Allows the AI agent to retrieve post metrics and account performance analytics. The agent processes this data to generate performance reports and strategic feedback for the user. Without this scope, the agent cannot access analytics data.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How does your app use each requested permission?",
+      "draft": "Our AI agent assists users with managing their Instagram Professional accounts. It uses instagram_business_basic to verify profile information, instagram_business_content_publish to schedule and publish approved posts, instagram_business_manage_comments to monitor and respond to comments, instagram_business_manage_messages to answer incoming customer direct messages, and instagram_manage_insights to summarize account performance metrics."
+    },
+    {
+      "question": "What type of accounts will connect to the app?",
+      "draft": "The app is strictly intended for users with Instagram Professional (Business or Creator) accounts. Personal accounts are unsupported."
+    },
+    {
+      "question": "How do you handle user data deletion requests?",
+      "draft": "Our application provides a configured User Data Deletion Callback URL in the Meta developer dashboard, enabling automated deletion handling whenever a user revokes access or requests removal."
+    }
+  ],
+  "demo_video_script": [
+    "Log into the application using provided test credentials.",
+    "Initiate Instagram authorization and show the consent screen displaying the requested permissions.",
+    "Demonstrate profile details loaded via instagram_business_basic.",
+    "Demonstrate creating and publishing a post to the feed via instagram_business_content_publish.",
+    "Demonstrate reading and replying to a post comment using instagram_business_manage_comments.",
+    "Demonstrate receiving and responding to a direct message via instagram_business_manage_messages.",
+    "Show the account analytics dashboard populating data via instagram_manage_insights."
+  ],
+  "privacy_checklist": [
+    "Must be publicly accessible via the configured Privacy Policy URL",
+    "Must specify handling of user data and retention policies for Instagram Professional account data",
+    "Must document procedures and automated callback handling for user data deletion requests"
+  ],
+  "env": [
+    {
+      "name": "INSTAGRAM_CLIENT_ID",
+      "note": "Meta App ID / Client ID"
+    },
+    {
+      "name": "INSTAGRAM_CLIENT_SECRET",
+      "note": "Meta App Secret"
+    },
+    {
+      "name": "INSTAGRAM_REDIRECT_URI",
+      "note": "OAuth redirect URL registered in the Meta App Dashboard"
+    }
+  ],
+  "caveats": [
+    "Access tiers, Advanced Access review requirements, and the 2-4 week review wait time are marked uncertain in the guide.",
+    "Meta Business Verification requirements and legal document requirements are marked uncertain.",
+    "Specific scope names depend on whether Instagram Login ('instagram_business_basic', 'instagram_business_content_publish') or Facebook Login ('instagram_basic', 'instagram_content_publish') is chosen; the kit assumes Instagram Login per the headline tier scopes.",
+    "Requirement for screencasts, test credentials, and exact review questions is marked uncertain in the guide.",
+    "60-day token expiration, 100-post daily limit, and the three-step container flow for publishing are based on uncertain guide statements."
+  ],
+  "slug": "instagram",
+  "generated_at": "2026-12-05T19:20:10.937Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:24:30.458Z"
+}

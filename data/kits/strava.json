@@ -1,0 +1,117 @@
+{
+  "portal_fields": [
+    {
+      "field": "Application Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Category",
+      "value": "{{CATEGORY}}",
+      "note": ""
+    },
+    {
+      "field": "Website",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Application Description",
+      "value": "{{APP_DESCRIPTION}}",
+      "note": ""
+    },
+    {
+      "field": "Authorization Callback Domain",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "e.g. localhost"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "http://localhost"
+  ],
+  "scopes": [
+    {
+      "scope": "read",
+      "purpose": "Read athlete public profile data.",
+      "justification": "Allows the application to read the athlete's public profile information to personalize user interactions and confirm account identity. Access is limited strictly to the authenticated athlete. Data is not shared with unauthorized third parties.",
+      "in_guide": true
+    },
+    {
+      "scope": "read_all",
+      "purpose": "Read athlete private profile data.",
+      "justification": "Required to access private profile fields for the athlete when necessary for account functionality. This data is only accessible to the authenticated athlete. It is stored securely and updated based on user account settings.",
+      "in_guide": true
+    },
+    {
+      "scope": "profile:read_all",
+      "purpose": "Read full profile details including private settings.",
+      "justification": "Enables the agent to retrieve full profile details required for user account verification and preferences. Data access is restricted to the specific athlete's session. The application maintains strict access controls on stored profile info.",
+      "in_guide": true
+    },
+    {
+      "scope": "profile:write",
+      "purpose": "Update athlete profile information.",
+      "justification": "Permits the agent to update user profile information as directed by the athlete. Updates only occur upon explicit user initiation. No profile data is altered without user consent.",
+      "in_guide": true
+    },
+    {
+      "scope": "activity:read",
+      "purpose": "Read public athlete activities.",
+      "justification": "Allows the agent to read public activity logs to summarize and report on the athlete's workouts. Activity records are synchronized strictly for the athlete's personal view. Stored records respect user privacy settings.",
+      "in_guide": true
+    },
+    {
+      "scope": "activity:read_all",
+      "purpose": "Read all athlete activities including private ones.",
+      "justification": "Enables the agent to view all user activities, including private entries, to present complete workout summaries. Access is restricted to the authenticated athlete. The application observes athlete deauthorizations and deletion requests.",
+      "in_guide": true
+    },
+    {
+      "scope": "activity:write",
+      "purpose": "Create and update athlete activities.",
+      "justification": "Allows the application to record or update athlete activities based on workouts performed. Changes are made only at the explicit request of the athlete. Data modifications are logged and verifiable by the user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "What is the purpose of your application and how does it use Strava data?",
+      "draft": "The application provides athlete activity tracking and profile management for connected users. It reads and writes user activities and profile data strictly to display and manage personal fitness records for the authenticated athlete."
+    },
+    {
+      "question": "How does your application store, retain, and delete Strava athlete data?",
+      "draft": "Strava athlete data is stored securely and mapped strictly to the individual user account. The application listens to Strava deauthorization and activity webhooks to promptly handle data revocations and ensure data deletion per Strava API policy."
+    },
+    {
+      "question": "How are athlete deauthorizations and data revocation handled?",
+      "draft": "Our backend implements Strava's required webhook subscriptions to receive immediate notifications when an athlete deauthorizes the application, at which point all associated user tokens and personal activity data are removed."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Specific details outlining Strava data handling",
+    "Clear disclosure on Strava data collection and retention practices",
+    "Procedures for Strava data deletion and handling deauthorization events",
+    "Compliance with the Strava API Agreement, API Policy, and Brand Guidelines (Connect with Strava and Powered by Strava branding)"
+  ],
+  "env": [
+    {
+      "name": "STRAVA_CLIENT_ID",
+      "note": "Client ID obtained from Strava API Settings"
+    },
+    {
+      "name": "STRAVA_CLIENT_SECRET",
+      "note": "Client Secret obtained from Strava API Settings"
+    }
+  ],
+  "caveats": [
+    "Review approval turnaround times are uncertain: reviews may take 2 days or suffer multi-month delays with no review SLA.",
+    "Strava developer reviews require manual capacity approval from Strava Developer Support to scale beyond 10 athletes up to 9,999 athletes.",
+    "Major risk of rejection: Strava's API policy strictly prohibits using API data in AI applications (prompts, embeddings, RAG, model training) or routing data through third-party intermediaries, which puts AI agent architectures at high risk."
+  ],
+  "slug": "strava",
+  "generated_at": "2026-12-05T19:20:40.418Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:25:27.261Z"
+}

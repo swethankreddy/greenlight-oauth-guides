@@ -1,0 +1,104 @@
+{
+  "portal_fields": [
+    {
+      "field": "Client Kind",
+      "value": "Confidential",
+      "note": ""
+    },
+    {
+      "field": "Identifier",
+      "value": "zdg-{{YOUR_APP_IDENTIFIER}}",
+      "note": "Must start with 'zdg-' and represent your product/business. Local client identifier must not use a generic placeholder name."
+    },
+    {
+      "field": "Client Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Must be completed even though marked optional in the portal."
+    },
+    {
+      "field": "Description",
+      "value": "AI agent reading and acting on external customer Zendesk tickets across multiple subdomains.",
+      "note": "Must be completed even though marked optional in the portal."
+    },
+    {
+      "field": "Company",
+      "value": "{{YOUR_COMPANY_NAME}}",
+      "note": "Must be completed even though marked optional in the portal."
+    },
+    {
+      "field": "Logo",
+      "value": "{{LOGO_URL}}",
+      "note": "Must be completed even though marked optional in the portal."
+    },
+    {
+      "field": "Redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must be completed even though marked optional in the portal."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "tickets:read",
+      "purpose": "Read customer tickets across external subdomains for the AI agent to process inquiries.",
+      "justification": "Our AI agent requires read access to customer Zendesk tickets to ingest support requests and determine appropriate actions. This is necessary to review incoming issues across connected client accounts. The agent only reads tickets needed to formulate automated assistance.",
+      "in_guide": true
+    },
+    {
+      "scope": "tickets:write",
+      "purpose": "Update and act on tickets by posting responses or performing ticket actions.",
+      "justification": "The AI agent needs write access to tickets to apply automated actions and post responses directly into customer Zendesk instances. Without write permissions, the agent cannot execute resolutions on behalf of the customer. Modifications are strictly confined to tickets handled by the agent.",
+      "in_guide": true
+    },
+    {
+      "scope": "users:read",
+      "purpose": "Read user profiles associated with tickets to personalize responses and manage context.",
+      "justification": "Access to read user profiles is required so the AI agent can associate ticket requests with the proper end-user context. This ensures support interactions are accurately addressed to the reporting user. The scope is used solely to fetch profile details relevant to active tickets.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Subdomain and Identifier Details",
+      "draft": "Requesting Global OAuth conversion for development account subdomain d3v-{{YOUR_DEV_SUBDOMAIN}} and client identifier zdg-{{YOUR_APP_IDENTIFIER}}."
+    },
+    {
+      "question": "Requested Scopes Justification",
+      "draft": "We request least-privilege access using tickets:read, tickets:write, and users:read. Our AI agent reads external customer tickets to process support requests, references relevant user context via users:read, and acts on tickets via tickets:write to resolve issues automatically."
+    },
+    {
+      "question": "Data Access and Usage Disclosure",
+      "draft": "The application accesses ticket content and user profile data solely to enable the AI agent to evaluate and respond to customer support inquiries across connected subdomains. Data is not shared with third parties or used for purposes outside automated ticket handling."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Disclose what Zendesk data the app accesses and the specific purpose for accessing it.",
+    "Public privacy policy URL for marketplace app submission."
+  ],
+  "env": [
+    {
+      "name": "ZENDESK_CLIENT_ID",
+      "note": "The unique identifier starting with 'zdg-'."
+    },
+    {
+      "name": "ZENDESK_CLIENT_SECRET",
+      "note": "The client secret copied immediately upon client creation."
+    },
+    {
+      "name": "ZENDESK_SUBDOMAIN",
+      "note": "The customer-specific Zendesk subdomain collected dynamically to construct authorization URLs."
+    }
+  ],
+  "caveats": [
+    "The requirement for a public privacy policy URL is marked [uncertain] in the guide and should be confirmed when submitting or listing the app.",
+    "The guide mentions 'Allowed scopes configured by Zendesk (e.g., tickets:read, tickets:write, users:read)'; exact granular scope naming and availability should be confirmed with Zendesk Marketplace Operations during review.",
+    "Once converted to a global OAuth client, local Admin Center editing access is lost; any scope modifications require contacting Zendesk Support."
+  ],
+  "slug": "zendesk",
+  "generated_at": "2026-12-05T19:20:52.859Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:19:54.203Z"
+}

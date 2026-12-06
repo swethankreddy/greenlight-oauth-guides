@@ -1,0 +1,197 @@
+---
+title: App Store requirements
+description: >-
+  Review a listing of all of the requirements that need to be met to be eligible
+  for the Shopify App Store.
+source_url:
+  html: >-
+    https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements
+  md: >-
+    https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements.md
+---
+
+# App Store requirements
+
+To qualify for the Shopify App Store, your app must meet the requirements listed below. Each requirement in this list helps your app meet our app quality standards. Some requirements are general and apply to all apps, and others apply to [specific categories of apps](#category-specific).
+
+These requirements are subject to change, as we're continuously making improvements to the Shopify App Store and developer platform. The App Excellence Team conducts [quality checks](https://shopify.dev/docs/apps/launch/app-store-review/app-quality-checks) regularly. Your app is expected to meet any new requirements that are added here. The Shopify App Review team can reject an app at their discretion if it doesn't meet the set standards.
+
+## 1. Policy
+
+All Shopify App Store apps must comply with the [Partner Program Agreement](https://www.shopify.com/ca/partners/terms). Partners should act in good faith and in the best interests of merchants and buyers. Partners should not intentionally circumvent critical platform functionality.
+
+#### 1.1 Build and operate within Shopify's platform
+
+Shopify requires apps to be secure, truthful, and privacy-safe, operating within—not around—Shopify’s core systems. Apps that circumvent core workflows or provide unapproved services (such as unauthorized payments, marketplaces, agency brokering, content copying, refunds, or lending) aren’t allowed.
+
+Show requirements
+
+1.1.1**Use session tokens for authentication.**
+
+Your embedded app must function properly without relying on third-party cookies or local storage, including when accessed in incognito mode on Chrome.
+
+1.1.2**Use Shopify checkout.**
+
+Shopify can't guarantee the safety or security of an order that's been placed through an offsite or third party checkout. Apps that bypass checkout or payment processing, or register any transactions through the Shopify API in connection with such activity, are prohibited.
+
+1.1.3**Direct merchants to the Shopify Theme Store.**
+
+Your app must not allow merchants to download themes. Themes can only be installed via the Shopify Theme Store.
+
+1.1.4**Use only factual information.**
+
+Your app and app listing should only include factual information. Apps that falsify data to deceive merchants or buyers, such as fake reviews or false purchase notifications, violate our [Partner Program Agreement](https://www.shopify.ca/partners/terms) and our [Acceptable Use Policy](https://www.shopify.com/legal/aup).
+
+1.1.5**Create unique apps.**
+
+App must not be identical to other apps you've published to the Shopify App Store. Learn more about duplicate apps in our [Partner Program Agreement](https://www.shopify.com/ca/partners/terms?shpxid=60115daf-A6B9-4F0C-0646-BDC042F9B0C8#part-c).
+
+1.1.6**Build single-merchant storefronts. Marketplaces should be sales channels.**
+
+Apps that allow merchants to turn their stores into classifieds-style marketplaces cannot be distributed through the Shopify App Store. If you are a marketplace platform aiming to connect to Shopify in order to list products on your marketplace, consider submitting as a [sales channel](https://shopify.dev/docs/apps/selling-strategies/channels).
+
+1.1.7**Always build Payment Gateway apps using the Payments API and after obtaining authorization.**
+
+Payment Gateway apps must be authorized through an [application process.](https://shopify.dev/apps/payments/getting-started#overview) They must be built using the [Payments API](https://shopify.dev/docs/api/admin-rest/2023-10/resources/payment).
+
+1.1.8**Build apps for Shopify POS only, not third-party systems.**
+
+Shopify is not currently accepting apps that connect to a POS system outside of Shopify. This applies to all apps that connect to a POS system outside of Shopify.
+
+1.1.9**Obtain explicit buyer consent before adding charges.**
+
+Apps can't automatically add or pre-select optional charges to a buyer's cart that increase the total checkout price. Apps can only add optional charges to carts or at checkout after displaying the additional cost in a manner that is clear to the buyer, and upon obtaining explicit buyer consent.
+
+1.1.10**Maintain the cheapest shipping option as default.**
+
+Apps can’t alter or re-order shipping options in a manner that increases the default shipping price. The cheapest shipping option must always be selected by default. This restriction doesn’t apply to non-shipping delivery methods, such as in-store pickup, local delivery, and pickup points.
+
+1.1.11**Offer browser extensions as optional features only.**
+
+Browser extensions are only permitted as an optional feature.
+
+1.1.12**Build web-based apps.**
+
+Your app must not require a desktop app to function.
+
+1.1.13**Duplicate only authorized product information.**
+
+Your app should only duplicate product information that the merchant has the proper permission to use: their own products, officially licensed or dropshipped products. Marketing claims like "import from any store in the world" or "copy the product information from any website", whether using your app or a Chrome extension, are not acceptable.
+
+1.1.14**Don't connect merchants to external agencies and developers.**
+
+Apps that connect merchants to agencies and freelancers cannot be distributed through the Shopify App Store.
+
+1.1.15**Process refunds only through the original payment processor.**
+
+Your app must not offer methods for processing refunds outside of the original payment processor. If your app issues store credits during a refund, it must use either [refundCreate](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate) or [returnProcess](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnProcess) to do so.
+
+1.1.16**Don't provide capital lending.**
+
+Apps that provide capital funding (including but not limited to loans, cash advances, and purchase of receivables) cannot be distributed through the Shopify App Store. These types of services are difficult to monitor on an ongoing basis, and in a manner that makes sure merchants are protected from unsound lending practices.
+
+#### 1.2 Bill through the Shopify Billing API or Shopify App Pricing
+
+Apps that use off-platform billing cannot be distributed through the Shopify App store, unless you've been notified otherwise by Shopify. Your app must use [Shopify App Pricing](https://shopify.dev/docs/apps/launch/billing/shopify-app-pricing) or the [Shopify Billing API](https://shopify.dev/docs/apps/launch/billing) for all app charges and be free of billing related errors.
+
+Show requirements
+
+1.2.1**Use Shopify App Pricing or the Shopify Billing API.**
+
+Apps that use off-platform billing cannot be distributed through the Shopify App store. Your app must use [Shopify App Pricing](https://shopify.dev/docs/apps/launch/billing/shopify-app-pricing) or the [Shopify Billing API](https://shopify.dev/docs/apps/billing) for any app charges.
+
+1.2.2**Implement Shopify App Pricing or the Shopify Billing API correctly.**
+
+If your app has any charges, it must correctly implement [Shopify App Pricing](https://shopify.dev/docs/apps/launch/billing/shopify-app-pricing) or the [Shopify Billing API](https://shopify.dev/docs/apps/billing) to ensure that it can accept, decline and [request approval for charges again on reinstall](https://shopify.dev/docs/apps/billing/subscriptions).
+
+1.2.3**Allow pricing plan changes.**
+
+Your app must allow merchants to upgrade and downgrade their pricing plan without having to contact your support team or having to reinstall the app. This includes ensuring that the charges are successfully processed in the application charge history page in the merchant admin.
+
+#### 1.3 Always use honest and transparent review practices
+
+Developers are expected to maintain honesty and integrity in their interactions with merchants, buyers, and the Shopify ecosystem. Reviews that are fake and/or incentivized are strictly prohibited. Developers violating these policies may face consequences such as the removal of reviews, demotion or delisting of your app, or termination of your Partner account.
+
+Show requirements
+
+1.3.1**Do not offer incentives for reviews.**
+
+Asking for reviews must be done so in neutral language. It is forbidden to offer incentives or withhold features in exchange for reviews, regardless of whether this occurs through the app or external channels.
+
+## 2. Functionality
+
+Apps must deliver on the features described in their app store listing. The core functionality must work properly and comply with the Shopify [Partner Program Agreement](https://www.shopify.com/ca/partners/terms) and [Acceptable Use Policy](https://www.shopify.com/legal/aup).
+
+#### 2.1 Create reliable and user-friendly apps
+
+Merchants should have a positive experience when using your app. Your app should be easy to use and free from errors that prevent your core functionality from working.
+
+Show requirements
+
+2.1.1**Build apps without critical errors to ensure review completion.**
+
+Your app must be free from user interface bugs, display issues, or error pages that fully prevent completion of the review. Web errors such as 404's, 500's, 300's, and etc are not acceptable.
+
+2.1.2**Build apps without even minor errors to ensure review completion.**
+
+Your app must be free from user interface bugs, display issues, or error pages that partially prevent completion of the review.
+
+2.1.3**Have a user interface (UI) that merchants can interact with.**
+
+All apps in the Shopify App Store must be operational through a UI regardless of how the app is launched.
+
+2.1.4**Synchronize data accurately.**
+
+If your app synchronizes data with Shopify, then it must ensure accurate and correct transfer of data between both platforms. This means ensuring that all synchronized data is consistent across the Shopify admin, your app, and any additional platforms your app depends on.
+
+#### 2.2 Use Shopify's APIs and platform tools
+
+Your app must use [Shopify's APIs](https://shopify.dev/docs/api) and integrate with platform tools like [Shopify App Bridge](https://shopify.dev/docs/api/app-bridge) to provide an embedded admin experience. Admin extensions must provide novel, feature-complete functionality without promotions or inappropriate modal launches.
+
+Show requirements
+
+2.2.1**Use Shopify APIs.**
+
+Your app must be configured to use [Shopify's API](https://shopify.dev/docs/admin-api) to ensure it best serves merchants. Apps that don't use or need any Shopify APIs are not permitted.
+
+2.2.2**Provide a consistent embedded experience.**
+
+Your app must provide a consistent embedded experience by ensuring that any off-platform features are integrated directly within the Shopify Admin.
+
+2.2.3**Use the latest version of Shopify App Bridge.**
+
+As of March 13th, 2024, all apps must use [the latest Shopify App Bridge](https://shopify.dev/docs/api/app-bridge-library#getting-started) by adding the `app-bridge.js` script tag before any other script tags. We recommend adding it to the
+
+2.2.4**Use the GraphQL Admin API.**
+
+As of April 1, 2025 all new public apps must be built exclusively with the [GraphQL Admin API](https://shopify.dev/docs/api/admin-graphql/latest). As of October 1, 2024 the [REST Admin API](https://shopify.dev/docs/api/admin-rest) is considered a legacy API and should no longer be used. For details and migration steps, visit the [migration guide](https://shopify.dev/docs/apps/build/graphql/migrate).
+
+2.2.5**Admin extensions must be feature-complete.**
+
+[Admin UI blocks, admin actions](https://shopify.dev/docs/apps/design-guidelines/app-structure#admin-ui-extensions), and [admin links](https://shopify.dev/docs/apps/build/admin/admin-links) must be feature-complete, and provide novel functionality or content.
+
+2.2.6**Don't display promotions or advertisements in admin extensions.**
+
+Don't use [admin UI blocks, admin actions](https://shopify.dev/docs/apps/design-guidelines/app-structure#admin-ui-extensions), or [admin links](https://shopify.dev/docs/apps/build/admin/admin-links/add-admin-links) to promote your app, promote related apps, or request reviews.
+
+2.2.7**Only launch Max modal with merchant interaction.**
+
+Max modal (formerly known as full screen mode) must not launch without a merchant interaction. [Max modal](https://shopify.dev/docs/apps/design-guidelines/app-structure#behavior) can't be launched from the app navigation menu.
+
+2.2.8**Sidekick app extensions must align with stated app functionality.**
+
+[Sidekick app extensions](https://shopify.dev/docs/apps/build/sidekick) must operate within the scope of your app’s core functionality. To ensure platform integrity and merchant transparency, your extension configuration, public [App Store listing](https://shopify.dev/docs/apps/launch/shopify-app-store/best-practices#app-store-listing-content), and actual runtime execution must be materially consistent. Tools, intents, and actions exposed to Sidekick must be a logical representation of what your app does for the merchant on its own surface.
+
+2.2.9**Don't display promotions, advertisements, or cross-sell other services in Sidekick app extensions.**
+
+Don't use [Sidekick app extensions](https://shopify.dev/docs/apps/build/sidekick) to promote your app, promote related apps, or request reviews.
+
+#### 2.3 Provide seamless and secure installation
+
+Apps can only be installed and initiated on Shopify services. Merchants expect a seamless experience when installing and uninstalling your application.
+
+Show requirements
+
+2.3.1**Initiate installation from a Shopify-owned surface.**
+
+Apps must be installed and initiated only on Shopify services. Your app must not request the manual entry of a myshopify.

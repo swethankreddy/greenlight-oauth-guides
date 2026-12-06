@@ -1,0 +1,327 @@
+{
+  "app_name": "Salesforce",
+  "company": "Salesforce, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Creating an OAuth app or External Client App is self-serve in your org, but distributing across enterprise customers requires navigating customer tenant API access blocks or undergoing Salesforce's mandatory ISV security review.",
+  "tiers": [
+    {
+      "text": "Self-serve direct integration: Build an External Client App (ECA) or legacy Connected App with standard API scopes; any user in an org without strict API blocks can authorize directly.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": true,
+      "use_case": "Direct multi-tenant OAuth connection without listing",
+      "scopes": "api, refresh_token, offline_access",
+      "access": "self-serve"
+    },
+    {
+      "text": "Managed distribution via AgentExchange / AppExchange: Packaging your External Client App into a 2GP managed package requires a formal ISV Product Security review before public listing and customer installation.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "Packaged managed app distribution on AgentExchange",
+      "scopes": "api, refresh_token, offline_access, custom packaging",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Packaged managed app distribution on AgentExchange",
+  "hands_on_min": 240,
+  "hands_on_max": 960,
+  "wait_min_days": 28,
+  "wait_max_days": 60,
+  "wait_basis": {
+    "text": "ISV Product Security review for AppExchange/AgentExchange solutions typically takes 4 to 8 weeks, requiring full security documentation, scanner reports, and test environments.",
+    "ev": [
+      "S1",
+      "S5"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign in to your Salesforce developer or partner org and create an External Client App configured with PKCE and Refresh Token Rotation.",
+  "steps": [
+    {
+      "text": "Sign up for a Salesforce Developer Edition org via developer.salesforce.com or log in to your existing org.",
+      "ev": [
+        "A1",
+        "A2"
+      ],
+      "unsure": true,
+      "title": "Access Salesforce Developer Environment",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to Setup and create a new External Client App (ECA) instead of a legacy Connected App, which is deprecated for new integrations.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": true,
+      "title": "Create External Client App",
+      "owner": "you",
+      "minutes": 25
+    },
+    {
+      "text": "Enable OAuth settings, set HTTPS callback URLs, configure PKCE, enable Refresh Token Rotation (RTR), and enforce a 30-day idle refresh token timeout.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": true,
+      "title": "Configure OAuth Security Controls",
+      "owner": "agent",
+      "minutes": 45
+    },
+    {
+      "text": "Run automated code analyzers and security vulnerability scans on your composite components, backend services, and package code.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Run Security Scans",
+      "owner": "agent",
+      "minutes": 90
+    },
+    {
+      "text": "Assemble data flow diagrams, false-positive explanations, and test org credentials in the Partner Console.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Compile Documentation and Test Credentials",
+      "owner": "you",
+      "minutes": 120
+    },
+    {
+      "text": "Submit the solution via the Partner Console Security Review Wizard and pay the applicable review fees.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Submit for Security Review",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Wait for Salesforce Product Security review testing and address any remediation requests.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": true,
+      "title": "Undergo Security Review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Mandatory OAuth technical security controls: PKCE on authorization flows, Refresh Token Rotation (RTR), and 30-day idle token timeouts.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Salesforce Code Analyzer reports and documentation explaining any scanner false positives.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Architecture and usage documentation, including data flow diagrams between Salesforce orgs and external endpoints.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Live test environment credentials (including API/OAuth access) for security team penetration testing.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Salesforce enterprise customers frequently enable API Access Control, which automatically blocks uninstalled, unmanaged 3rd-party OAuth apps until an administrator pre-authorizes or unblocks them.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "New Connected App creation is restricted/sunset in favor of External Client Apps (ECAs) compatible with 2GP packaging.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Solutions on AgentExchange typically undergo mandatory recurring security reviews once a year.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate code challenge and verifier parameters for OAuth PKCE flows",
+    "Implement Refresh Token Rotation storage and token rotation logic",
+    "Draft architecture descriptions and data flow documentation for the security submission"
+  ],
+  "you_must": [
+    "Sign in to the Salesforce Partner Console / Developer org",
+    "Provision test environments and input credentials in the Security Review Wizard",
+    "Submit payment for review fees if listing a commercial solution",
+    "Handle enterprise tenant whitelisting or customer-side admin approval requests"
+  ],
+  "blockers": [
+    {
+      "text": "Subscriber org throws OAUTH_APP_BLOCKED because the target organization enforces API Access Control against unmanaged third-party apps.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": true,
+      "fix": "Instruct the customer's Salesforce administrator to install the package or manually approve and unblock the app's Consumer Key in their API Access Control settings."
+    },
+    {
+      "text": "Failure to satisfy mandatory OAuth security controls like PKCE and Refresh Token Rotation.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": true,
+      "fix": "Refactor token persistence to rotate tokens on every refresh and implement PKCE verification handshakes."
+    }
+  ],
+  "open_questions": [
+    "Exact pricing schedule for initial ISV security review submission fees for new partners (can be verified in Partner Community Partner Console).",
+    "Whether direct unmanaged External Client App OAuth authorization will experience customer-side administrative blocking by default across non-enterprise Salesforce editions."
+  ],
+  "slug": "salesforce",
+  "input": "Salesforce",
+  "generated_at": "2026-12-05T18:18:55.904Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.salesforce.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://trailhead.salesforce.com/content/learn/modules/isv_security_review/isv_security_review_submit",
+      "title": "Guide to Submitting Your Solution for Security Review",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11036,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://aquiva.com/blog/external-client-apps-the-next-generation-of-app-interoperability",
+      "title": "Salesforce External Client Apps vs Connected Apps: A Deep Dive · Aquiva",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://aquiva.com/blog/mandatory-security-requirements-for-connected-apps-and-external-client-apps",
+      "title": "Mandatory Security Requirements for Connected Apps and External Client Apps Required by May 11, 2026 · Aquiva",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 9115,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.varonis.com/blog/oauth-salesforce-apps",
+      "title": "OAuth Connected Application Control : Lock Down Your Salesforce Environment Before Attackers Log In | Varonis",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 11171,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://360degreecloud.com/blog/appexchange-security-review-guidelines/",
+      "title": "8 Guidelines for Salesforce AppExchange Security Review",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_oauth_and_connected_apps.htm",
+      "title": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_oauth_and_connected_apps.htm",
+      "ok": false,
+      "status": 403,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.remoteaccess_oauth_flows.htm&type=5",
+      "title": "Salesforce Help",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 78,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.remoteaccess_oauth_tokens_scopes.htm&type=5",
+      "title": "Salesforce Help",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 78,
+      "accessed_at": "2026-12-05T18:18:39.939Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.salesforce.com",
+      "final_url": "https://developer.salesforce.com/",
+      "title": "Developer Portal | Salesforce Developers | Developer",
+      "login_wall": false,
+      "observation": "Opened https://developer.salesforce.com/ → landed on https://developer.salesforce.com/ (“Developer Portal | Salesforce Developers | Developer”). No sign-in wall; page content was readable. Headings: TDX 2027 registration is now open. | Get the latest developer news. | The Trailblazer Community is live in Slack. | Introducing AIforce in Action. | Get hands-on with the Pronto sample app. | Explore virtual events for developers.. Buttons/links: Cookies Details | Cookies Details | Cookies Details | Back ButtonCookie List | Filter Button | Clear | Apply | Cancel.",
+      "shot": "salesforce-mxaqk42t-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:18:17.860Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://login.salesforce.com",
+      "final_url": "https://login.salesforce.com/",
+      "title": "Log In with Email | Salesforce",
+      "login_wall": true,
+      "observation": "Opened https://login.salesforce.com/ → landed on https://login.salesforce.com/ (“Log In with Email | Salesforce”). A sign-in wall appeared; the agent stopped here (it never enters credentials).",
+      "shot": "salesforce-mxaqkajy-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:18:26.140Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Sign up for a Salesforce Developer Edition org via developer.salesforce.com or log in to y…”: Neither A1 nor A2 mentions signing up for a Developer Edition org via developer.salesforce.com. A2 only shows a generic login page with 'Try for Free', and A1 does not mention signing up for a Developer Edition org."
+    ]
+  }
+}

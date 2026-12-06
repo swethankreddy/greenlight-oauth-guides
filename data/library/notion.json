@@ -1,0 +1,462 @@
+{
+  "app_name": "Notion",
+  "company": "Notion Labs, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Notion OAuth apps can connect real external users immediately without waiting for review or hitting user caps; app review is only required if you choose to list on the Notion Marketplace.",
+  "tiers": [
+    {
+      "text": "Internal static connection token limited to one workspace and manual page sharing, created without an OAuth authorization flow.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Single-workspace internal scripts and automations",
+      "scopes": "Internal API token (Content capabilities: Read, Update, Insert; Comment capabilities: Read, Insert; User info)",
+      "access": "self-serve"
+    },
+    {
+      "text": "User-authorized OAuth integration installable in selected workspaces or any public workspace without approval or Marketplace listing.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "AI agent reading, writing, and interacting with user-selected Notion pages across external user workspaces",
+      "scopes": "OAuth capabilities configured via dashboard checkboxes (Content: Read, Update, Insert; Comments: Read, Insert; User info: with/without email)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public integration listed in the Notion Marketplace for public discovery and gallery promotion, subject to formal review.",
+      "ev": [
+        "S2",
+        "S7",
+        "A5",
+        "A6"
+      ],
+      "unsure": false,
+      "use_case": "Public listing on the Notion Marketplace / Connections Gallery",
+      "scopes": "Marketplace listing profile and public OAuth capabilities",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "AI agent reading, writing, and interacting with user-selected Notion pages across external user workspaces",
+  "hands_on_min": 20,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Zero wait time is required for real users to authorize your OAuth app. Notion documentation explicitly confirms that OAuth authorization can begin immediately once client credentials and redirect URIs are configured, and that Marketplace review is optional.",
+    "ev": [
+      "S1",
+      "S2",
+      "S7"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the Notion Developer portal, navigate to Developer connections, and create a new connection using the OAuth authentication method.",
+  "steps": [
+    {
+      "text": "Sign in to Notion and open Developer tools > Developer connections at https://app.notion.com/developers/connections (or via Developer portal links). Switch to the intended development workspace.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Log in and select development workspace",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Click 'New connection', give it a name, select 'OAuth' under Authentication method, select 'Any workspace' under 'Installable in', and enter your redirect URIs (HTTPS required, or http://localhost for testing). Click 'Create connection'.",
+      "ev": [
+        "S2",
+        "S3",
+        "A3",
+        "A4"
+      ],
+      "unsure": false,
+      "title": "Create OAuth connection",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Under the Configuration tab, check the required capability boxes for your agent (Content: Read/Update/Insert content; Comments: Read/Insert comments; User info: with or without email).",
+      "ev": [
+        "S1",
+        "S2",
+        "A5"
+      ],
+      "unsure": false,
+      "title": "Configure capabilities",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy the OAuth Client ID, OAuth Client Secret, and Authorization URL from the Configuration page and store them securely in environment variables.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Retrieve client credentials",
+      "owner": "agent",
+      "minutes": 2
+    },
+    {
+      "text": "Implement the authorization flow redirecting users to the Notion authorization URL with client_id, redirect_uri, response_type=code, and owner=user.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Build authorization redirect",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Implement the code exchange endpoint making a POST request to https://api.notion.com/v1/oauth/token with basic auth header and body containing grant_type='authorization_code', code, and redirect_uri to obtain access_token.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Implement token exchange",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Notion account with owner permissions on the development workspace where the connection is created.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid redirect URI that uses HTTPS (or http://localhost for local development), with no URL fragments, relative paths, wildcards, or public IP addresses.",
+      "ev": [
+        "S4",
+        "S8",
+        "A4",
+        "A5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If submitting for Marketplace listing (optional): company name, website, support email, icon, gallery images, tagline, description, installation URL, privacy policy URL, and terms of use URL.",
+      "ev": [
+        "S7",
+        "S8",
+        "A6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Installation scope ('Any workspace' vs 'Or select 1 or more workspaces') and the development workspace are permanently set at creation time and cannot be edited later.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Notion does not use runtime OAuth scope query strings during authorization. Permissions are determined strictly by checkbox capabilities set in the developer portal configuration.",
+      "ev": [
+        "S1",
+        "A5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Your agent can only access pages and databases that the authorizing user explicitly selects in Notion's OAuth page picker (or pages created via a duplicated template). Unshared workspace pages will return errors.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Each workspace user must authenticate independently; public OAuth tokens are bound to the individual authorizing user and do not grant access across other workspace members automatically.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "When exchanging authorization codes at /v1/oauth/token, the API expects an 'Authorization: Basic <base64(client_id:client_secret)>' header and a 'Notion-Version' header.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the application configuration metadata and redirect URL strings.",
+    "Generate code to construct the OAuth authorization URL with required parameters (client_id, redirect_uri, response_type=code, owner=user, state).",
+    "Implement the back-end /v1/oauth/token exchange handling the authorization code, Basic auth header, and payload.",
+    "Store retrieved access tokens, bot_id, workspace_id, and template IDs securely.",
+    "Execute authenticated REST API requests against pages shared with the connection."
+  ],
+  "you_must": [
+    "Sign in to the Notion Developer portal using your browser.",
+    "Select the appropriate development workspace and create the OAuth connection.",
+    "Configure capability checkboxes (Content, Comments, User permissions) in the Developer portal UI.",
+    "Copy the client secret from the Configuration tab into your application's secure environment manager."
+  ],
+  "blockers": [
+    {
+      "text": "Selecting 'Or select 1 or more workspaces' or an internal API token at creation locks the connection out of public access and Marketplace listing permanently.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Create a completely new connection under Developer connections and make sure to select OAuth and 'Any workspace'."
+    },
+    {
+      "text": "Attempting to query or modify pages that the authorizing user did not explicitly pick in the page picker results in API errors.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Guide the user to re-run the authorization flow or manually add the connection to specific pages in Notion via the page's 'Add connections' menu."
+    },
+    {
+      "text": "Submitting a redirect URI using plain HTTP for non-localhost endpoints will be rejected or auto-converted to HTTPS.",
+      "ev": [
+        "A4",
+        "A5"
+      ],
+      "unsure": false,
+      "fix": "Use an HTTPS URL or use http://localhost for local development."
+    }
+  ],
+  "open_questions": [
+    "Does Notion enforce any undisclosed global rate limits or concurrent connection caps on unlisted public OAuth apps connecting thousands of workspaces? (Developer can verify by consulting Notion support or developer community slack)."
+  ],
+  "slug": "notion",
+  "input": "Notion",
+  "generated_at": "2026-12-05T22:25:44.477Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://www.notion.so/profile/integrations",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "title": "Notion API authorization",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview.md",
+      "title": "Public integrations",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 7388,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "title": "OAuth integrations",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 5120,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.notion.com/reference/create-a-token",
+      "title": "Create a token - Notion Docs",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/rotate-internal-connection-tokens.md",
+      "title": "Rotate an internal connection's API token",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.obsidiansecurity.com/blog/oauth-scopes-permissions-security-best-practices",
+      "title": "OAuth Scopes: Permissions & Security Best Practices",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "title": "List your connection on the Notion Marketplace",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://norahsakal.com/blog/create-public-notion-integration/",
+      "title": "How to create a public Notion integration | AI Agents That Work",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": false,
+      "chars": 10302,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.apideck.com/apis/issue-tracking/notion/configuration",
+      "title": "Notion configuration - Apideck",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": false,
+      "chars": 2615,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+      "title": "Create a Notion OAuth integration for selected workspaces",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.notion.so/profile/integrations",
+      "title": "Notion",
+      "ok": false,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 20,
+      "accessed_at": "2026-12-05T22:25:25.657Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://www.notion.so/profile/integrations",
+      "final_url": "https://app.notion.com/login?redirectURL=%2Fprofile%2Fintegrations",
+      "title": "Notion - Log in",
+      "login_wall": true,
+      "observation": "Opened https://www.notion.so/profile/integrations → landed on https://app.notion.com/login?redirectURL=%2Fprofile%2Fintegrations (“Notion - Log in”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Your AI workspace. | Log in to your Notion account.",
+      "shot": "notion-mxazdcyk-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T22:24:58.847Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://www.notion.so/profile/integrations/new",
+      "final_url": "https://app.notion.com/login?redirectURL=%2Fprofile%2Fintegrations",
+      "title": "Notion - Log in",
+      "login_wall": true,
+      "observation": "Opened https://www.notion.so/profile/integrations/new → landed on https://app.notion.com/login?redirectURL=%2Fprofile%2Fintegrations (“Notion - Log in”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Your AI workspace. | Log in to your Notion account.",
+      "shot": "notion-mxazdj4t-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T22:25:06.846Z"
+    },
+    {
+      "url": "https://app.notion.com/developers/connections",
+      "final_url": "https://app.notion.com/developers/connections",
+      "title": "Developer connections",
+      "login_wall": false,
+      "observation": "Signed in. Integrations are now called \"Developer connections\" under Developer tools. \"New connection\" asks for a name, a development workspace (cannot be changed later) and an authentication method: API token or OAuth. Choosing OAuth adds \"Installable in\" (default: Any workspace) and Redirect URIs to the create form.",
+      "shot": "walk-notion-1",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A3"
+    },
+    {
+      "url": "https://app.notion.com/developers/connections",
+      "final_url": "https://app.notion.com/developers/connections",
+      "title": "New connection",
+      "login_wall": false,
+      "observation": "Typed redirect URIs into the create form. For http://example.com/callback the field only offered https://example.com/callback. For http://localhost:3000/callback it offered http://localhost:3000/callback unchanged, and the connection was created with that localhost redirect.",
+      "shot": "walk-notion-2",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A4"
+    },
+    {
+      "url": "https://app.notion.com/developers/connections",
+      "final_url": "https://app.notion.com/developers/connections/",
+      "title": "Greenlight Test",
+      "login_wall": false,
+      "observation": "After creating the OAuth connection: the configuration page shows Client ID, Client secret (hidden), an Authorization URL, installation scope, and capabilities chosen with checkboxes rather than scope strings. Marketplace listing shows \"Unpublished\" with a \"Publish to Marketplace\" link.",
+      "shot": "walk-notion-3",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A5"
+    },
+    {
+      "url": "https://app.notion.com/developers/connections/",
+      "final_url": "https://app.notion.com/profile/connections/form/new",
+      "title": "Edit connection listing",
+      "login_wall": false,
+      "observation": "Opened \"Publish to Marketplace\". It is a listing draft form with required fields, ending in \"Submit for review\". The walk did not submit.",
+      "shot": "walk-notion-4",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A6"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "7 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  },
+  "human_review": {
+    "by": "spot-check against official docs (exact-quote match)",
+    "at": "2026-12-06",
+    "notes": [
+      "Signed-in walk (2026-12-06, throwaway test account): created an OAuth connection with an http://localhost redirect, confirmed non-localhost http is turned into https, and opened the Marketplace listing form without submitting.",
+      "Spot-check of the current guide (2026-12-06), by exact quote from developers.notion.com: \"You are required to be a workspace owner to create a connection\"; \"Installation scope is set once, at creation time, and can't be changed afterward\"; the token exchange uses \"Authorization: Basic <encoded-value>\".",
+      "Earlier spot-check, still true on developers.notion.com: \"Marketplace submission or review is not required\" to start authorizing users."
+    ]
+  }
+}

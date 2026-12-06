@@ -1,0 +1,91 @@
+{
+  "portal_fields": [
+    {
+      "field": "Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Supported account types",
+      "value": "Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant)",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/callback",
+      "note": ""
+    },
+    {
+      "field": "Publisher domain",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "Cannot be *.onmicrosoft.com; must match the email domain used during CPP account verification or a DNS-verified custom domain on the tenant."
+    },
+    {
+      "field": "Partner One ID",
+      "value": "{{PARTNER_ONE_ID}}",
+      "note": "From your verified Microsoft AI Cloud Partner Program Partner Global Account (PGA)."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "User.Read",
+      "purpose": "Sign in users and read user profile",
+      "justification": "Required to authenticate the user and retrieve their basic identity information to associate their account with the AI agent.",
+      "in_guide": true
+    },
+    {
+      "scope": "Mail.Read",
+      "purpose": "Read user email messages",
+      "justification": "Required for the AI agent to access and analyze incoming and existing email communications on behalf of the signed-in user.",
+      "in_guide": true
+    },
+    {
+      "scope": "Mail.ReadWrite",
+      "purpose": "Create, read, update, and delete user email messages",
+      "justification": "Allows the AI agent to draft, update, and manage email communications directly within the user's mailbox on their behalf.",
+      "in_guide": true
+    },
+    {
+      "scope": "Mail.Send",
+      "purpose": "Send email messages on behalf of the user",
+      "justification": "Needed so the AI agent can dispatch emails authored or approved by the user directly through their account.",
+      "in_guide": true
+    },
+    {
+      "scope": "offline_access",
+      "purpose": "Maintain access to data when the user is not actively present",
+      "justification": "Required to obtain refresh tokens so the AI agent can continue to process and synchronize emails without repeatedly prompting the user to sign in.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Acceptance of the Microsoft identity platform for developers Terms of Use."
+  ],
+  "env": [
+    {
+      "name": "MICROSOFT_OUTLOOK_CLIENT_ID",
+      "note": "Application (client) ID from Microsoft Entra admin center app registration"
+    },
+    {
+      "name": "MICROSOFT_OUTLOOK_CLIENT_SECRET",
+      "note": "Client secret generated for the application registration"
+    },
+    {
+      "name": "MICROSOFT_OUTLOOK_REDIRECT_URI",
+      "note": "Redirect URI configured in Microsoft Entra admin center"
+    }
+  ],
+  "caveats": [
+    "App registration step in Microsoft Entra admin center with MFA is marked uncertain in the guide.",
+    "Partner Program legal vetting wait times (days to weeks) and linking speed (minutes) are marked uncertain in the guide."
+  ],
+  "slug": "microsoft-outlook",
+  "generated_at": "2026-12-05T19:20:15.747Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:17:48.175Z"
+}

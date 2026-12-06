@@ -1,0 +1,345 @@
+{
+  "app_name": "Smartsheet",
+  "company": "Smartsheet Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Smartsheet OAuth app registration is fully self-serve via Developer Tools with immediate credential provisioning and no mandatory platform review for production access.",
+  "tiers": [
+    {
+      "text": "Sign in and read current user identity is available immediately without requesting extra scopes.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "use_case": "User identity and authentication",
+      "scopes": "No scope parameter or none required for Get current user",
+      "access": "self-serve"
+    },
+    {
+      "text": "Read, create, modify, and delete sheet data, attachments, and discussions on behalf of the user using standard resource scopes.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on sheet data",
+      "scopes": "READ_SHEETS, WRITE_SHEETS, CREATE_SHEETS, DELETE_SHEETS, SHARE_SHEETS",
+      "access": "self-serve"
+    },
+    {
+      "text": "Administrative operations including managing workspaces, webhooks, dashboards, and organization users are requested self-serve in OAuth but constrained at runtime by the user's role and account permissions.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "use_case": "Workspace, webhook, and organization admin",
+      "scopes": "ADMIN_SHEETS, ADMIN_WORKSPACES, ADMIN_WEBHOOKS, ADMIN_USERS, READ_USERS",
+      "access": "self-serve"
+    }
+  ],
+  "headline_tier": "Read and act on sheet data",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Smartsheet immediately generates and displays the App Client ID and App Secret upon saving the app registration form, with no verification review step required before end users can authenticate.",
+    "ev": [
+      "S1",
+      "S4",
+      "S5",
+      "S8"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to Smartsheet, register your account for Developer Tools, and create a developer profile.",
+  "steps": [
+    {
+      "text": "Go to the Developer Tools Registration page, enter a Smartsheet account email (preferably a designated service account), accept the Smartsheet Developer Agreement, and submit registration.",
+      "ev": [
+        "S1",
+        "S4",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Register for Developer Tools",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "In the Smartsheet web application, navigate to Account > Developer Tools, click Create Developer Profile, enter a profile name (optionally website and email), and save.",
+      "ev": [
+        "S1",
+        "S4",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Create Developer Profile",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Under Developer Tools, click Create New App and provide App Name, App Description, App URL, App Contact/Support, and HTTPS App Redirect URL. Leave Publish App unchecked unless a public profile page is desired.",
+      "ev": [
+        "S1",
+        "S4",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Register App",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Save the registration, securely store the generated Client ID and Client Secret, and configure your OAuth 2.0 flow to direct users to https://app.smartsheet.com/b/authorize with required scopes like READ_SHEETS and WRITE_SHEETS.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Capture Credentials and Configure Scopes",
+      "owner": "agent",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid Smartsheet user account (recommendation is a designated service account) registered for Developer Tools.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Acceptance of the Smartsheet Developer Agreement.",
+      "ev": [
+        "S1",
+        "S4",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A secure HTTPS callback URL (App Redirect URL) for receiving authorization codes.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Basic app metadata: App name, description, application URL, and contact/support details.",
+      "ev": [
+        "S1",
+        "S4",
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Access scopes do not override runtime sharing permissions; for instance, having WRITE_SHEETS will fail if the consenting user has only viewer access to the targeted sheet.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The OAuth authorization request requires HTTPS and URL-encodes space-delimited scopes (e.g., READ_SHEETS%20WRITE_SHEETS).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Government accounts require the Smartsheet Gov base URL endpoints rather than standard commercial endpoints.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": true
+    }
+  ],
+  "agent_can": [
+    "Draft the application name, description, and list required access scopes (e.g., READ_SHEETS, WRITE_SHEETS).",
+    "Implement the OAuth 2.0 authorization redirect and code exchange handler according to Smartsheet specifications.",
+    "Store and manage client credentials in the agent configuration environment."
+  ],
+  "you_must": [
+    "Log into Smartsheet and accept the Smartsheet Developer Agreement.",
+    "Create the Developer Profile and submit the Create New App form in Smartsheet Developer Tools.",
+    "Copy the generated Client ID and App Secret into your deployment environment."
+  ],
+  "blockers": [
+    {
+      "text": "Developer tools registration request can be denied by Smartsheet upon submitting the user registration form.",
+      "ev": [
+        "S1",
+        "S4",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Consult with your Smartsheet Customer Success Manager or Smartsheet support to activate Developer Tools on the account."
+    }
+  ],
+  "open_questions": [
+    "Are there any undocumented tenant-level admin blocklists or unverified user rate thresholds enforced on third-party OAuth apps across enterprise Smartsheet domains?",
+    "Does listing an app publicly via the 'Publish App?' toggle trigger any manual review from Smartsheet or merely create a standalone public profile URL?"
+  ],
+  "slug": "smartsheet",
+  "input": "Smartsheet",
+  "generated_at": "2026-12-05T18:31:42.556Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.smartsheet.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+      "title": "OAuth",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13324,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://smartsheet.redoc.ly/",
+      "title": "Smartsheet - Official API and SDK Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 417,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.smartsheet.com/",
+      "title": "Smartsheet Developers & API",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1375,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/azure/databricks/ingestion/lakeflow-connect/smartsheet-source-setup",
+      "title": "Configure OAuth for Smartsheet ingestion - Azure Databricks | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3400,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://github.com/smartsheet-samples/oauth-flow-sample-node",
+      "title": "GitHub - smartsheet-samples/oauth-flow-sample-node: Sample node application for setting up an oAuth flow in Smartsheet · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5855,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://help.alteryx.com/platform/pt/connections/configure-connectivity/enable-oauth-2-0-authentication/oauth-2-0-for-smartsheet.html",
+      "title": "OAuth 2.0 for Smartsheet",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2249,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://zappysys.com/api/integration-hub/smartsheet-connector/help/authentication/OAuth",
+      "title": "OAuth (Dynamic Token) authentication - Smartsheet Connector | Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3525,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/smartsheet-source-setup",
+      "title": "Configure OAuth for Smartsheet ingestion | Databricks on AWS",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3382,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://prismatic.io/docs/components/smartsheet/",
+      "title": "Smartsheet Connector | Prismatic Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.uipath.com/integration-service/automation-cloud/latest/user-guide/uipath-smartsheet-smartsheet-authentication",
+      "title": "Integration Service - Smartsheet authentication",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.smartsheet.com/legal/developer-agreement",
+      "title": "https://www.smartsheet.com/legal/developer-agreement",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://community.smartsheet.com/en/discussion/88243/smartsheet-app-authorization",
+      "title": "Smartsheet app authorization - Smartsheet Community",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 301,
+      "accessed_at": "2026-12-05T18:31:33.331Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.smartsheet.com",
+      "final_url": "https://developers.smartsheet.com/",
+      "title": "Smartsheet Developers & API",
+      "login_wall": false,
+      "observation": "Opened https://developers.smartsheet.com/ → landed on https://developers.smartsheet.com/ (“Smartsheet Developers & API”). No sign-in wall; page content was readable. Headings: Your Privacy | Smartsheet Developers & API | Smartsheet | AI & Smartsheet MCP Server | Smartsheet MCP Server Tools | Smartsheet API Guides. Buttons/links: Reject All | Do not sell my personal information | Accept All | Ask AI.",
+      "shot": "smartsheet-mxar0xr1-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:31:22.335Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://app.smartsheet.com/b/home?lx=developer-tools",
+      "final_url": "https://app.smartsheet.com/login?lx=developer-tools",
+      "title": "Log In | Smartsheet",
+      "login_wall": true,
+      "observation": "Opened https://app.smartsheet.com/b/home?lx=developer-tools → landed on https://app.smartsheet.com/login?lx=developer-tools (“Log In | Smartsheet”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Welcome to Smartsheet. Buttons/links: Continue | North America.",
+      "shot": "smartsheet-mxar1403-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:31:30.437Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "portal_fields": [
+    {
+      "field": "App type",
+      "value": "web app",
+      "note": "do not choose 'script', as scripts only access your own account"
+    },
+    {
+      "field": "name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "description",
+      "value": "{{YOUR_APP_DESCRIPTION}}",
+      "note": ""
+    },
+    {
+      "field": "about url",
+      "value": "https://{{YOUR_DOMAIN}}/about",
+      "note": "pointing to your controlled domain"
+    },
+    {
+      "field": "redirect uri",
+      "value": "https://{{YOUR_DOMAIN}}/callback",
+      "note": "pointing to your controlled domain"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "identity",
+      "purpose": "Access user identity to determine who is logged in",
+      "justification": "This scope is used to identify the authorized user and verify their account context. The AI agent uses this information to personalize actions taken on the user's behalf. It ensures requests correlate accurately with the authenticated profile.",
+      "in_guide": true
+    },
+    {
+      "scope": "read",
+      "purpose": "Read Reddit posts and content",
+      "justification": "This scope allows the AI agent to retrieve and analyze Reddit posts and comments requested by the user. Reading content is required for the agent to comprehend context before executing tasks. Access is limited strictly to user-prompted analysis.",
+      "in_guide": true
+    },
+    {
+      "scope": "submit",
+      "purpose": "Submit new posts or links on behalf of the user",
+      "justification": "This permission is necessary for the AI agent to publish posts or links as instructed by the user. Actions are executed only after explicit user intent and review. It enables core agent interaction within subreddits on the user's behalf.",
+      "in_guide": true
+    },
+    {
+      "scope": "privatemessages",
+      "purpose": "Read and manage private messages",
+      "justification": "The application requires this scope to read and handle user private messages directed to their account. The agent processes these messages to respond to or surface critical communications as configured by the user. It does not send unsolicited messages.",
+      "in_guide": true
+    },
+    {
+      "scope": "history",
+      "purpose": "Access user submission and comment history",
+      "justification": "This scope is used to examine the user's past posts, comments, and interactions to provide relevant context. The AI agent reads this history exclusively to adapt its responses and operations to user preferences. No unrelated account history is stored outside operational bounds.",
+      "in_guide": true
+    },
+    {
+      "scope": "vote",
+      "purpose": "Cast votes on posts and comments on behalf of the user",
+      "justification": "This scope allows the AI agent to submit upvotes or downvotes according to the user's direction. Voting is triggered only when the user explicitly configures or approves the action. It enables seamless participation in subreddits via the agent.",
+      "in_guide": true
+    },
+    {
+      "scope": "edit",
+      "purpose": "Edit existing posts and comments",
+      "justification": "This scope enables the AI agent to update or modify posts and comments previously created by the user. It is required to correct, update, or revise content when directed by the user. Edits are applied only to content owned by the authenticated account.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How will your commercial application and AI workflow use Reddit API data?",
+      "draft": "Our application operates an AI agent that reads and performs actions on behalf of authenticated users via OAuth authorization. All API calls use permanent duration tokens to act on explicit user instructions for reading content, managing posts, and updating communications."
+    },
+    {
+      "question": "What is your data retention and purge policy for Reddit content?",
+      "draft": "We strictly adhere to developer requirements by purging stored Reddit content within 48 hours whenever a user deletes their content or revokes access."
+    },
+    {
+      "question": "How does your system format and transmit outbound API requests?",
+      "draft": "All requests are formatted with compliant custom User-Agent headers matching the syntax <platform>:<appid>:<version> (by /u/<username>) and comply with standard rate limits under the Responsible Builder Policy."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Requirement to purge stored Reddit content within 48 hours when users delete it",
+    "Compliance with Reddit Developer and Data API Terms and the Responsible Builder Policy for commercial or AI use",
+    "Restrictions stating that commercial training or operating AI models on Reddit data requires explicit agreement"
+  ],
+  "env": [
+    {
+      "name": "REDDIT_CLIENT_ID",
+      "note": "Assigned client ID from the registered web app"
+    },
+    {
+      "name": "REDDIT_CLIENT_SECRET",
+      "note": "Assigned client secret from the registered web app"
+    },
+    {
+      "name": "REDDIT_REDIRECT_URI",
+      "note": "Registered callback URL matching developer preferences"
+    },
+    {
+      "name": "REDDIT_USER_AGENT",
+      "note": "Custom User-Agent formatted as <platform>:<appid>:<version> (by /u/<username>)"
+    }
+  ],
+  "caveats": [
+    "Partner-gated access, Responsible Builder Policy commercial licensing, and review queues (2 to 4 weeks or longer) are marked uncertain in the guide and must be double-checked.",
+    "The 48-hour purge requirement for deleted Reddit content rests on an uncertain statement.",
+    "API rate limits (100 queries/minute) and strict commercial/AI model training restrictions rely on uncertain guide statements."
+  ],
+  "slug": "reddit",
+  "generated_at": "2026-12-05T19:20:31.285Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:23:51.943Z"
+}

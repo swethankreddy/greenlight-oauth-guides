@@ -1,0 +1,385 @@
+{
+  "app_name": "Dropbox Sign",
+  "company": "Dropbox",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Creating an OAuth app and testing in test mode is self-serve, but all OAuth applications require manual Support Assisted Approval and a demo video before third-party users can authorize them.",
+  "tiers": [
+    {
+      "text": "Embedded features without OAuth allow instant self-publishing, while direct API non-embedded requests require only an API key without app review.",
+      "ev": [
+        "S2",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Direct non-OAuth or self-published embedded flows",
+      "scopes": "None (API key or embedded self-publish)",
+      "access": "self-serve"
+    },
+    {
+      "text": "App Owner Pays scopes allow sending signature requests charged to the developer account, but still require Support Assisted Approval before external users can authorize.",
+      "ev": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Send signature requests charged to developer",
+      "scopes": "basic_account_info, request_signature",
+      "access": "review required"
+    },
+    {
+      "text": "User Pays scopes allow interacting with user documents, signature requests, templates, and teams, billed to the connecting user. All require Support Assisted Approval with demo video review.",
+      "ev": [
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Full user data access (signature requests, templates, teams)",
+      "scopes": "account_access, signature_request_access, template_access, team_access, api_app_access",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Full user data access (signature requests, templates, teams)",
+  "hands_on_min": 60,
+  "hands_on_max": 120,
+  "wait_min_days": 2,
+  "wait_max_days": 5,
+  "wait_basis": {
+    "text": "Dropbox Sign requires a manual review process called Support Assisted Approval where a dedicated API support expert reviews the app, demo video, and API test telemetry.",
+    "ev": [
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to Dropbox Sign settings, navigate to the API tab, and create a new API app with your redirect URL and requested scopes.",
+  "steps": [
+    {
+      "text": "Sign in to app.sign.dropbox.com or create an account if you do not have one.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Log in to Dropbox Sign",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Navigate to Settings > API tab and click 'Create app' under API apps.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Create API App",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Provide App Name, OAuth callback URL (redirect URI), Event callback URL (webhook), and select your billing model and OAuth scopes.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Configure App Settings and Scopes",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Implement OAuth code exchange (/oauth/token) and test the full authorization workflow in test_mode using your own developer account.",
+      "ev": [
+        "S1",
+        "S3",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Implement Flow & Test with Owner Account",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Record a 3-5 minute demo video demonstrating the OAuth authorization consent screen, token exchange, and each requested scope in action, tracking the generated signature_request_id or template_id.",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Record Demo Video",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Submit the OAuth Workflow App Approval Form with your website URL, client ID, scopes list, demo video link, endpoints used, and test identifiers.",
+      "ev": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Submit for App Approval",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for the Dropbox Sign API support team to evaluate your demo and application against API review criteria.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": true,
+      "title": "Wait for Approval Review",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Ensure an active paid Dropbox Sign API plan is active if required for production calls, and remove test_mode from your API requests.",
+      "ev": [
+        "S2",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Go Live in Production",
+      "owner": "you",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Live website URL.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A screen-recorded demo (typically 3-5 minutes with voiceover) showing the complete OAuth flow and usage of every requested scope.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Identifiers from the demo execution (such as signature_request_id or template_id) and a list of API endpoints called.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Written explanation for any enabled scopes not directly captured in the demo recording.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An active paid API plan is required before making live production calls, though approval can be completed beforehand.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Apps cannot be authorized or added by external users until production approval is granted; testing prior to approval is restricted to the developer's own account.",
+      "ev": [
+        "S3",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "OAuth apps cannot use the instant 'Self Publish' flow available to embedded-only apps; all OAuth workflows must submit via the Support Assisted Approval form.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Changing scopes after users have authorized invalidates previous authorizations, requiring all existing users to re-authorize.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire in approximately 1 hour (3600 seconds) or up to 86400 seconds depending on endpoint response, requiring refresh token handling.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the OAuth 2.0 authorization URL and token exchange logic (/oauth/token).",
+    "Handle refresh token exchange routines and signature request API payloads.",
+    "Draft the written scope justification and endpoint inventory needed for the approval form."
+  ],
+  "you_must": [
+    "Log in to Dropbox Sign settings to create the API app and obtain client credentials.",
+    "Record a 3-5 minute screen demo with voiceover walking through the OAuth flow and scope usage.",
+    "Submit the official OAuth Workflow App Approval Form.",
+    "Activate an eligible paid Dropbox Sign API plan if production calls are to be made."
+  ],
+  "blockers": [
+    {
+      "text": "External users attempt to authorize an unapproved app and are blocked.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Complete and submit the OAuth Workflow App Approval Form and keep integration in test_mode until approved."
+    },
+    {
+      "text": "Demo submission fails review due to incomplete workflow or mockups.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Record a functional end-to-end screen recording using your developer account demonstrating actual OAuth consent and API actions."
+    }
+  ],
+  "open_questions": [
+    "What is the exact official SLA or turnaround time for the Support Assisted Approval review queue? Developers can find out by inquiring with API support during submission."
+  ],
+  "slug": "dropbox-sign",
+  "input": "Dropbox Sign",
+  "generated_at": "2026-12-05T18:28:06.132Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://app.hellosign.com/home/myAccount#api",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.hellosign.com/docs/guides/o-auth/token-generate",
+      "title": "OAuth Token Generate | Dropbox Sign Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2049,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://help.dropbox.com/integrations/create-or-find-client-id-dropbox-sign",
+      "title": "Dropbox Sign API: Create or find your client ID - Dropbox Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3200,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.hellosign.com/docs/guides/o-auth/walkthrough",
+      "title": "OAuth Walkthrough | Dropbox Sign Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13155,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.hellosign.com/docs/guides/o-auth/overview",
+      "title": "OAuth Overview | Dropbox Sign Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4179,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.hellosign.com/docs/guides/app-approval/overview",
+      "title": "App Approval Overview | Dropbox Sign Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4083,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.hellosign.com/docs/guides/app-approval/submitting",
+      "title": "Submitting for App Approval | Dropbox Sign Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6391,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://help.dropbox.com/integrations/how-to-get-app-approval-for-dropbox-sign-api",
+      "title": "How to get Dropbox Sign API app approval - Dropbox Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3220,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.hellosign.com/guides/oauth/overview/",
+      "title": "https://developers.hellosign.com/guides/oauth/overview/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.hellosign.com/guides/oauth/walkthrough/",
+      "title": "https://developers.hellosign.com/guides/oauth/walkthrough/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.hellosign.com/guides/app-approval/overview/",
+      "title": "https://developers.hellosign.com/guides/app-approval/overview/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:27:55.117Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://app.hellosign.com/home/myAccount#api",
+      "final_url": "https://app.hellosign.com/account/logIn?on_login_redirect_url=https%3A%2F%2Fapp.hellosign.com%2Fhome%2FmyAccount#api",
+      "title": "Log In | Dropbox Sign",
+      "login_wall": true,
+      "observation": "Opened https://app.hellosign.com/home/myAccount → landed on https://app.hellosign.com/account/logIn?… (“Log In | Dropbox Sign”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Sign in with Dropbox | Sign in with Google | Continue.",
+      "shot": "dropbox-sign-mxaqw2zs-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:27:36.079Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

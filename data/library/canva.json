@@ -1,0 +1,420 @@
+{
+  "app_name": "Canva",
+  "company": "Canva Pty Ltd",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Self-serve creation and development testing with OAuth PKCE, but public release to real external Canva users requires formal Canva app review.",
+  "tiers": [
+    {
+      "text": "Development and internal testing of user-acting apps across standard REST scopes (e.g., designs, assets, folders, comments, profiles) via authorization code flow with PKCE.",
+      "ev": [
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Self-serve local development and team testing",
+      "scopes": "asset:read, asset:write, design:content:read, design:content:write, design:meta:read, folder:read, folder:write, comment:read, comment:write, profile:read",
+      "access": "self-serve"
+    },
+    {
+      "text": "Releasing a public app to all Canva users so external users can connect their accounts; requires submission and Canva review.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Public app acting on behalf of external Canva users",
+      "scopes": "asset:read, asset:write, design:content:read, design:content:write, design:meta:read, folder:read, folder:write, profile:read",
+      "access": "review required"
+    },
+    {
+      "text": "Private apps restricted to an internal team are only available to teams on an Enterprise plan and are reviewed by team administrators.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Enterprise team internal app",
+      "scopes": "asset:read, asset:write, design:content:read, design:content:write, folder:read",
+      "access": "partner-gated"
+    },
+    {
+      "text": "Service apps use the OAuth client credentials flow on the app's own behalf without user sign-in, requiring a Canva Business, Teams, or Nonprofit plan and buying API credit packs.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Backend automated access without user sign-in",
+      "scopes": "service:asset:read, service:asset:write, service:design:content:read, service:design:content:write, service:folder:write",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Public app acting on behalf of external Canva users",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 7,
+  "wait_max_days": 28,
+  "wait_basis": {
+    "text": "Canva requires public apps to pass a review before general availability, but the documentation does not state exact SLA wait times; developer community experiences indicate review cycles typically span 1 to 4 weeks.",
+    "ev": [
+      "S6"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to the Canva Developer Portal at https://www.canva.dev and create a new public app under Your apps.",
+  "steps": [
+    {
+      "text": "Sign in to Canva, navigate to the Developer Portal (canva.dev), and click Create an app. Set an app name (18 chars or fewer) and select 'Anyone on Canva' for public audience.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Register public app in Developer Portal",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to Outside Canva -> Configuration, enable Canva REST APIs, and copy your Client ID. Click Generate secret and save the secret in a secure backend vault.",
+      "ev": [
+        "S1",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Enable REST APIs and generate client credentials",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Select the exact granular scopes needed (e.g., asset:read, asset:write, design:content:read, design:content:write) and configure OAuth redirect URLs under Outside Canva -> Redirect URLs.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Configure scopes and redirect URLs",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Implement OAuth 2.0 authorization code flow with PKCE (S256 code challenge method) on your backend server. Do not handle client secrets or tokens in browser/client apps.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth 2.0 authorization code with PKCE backend",
+      "owner": "agent",
+      "minutes": 45
+    },
+    {
+      "text": "Remove localhost/127.0.0.1 redirect URIs, verify production HTTPS domains under your direct control, ensure no Preview APIs are used, and prepare submission checklist items.",
+      "ev": [
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Prepare app for public review",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Submit the public app for Canva review in the Developer Portal.",
+      "ev": [
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Submit app for review",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Wait for the Canva review team to evaluate the app against the submission checklist and approve it for general distribution.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Provider app review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A registered Canva account.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A dedicated backend server; pure client-side web apps, mobile apps, SPAs without a backend, and browser extensions are explicitly not supported due to secret storage and CORS restrictions.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "At least one HTTPS redirect URI on a domain directly controlled by you (localhost must be removed before production).",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Meeting Canva's submission checklist requirements before public release.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Audience setting cannot be changed after app creation: you must choose 'Anyone on Canva' at creation time if external users need to connect.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Scopes are strictly explicit; granting a write scope does not implicitly grant read access (e.g., both asset:read and asset:write must be requested).",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "OAuth flow mandates PKCE using S256 code challenge method even when using a confidential client secret on your backend.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public apps that use preview APIs will fail Canva's review process and cannot be released to general Canva users.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Canva has integrated with GitHub secret scanning; committing client secrets or access tokens to public GitHub repositories triggers automatic revocation.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate code_verifier and code_challenge strings using SHA-256 for PKCE",
+    "Construct the authorization URL with required query parameters",
+    "Exchange authorization codes for user access and refresh tokens from backend services",
+    "Refresh expired access tokens using the refresh token",
+    "Call supported REST API endpoints (assets, designs, folders, comments) with Bearer token authentication"
+  ],
+  "you_must": [
+    "Sign in to the Developer Portal at canva.dev and create the app choosing 'Anyone on Canva'",
+    "Generate and securely store the client secret in your server vault",
+    "Configure redirect URIs and select required scopes in the Developer Portal",
+    "Remove localhost and 127.0.0.1 redirect URLs prior to submitting for public review",
+    "Submit the app for Canva review and fulfill submission checklist requirements"
+  ],
+  "blockers": [
+    {
+      "text": "App was created as a Private app ('Restricted to your Canva team') or Service app instead of 'Anyone on Canva'.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Delete or abandon the app and create a new one selecting 'Anyone on Canva', as audience cannot be changed after creation."
+    },
+    {
+      "text": "App attempts to call OAuth endpoints or REST APIs directly from the browser, triggering CORS blocks.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Route all token generation, refresh, and REST API calls through your secure backend service."
+    },
+    {
+      "text": "App uses APIs flagged as Preview (such as the comments thread creation API).",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Remove dependencies on preview endpoints before submitting the app for public review."
+    }
+  ],
+  "open_questions": [
+    "What is the official turnaround SLA for Canva's public app review process? Developers should check the review status in the Developer Portal or reach out via Canva Developer Support tickets.",
+    "Are there specific user count thresholds or allowlists for external test users prior to public review approval? Check the Developer Portal 'Release' or 'Collaborators' tab."
+  ],
+  "slug": "canva",
+  "input": "Canva",
+  "generated_at": "2026-12-05T18:22:42.463Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://www.canva.dev",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+      "title": "Authentication - Canva for your platform - Canva Developers SDK Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.canva.dev/docs/apps/rest-apis/scopes/",
+      "title": "Scopes - Canva Developers SDK Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4323,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.canva.dev/docs/",
+      "title": "Canva Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6367,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://community.canva.dev/t/integrations-are-becoming-part-of-apps-in-the-developer-portal-soon/8881",
+      "title": "Integrations are becoming part of Apps in the Developer Portal (Soon!) - Announcements - Canva Developers Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4351,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://github.com/canva-sdks/canva-connect-api-starter-kit",
+      "title": "GitHub - canva-sdks/canva-connect-api-starter-kit · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8317,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.canva.dev/docs/apps/quickstart/",
+      "title": "Quickstart - Canva Developers SDK Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.canva.dev/docs/apps/rest-apis/security-recommendations/",
+      "title": "Security recommendations for the Canva REST APIs - Canva Developers SDK Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7987,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.canva.dev/docs/apps/rest-apis/reference/comments/create-thread/",
+      "title": "Create thread - Canva REST API reference - Canva Developers SDK Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://github.com/api-evangelist/canva",
+      "title": "GitHub - api-evangelist/canva: Canva — independent third-party profile of a public API surface, by API Evangelist. APIs for the Canva design platform, enabling developers to integrate Canva's design tools and functionality into their applications. · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.canva.dev/docs/apps/app-features/authentication/oauth-integration/",
+      "title": "https://www.canva.dev/docs/apps/app-features/authentication/oauth-integration/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.canva.dev/docs/apps/submit-and-release/app-review-process/",
+      "title": "https://www.canva.dev/docs/apps/submit-and-release/app-review-process/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.canva.dev/docs/apps/prepare-for-submission/submission-checklist/",
+      "title": "https://www.canva.dev/docs/apps/prepare-for-submission/submission-checklist/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:22:29.947Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://www.canva.dev",
+      "final_url": "https://www.canva.dev/docs/",
+      "title": "Canva Developers",
+      "login_wall": false,
+      "observation": "Opened https://www.canva.dev/ → landed on https://www.canva.dev/docs/ (“Canva Developers”). No sign-in wall; page content was readable. Headings: Canva Developers Documentation | Build Canva into any experience | Build with AI | Browse by use case | Design generation | Content automation. Buttons/links: Documentation | Solutions | Blogs | Agentic | Manual | Copy | Generate a design from a brief | Generate in bulk from a sheet.",
+      "shot": "canva-mxaqp552-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:22:12.471Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://www.canva.dev/docs/apps/",
+      "final_url": "https://www.canva.dev/docs/apps/",
+      "title": "Canva Developers SDK documentation - Canva Developers SDK Documentation",
+      "login_wall": false,
+      "observation": "Opened https://www.canva.dev/docs/apps/ → landed on https://www.canva.dev/docs/apps/ (“Canva Developers SDK documentation - Canva Developers SDK Documentation”). No sign-in wall; page content was readable. Headings: Canva Developers SDK documentation | Choose a surface | First steps | Previous product names | Developer community. Buttons/links: Documentation | Solutions | Blogs | Get started | Platform concepts | Copy page | Ask AI | Yes.",
+      "shot": "canva-mxaqpbfx-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:22:20.473Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

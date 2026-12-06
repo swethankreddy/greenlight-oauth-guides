@@ -1,0 +1,95 @@
+{
+  "portal_fields": [
+    {
+      "field": "Application name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must be HTTPS for production OAuth callbacks"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "PAYMENTS_READ",
+      "purpose": "Read merchant payment transactions",
+      "justification": "Required to view and track payment transactions executed by the merchant. This allows the agent to monitor incoming payments and account statuses. It will only access payment details necessary for agent operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "PAYMENTS_WRITE",
+      "purpose": "Create and manage merchant payments",
+      "justification": "Required to process and act on payments on behalf of the merchant. The agent creates transactions according to merchant workflows and configurations. Access is restricted to designated payment actions.",
+      "in_guide": true
+    },
+    {
+      "scope": "ORDERS_READ",
+      "purpose": "Read merchant order details",
+      "justification": "Required to retrieve current and historical customer orders from the merchant store. This allows the agent to inspect items, fulfillment states, and order details. It supports inventory and customer service workflows.",
+      "in_guide": true
+    },
+    {
+      "scope": "ORDERS_WRITE",
+      "purpose": "Create and update merchant orders",
+      "justification": "Required to create new orders and modify existing order records for the merchant. The agent updates order statuses and lines based on business logic. Data access is confined to configured operational updates.",
+      "in_guide": true
+    },
+    {
+      "scope": "ITEMS_READ",
+      "purpose": "Read catalog and store items",
+      "justification": "Required to query the merchant's catalog and item listings. The agent uses this information to inspect products, pricing, and availability. It ensures operations reflect up-to-date catalog entries.",
+      "in_guide": true
+    },
+    {
+      "scope": "ITEMS_WRITE",
+      "purpose": "Create and manage catalog items",
+      "justification": "Required to add and update catalog items, prices, and inventory details. The agent creates and modifies listings based on store management commands. Changes are applied directly to merchant catalog records.",
+      "in_guide": true
+    },
+    {
+      "scope": "CUSTOMERS_READ",
+      "purpose": "Read merchant customer profiles",
+      "justification": "Required to look up customer contact records and profile details. This enables the agent to associate orders, payments, and appointments with the correct customer. Access is strictly limited to verified operational lookups.",
+      "in_guide": true
+    },
+    {
+      "scope": "APPOINTMENTS_READ",
+      "purpose": "Read merchant booking and appointment data",
+      "justification": "Required to view merchant schedules and existing customer bookings. The agent reads calendar details to avoid scheduling conflicts and track upcoming sessions. It accesses only scheduled appointment records.",
+      "in_guide": true
+    },
+    {
+      "scope": "APPOINTMENTS_WRITE",
+      "purpose": "Create and modify appointments",
+      "justification": "Required to book, reschedule, or cancel customer appointments. The agent acts on scheduling workflows requested by customers or merchants. Modifications are recorded directly onto the merchant's booking schedule.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "SQUARE_APPLICATION_ID",
+      "note": "Production Application ID (client_id)"
+    },
+    {
+      "name": "SQUARE_APPLICATION_SECRET",
+      "note": "Production Application Secret"
+    },
+    {
+      "name": "SQUARE_REDIRECT_URI",
+      "note": "Configured production HTTPS redirect URL"
+    }
+  ],
+  "caveats": [],
+  "slug": "square",
+  "generated_at": "2026-12-05T19:20:36.448Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:27:11.348Z"
+}

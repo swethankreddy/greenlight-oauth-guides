@@ -1,0 +1,94 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must be HTTPS; plain HTTP is restricted to localhost during development"
+    },
+    {
+      "field": "Scopes",
+      "value": "boards:read, boards:write, workspaces:read, workspaces:write, updates:read, updates:write, me:read, users:read",
+      "note": "Configured under OAuth & Permissions; adding new scopes later requires creating a new app version"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "http://localhost:{{PORT}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "boards:read",
+      "purpose": "Read board structures and item details for the agent to access task context",
+      "justification": "Allows the application to inspect existing boards, columns, and item data. This information is needed so the agent can provide relevant context and assist users with their board items. Access is restricted to data necessary for active user queries.",
+      "in_guide": true
+    },
+    {
+      "scope": "boards:write",
+      "purpose": "Create and update boards, items, and columns based on user commands",
+      "justification": "Enables the agent to create new items or modify board content on behalf of the user. This is necessary to apply actions and changes directly to boards as requested. Operations are only performed upon explicit user instruction.",
+      "in_guide": true
+    },
+    {
+      "scope": "workspaces:read",
+      "purpose": "Retrieve workspace listings to locate target boards",
+      "justification": "Allows the agent to view available workspaces within the account. This is needed to identify where boards reside and properly navigate project hierarchies. It ensures the agent can query the correct organizational context.",
+      "in_guide": true
+    },
+    {
+      "scope": "workspaces:write",
+      "purpose": "Create or update workspaces as needed for organization",
+      "justification": "Enables the agent to organize boards and projects into appropriate workspaces. This permission is used when setting up new project environments or restructuring workspace settings. Changes are executed strictly in response to user actions.",
+      "in_guide": true
+    },
+    {
+      "scope": "updates:read",
+      "purpose": "Read item updates and discussion threads for activity history",
+      "justification": "Provides read access to updates and comments associated with items. The agent uses this information to understand conversational context and recent item history. Only messages relevant to the requested tasks are processed.",
+      "in_guide": true
+    },
+    {
+      "scope": "updates:write",
+      "purpose": "Post updates and comments on items",
+      "justification": "Allows the agent to post messages, replies, and status updates directly to item threads. This is necessary for communicating action results and collaborating within the workspace. The agent posts only when triggered by workflow events or user prompts.",
+      "in_guide": true
+    },
+    {
+      "scope": "me:read",
+      "purpose": "Identify the currently authenticated user",
+      "justification": "Enables the application to identify the current user's profile and unique account identity. This is required to associate session state and apply appropriate user context during execution. No extraneous account settings are modified.",
+      "in_guide": true
+    },
+    {
+      "scope": "users:read",
+      "purpose": "Look up team members to assign items or parse mentions",
+      "justification": "Permits the agent to read basic user details across the account. This is necessary to resolve item assignees, mentions, and collaborator roles accurately. Data is queried solely to map user references within boards.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "MONDAY_CLIENT_ID",
+      "note": "OAuth 2.1 client ID retrieved from app settings"
+    },
+    {
+      "name": "MONDAY_CLIENT_SECRET",
+      "note": "OAuth 2.1 client secret retrieved from app settings"
+    }
+  ],
+  "caveats": [
+    "The guide marks self-serve access without app review as [uncertain]; double-check if your external agent requires marketplace review or public review before connecting external accounts.",
+    "The guide marks the requirement to 'promote the app draft version to live' in the developer console to activate authorization capabilities as [uncertain]; verify your app's version status if authorization requests fail."
+  ],
+  "slug": "monday",
+  "generated_at": "2026-12-05T19:20:21.377Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:21:44.530Z"
+}

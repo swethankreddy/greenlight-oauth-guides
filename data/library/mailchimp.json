@@ -1,0 +1,372 @@
+{
+  "app_name": "Mailchimp (Intuit)",
+  "company": "Intuit",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Mailchimp OAuth 2.0 is fully self-serve with no app review, user caps, or granular scope restrictions for standard multi-tenant access.",
+  "tiers": [
+    {
+      "text": "Full Marketing API access on behalf of users via OAuth 2.0 without granular scopes; permissions inherit the authorizing user's account role.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "Manage campaigns, audiences, and automations",
+      "scopes": "None (OAuth 2.0 has no named scopes; inherits authorizing user role)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public listing in the Mailchimp Marketplace/Integrations Directory requires applying to the Integration Partner Program, which mandates having 25+ active users in the past 90 days.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Marketplace directory listing",
+      "scopes": "Current version of Marketing API with OAuth 2.0",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Manage campaigns, audiences, and automations",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "OAuth credentials function immediately upon creation; Mailchimp requires no review or verification before allowing external end users to authorize.",
+    "ev": [
+      "S1",
+      "S2"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to your Mailchimp account and go to Account > Extras > Registered Apps to register your application.",
+  "steps": [
+    {
+      "text": "Sign in to your Mailchimp account, navigate to Account & billing > Extras > Registered Apps (or admin.mailchimp.com/account/oauth2/).",
+      "ev": [
+        "S1",
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Navigate to Registered Apps",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'Register An App', fill out the application details (App Name, Company, Website URL, Description, and Redirect URI), and click Create.",
+      "ev": [
+        "S1",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Register the OAuth app",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy and securely store the client_id and client_secret displayed at the bottom of the page, noting that client_secret is only visible once.",
+      "ev": [
+        "S1",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Save client credentials",
+      "owner": "agent",
+      "minutes": 2
+    },
+    {
+      "text": "Implement OAuth 2 authorization flow redirecting users to login.mailchimp.com/oauth2/authorize and exchange code via POST to login.mailchimp.com/oauth2/token.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth authorization and token exchange",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Call GET https://login.mailchimp.com/oauth2/metadata with the access token to obtain the user's specific datacenter prefix (e.g., us1) to construct subsequent API URLs.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": true,
+      "title": "Retrieve datacenter metadata",
+      "owner": "agent",
+      "minutes": 5
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A standard Mailchimp account.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid Redirect URI reachable by the user's browser (localhost/127.0.0.1 is permitted for local development).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Basic app metadata: Application Name, Company/Organization name, Website URL, and Description.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Mailchimp OAuth does not have granular named scopes; tokens inherit all permissions of the authorizing user's account role (e.g., Admin, Manager).",
+      "ev": [
+        "S2",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Actions not permitted by the authorizing user's role will fail with an HTTP 403 error.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Tokens are tied to the specific authorizing user rather than the overall account; removing that user from the Mailchimp account revokes the token.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Mailchimp API base URLs require a datacenter prefix (e.g., us1.api.mailchimp.com) which must be resolved per connected user via metadata.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Mailchimp does not support client-side browser calls via CORS; all API calls using tokens must be executed from your server.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft application metadata, name, and description",
+    "Generate code for the OAuth redirect and token exchange flow",
+    "Implement server-side logic to query the metadata endpoint and dynamically build datacenter-specific API base URLs",
+    "Implement Marketing API requests (e.g., ping, campaign, and audience management) using the acquired access token"
+  ],
+  "you_must": [
+    "Sign in to your Mailchimp account",
+    "Create the app in Registered Apps UI and paste your redirect URI",
+    "Securely copy and store the client_secret upon generation"
+  ],
+  "blockers": [
+    {
+      "text": "Client secret is exposed or lost after initial generation.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Go to Registered Apps, click Edit, click Rotate in the Client secret field, type ROTATE, and copy the new secret."
+    },
+    {
+      "text": "Authorizing user role is too low for the required agent action, causing HTTP 403 Forbidden errors.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Instruct the user to authorize using an Admin or higher-permission account role, or verify roles via the API Root endpoint."
+    }
+  ],
+  "open_questions": [
+    "Do OAuth access tokens ever expire or require refresh tokens? Check official OAuth token endpoint documentation or response payload specs.",
+    "Are there unlisted rate limits or concurrency throttles per registered client_id when scaling across many customer accounts?"
+  ],
+  "slug": "mailchimp",
+  "input": "Mailchimp",
+  "generated_at": "2026-12-05T18:26:22.178Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://mailchimp.com/developer/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app/",
+      "title": "Set up an OAuth app | Mailchimp | Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6163,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://mailchimp.com/developer/marketing/api-concepts/authentication/",
+      "title": "Authentication | Mailchimp | Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2985,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://mailchimp.com/developer/",
+      "title": "Mailchimp Developer | Mailchimp | Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2552,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://smtpedia.com/platforms/mailchimp/api/",
+      "title": "Mailchimp API and MCP: Developer Guide 2026",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.stitchflow.com/user-management/mailchimp/api",
+      "title": "Mailchimp User Management API Guide | Stitchflow",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://mailchimp.com/developer/integration-partner-program",
+      "title": "Mailchimp Integration Partner Program | Mailchimp | Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2753,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://docs.allauth.org/en/dev/socialaccount/providers/mailchimp.html",
+      "title": "MailChimp (OAuth 2) - django-allauth",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8762,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.arcade.dev/en/references/auth-providers/mailchimp",
+      "title": "Mailchimp | Arcade Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 11151,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://zappysys.com/api/integration-hub/mailchimp-connector/help/authentication/OAuth",
+      "title": "OAuth authentication - Mailchimp Connector | Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2773,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.matillion.com/metl/docs/2710490/",
+      "title": "Mailchimp Query authentication guide - Matillion ETL Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 10760,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://mailchimp.com/developer/marketing/integration-partner-program/",
+      "title": "https://mailchimp.com/developer/marketing/integration-partner-program/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://stackoverflow.com/questions/47541350/oauth-2-token-of-mailchimp-api-call",
+      "title": "https://stackoverflow.com/questions/47541350/oauth-2-token-of-mailchimp-api-call",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.manageengine.com/saas-management/help/mailchimp.html",
+      "title": "ManageEngine SaaS Manager Plus | mailchimp",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 89,
+      "accessed_at": "2026-12-05T18:26:09.370Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://mailchimp.com/developer/",
+      "final_url": "https://mailchimp.com/developer/",
+      "title": "Mailchimp Developer | Mailchimp | Developer",
+      "login_wall": false,
+      "observation": "Opened https://mailchimp.com/developer/ → landed on https://mailchimp.com/developer/ (“Mailchimp Developer | Mailchimp | Developer”). No sign-in wall; page content was readable. Headings: Build with Mailchimp | You’ll be in good company | A helping hand to scale your Mailchimp Integration | $1 Million to the Developer Community | Join Mailchimp | Why do we use cookies and other tracking technologies?. Buttons/links: Products | Search\n/ | I Understand | Customize Settings | View Cookies | View Cookies | View Cookies | View Cookies.",
+      "shot": "mailchimp-mxaqu23f-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:02.211Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://admin.mailchimp.com/account/oauth2/",
+      "final_url": "https://login.mailchimp.com/?referrer=%2Faccount%2Foauth2%2F",
+      "title": "Login | Mailchimp",
+      "login_wall": true,
+      "observation": "Opened https://admin.mailchimp.com/account/oauth2/ → landed on https://login.mailchimp.com/?referrer=%2Faccount%2Foauth2%2F (“Login | Mailchimp”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in to Mailchimp | Why do we use cookies and other tracking technologies? | Manage Consent Preferences | Vendors List. Buttons/links: Log in | Continue with Google | I Understand | Customize Settings | View Cookies | View Cookies | View Cookies | View Cookies.",
+      "shot": "mailchimp-mxaqua7j-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:12.141Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “OAuth credentials function immediately upon creation; Mailchimp requires no review or veri…”: Neither S1 nor S2 mentions whether Mailchimp requires review, verification, or allows external end users to authorize immediately without review.",
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

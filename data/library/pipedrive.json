@@ -1,0 +1,393 @@
+{
+  "app_name": "Pipedrive",
+  "company": "Pipedrive Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Pipedrive allows self-serve OAuth configuration via Private Apps that can be switched to Live status to connect any customer account immediately without marketplace review.",
+  "tiers": [
+    {
+      "text": "Private App in Live status allows any external company to install and authorize using a direct installation link across read/write scopes without review.",
+      "ev": [
+        "S3",
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Full AI agent access (read and act on CRM data) via unlisted direct installation link",
+      "scopes": "base, deals:full, deals:read, mail:full, mail:read, activities:full, activities:read, contacts:read",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public Marketplace App listing requires comprehensive review by the Marketplace team, demo videos, listings, and documentation before being publicly discoverable.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Discoverable Public App in the Pipedrive Marketplace",
+      "scopes": "Any selected scopes (requires least privilege justification)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Full AI agent access (read and act on CRM data) via unlisted direct installation link",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Private apps do not require Pipedrive app approval or security review. Once switched to Live status, the direct installation URL can immediately be used by external Pipedrive accounts.",
+    "ev": [
+      "S3",
+      "S6",
+      "S7",
+      "S9"
+    ],
+    "unsure": false
+  },
+  "next_step": "Sign up for a Pipedrive Developer Sandbox account at https://developers.pipedrive.com and navigate to Developer Hub.",
+  "steps": [
+    {
+      "text": "Register for a developer sandbox account at developers.pipedrive.com selecting the app integration option.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Create developer sandbox account",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Log in to the sandbox account and open Settings > Developer Hub (or Tools and Integrations > Developer Hub).",
+      "ev": [
+        "S3",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Access Developer Hub",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Click to create a new app and choose 'Private App' (do not pick Public if you want immediate self-serve access, as app types cannot be converted in Developer Hub).",
+      "ev": [
+        "S6",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Select Private App type",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Configure the app name and the redirect callback URL.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Set app name and callback URL",
+      "owner": "agent",
+      "minutes": 3
+    },
+    {
+      "text": "Select the required OAuth scopes (such as deals:full, activities:full, contacts:read) and save to generate the client_id and client_secret.",
+      "ev": [
+        "S2",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure scopes and obtain credentials",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'Change to Live' in the Developer Hub to allow external Pipedrive companies to authorize and install the app via direct installation link.",
+      "ev": [
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Promote Private App to Live status",
+      "owner": "you",
+      "minutes": 2
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Pipedrive Developer Sandbox account is required to access Developer Hub and configure OAuth credentials.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A functional OAuth callback redirect URI must be provided.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public Marketplace apps require app listing details, privacy policy URL, terms of service URL, support documentation URL, icon, and 3-5 images.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "App type selection (Private vs Public) is permanent and cannot be switched in Developer Hub once created.",
+      "ev": [
+        "S6",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "While a private app is in Draft status, only users in the company where it was created can install it; it must be set to Live status to permit external user installations.",
+      "ev": [
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The authorization_code expires in 5 minutes and must be exchanged immediately.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire after a specified lifetime (e.g. 60 minutes) and must be refreshed using refresh_token; refresh tokens expire if unused for 60 days.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Private apps do not support uploading a custom app logo for OAuth consent screens and will display the default icon.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Users can only accept or deny all scopes together during consent; fine-grained consent selection is not supported.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft configuration payloads for App Name, Callback URLs, and OAuth scopes.",
+    "Implement the OAuth 2.0 authorization code exchange and token refresh logic using Basic Auth and form-urlencoded requests.",
+    "Formulate API calls matching granted scopes using the bearer token and company_domain."
+  ],
+  "you_must": [
+    "Sign up for the developer sandbox account and accept the developer agreement.",
+    "Select Private App and toggle it to 'Live' status in Developer Hub.",
+    "Securely copy and store the generated client_id and client_secret."
+  ],
+  "blockers": [
+    {
+      "text": "Creating a Public app instead of a Private app blocks instant external user connections by requiring full Marketplace review.",
+      "ev": [
+        "S3",
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Create a new app in Developer Hub and select Private App."
+    },
+    {
+      "text": "Leaving the Private App in Draft status blocks external users from connecting with an 'App is not found' error.",
+      "ev": [
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Open the private app in Developer Hub and click the button to change status to Live."
+    }
+  ],
+  "open_questions": [
+    "Does Pipedrive enforce any unstated installation or user volume cap on Live Private Apps before requesting Marketplace submission? (Verify by testing high-volume distribution or querying the Pipedrive developer community)."
+  ],
+  "slug": "pipedrive",
+  "input": "Pipedrive",
+  "generated_at": "2026-12-05T18:30:50.804Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.pipedrive.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization",
+      "title": "OAuth authorization",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9190,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://pipedrive.readme.io/docs/marketplace-scopes-and-permissions-explanations",
+      "title": "Scopes and permission explanations",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+      "title": "App approval process",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11223,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://pipedrive.readme.io/docs/marketplace-updating-the-existing-app",
+      "title": "Updating approved apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8125,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.pipedrive.com/",
+      "title": "Pipedrive Developers Corner | Pipedrive API sandbox",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2269,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+      "title": "Is app review required for OAuth app to be found by any user? - App Development - Pipedrive Developers' Community",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4524,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.apideck.com/apis/crm/pipedrive/configuration",
+      "title": "Pipedrive configuration - Apideck",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8300,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.pipedrive.com/tutorials/build-your-first-pipedrive-hello-world-app",
+      "title": "Pipedrive API Tutorials: ➤ Building Your First API App",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7560,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://pipedrive.readme.io/docs/developer-hub",
+      "title": "Developer Hub",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5678,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://composio.dev/auth/pipedrive",
+      "title": "How to connect Pipedrive to Composio with your own OAuth app | Composio",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5380,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://pipedrive.readme.io/docs/oauth-20-overview",
+      "title": "https://pipedrive.readme.io/docs/oauth-20-overview",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://pipedrive.readme.io/docs/registering-a-public-app",
+      "title": "https://pipedrive.readme.io/docs/registering-a-public-app",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:30:35.542Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.pipedrive.com",
+      "final_url": "https://developers.pipedrive.com/",
+      "title": "Pipedrive Developers Corner | Pipedrive API sandbox",
+      "login_wall": true,
+      "observation": "Opened https://developers.pipedrive.com/ → landed on https://developers.pipedrive.com/ (“Pipedrive Developers Corner | Pipedrive API sandbox”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Developers' Corner | Pipedrive API clients | client-nodejs | client-php | pipedrive | python-pipedrive. Buttons/links: Sign up for a Sandbox account | Subscribe | Your Privacy Choices | Your Privacy Choices | Reject Optional | Accept | Confirm My Choices | Back Button.",
+      "shot": "pipedrive-mxaqzodt-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:30:23.540Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

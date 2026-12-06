@@ -1,0 +1,399 @@
+{
+  "app_name": "Instagram",
+  "company": "Meta Platforms, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Connecting external users' Instagram accounts requires Meta App Review for every permission and legal Business Verification before moving to live mode.",
+  "tiers": [
+    {
+      "text": "Standard Access works out of the box without App Review, but calls only succeed for accounts with assigned developer/tester roles on the Meta app.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "use_case": "Internal development and testing with app collaborators",
+      "scopes": "instagram_business_basic, instagram_basic, instagram_content_publish",
+      "access": "self-serve"
+    },
+    {
+      "text": "Advanced Access enables real external users with Professional accounts to authorize the app for reading profiles and media, publishing content, comments, and messages, requiring Meta App Review and Business Verification.",
+      "ev": [
+        "S1",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "unsure": true,
+      "use_case": "Professional account publishing, comments, insights, and messaging for external users",
+      "scopes": "instagram_business_basic, instagram_business_content_publish, instagram_business_manage_comments, instagram_business_manage_messages, instagram_manage_insights",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Professional account publishing, comments, insights, and messaging for external users",
+  "hands_on_min": 180,
+  "hands_on_max": 360,
+  "wait_min_days": 14,
+  "wait_max_days": 28,
+  "wait_basis": {
+    "text": "Third-party guidance notes that obtaining Advanced Access via Meta App Review typically takes 2 to 4 weeks, often requiring Business Verification documentation.",
+    "ev": [
+      "S5",
+      "S6"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log into Meta for Developers (developers.facebook.com), create a Meta Business app, and determine whether your integration uses Instagram Login or Facebook Login.",
+  "steps": [
+    {
+      "text": "Log in to developers.facebook.com and create a new Meta app (Business type).",
+      "ev": [],
+      "unsure": true,
+      "title": "Create Meta App",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Configure App Settings including valid OAuth redirect URIs, Privacy Policy URL, and User Data Deletion Callback.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": true,
+      "title": "Configure App Details and Legal URLs",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Select the Instagram login integration type: Instagram API with Instagram Login (no Page link) or Facebook Login (requires linked Facebook Page).",
+      "ev": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "unsure": true,
+      "title": "Configure Instagram Product & Scopes",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Submit business legal documentation in Meta Business Manager to complete Business Verification.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": true,
+      "title": "Complete Business Verification",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Prepare screencasts and written justifications showing how your AI agent uses each requested scope, and provide test credentials.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": true,
+      "title": "Record Demo and Prepare App Review Submission",
+      "owner": "you",
+      "minutes": 90
+    },
+    {
+      "text": "Submit permissions for App Review to request Advanced Access.",
+      "ev": [
+        "S6",
+        "S7"
+      ],
+      "unsure": true,
+      "title": "Submit App Review",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for Meta reviewer evaluation and resolve any requested clarifications or rejected screencasts.",
+      "ev": [
+        "S6",
+        "S7"
+      ],
+      "unsure": true,
+      "title": "Await App Review Approval",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Switch the Meta app from Development to Live mode so external professional accounts can log in.",
+      "ev": [],
+      "unsure": true,
+      "title": "Switch to Live Mode",
+      "owner": "you",
+      "minutes": 5
+    }
+  ],
+  "requirements": [
+    {
+      "text": "App users must have an Instagram Professional (Business or Creator) account; personal accounts are unsupported.",
+      "ev": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Publicly accessible Privacy Policy URL and Data Deletion Callback URL configured in the app dashboard.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Completed Meta Business Verification with legal company documentation.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Screencast recordings demonstrating exact permission usage and working test user credentials for Meta reviewers.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Scope names differ by login route: Facebook Login uses 'instagram_basic' / 'instagram_content_publish', while Instagram Login uses 'instagram_business_basic' / 'instagram_business_content_publish'.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Short scope strings such as 'business_basic' were deprecated in January 2025 and will fail.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Long-lived access tokens expire after 60 days and must be actively refreshed before expiration.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Standard Access only returns data for users with explicit roles (admin, developer, tester) assigned inside the Meta App dashboard.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "The Instagram Basic Display API was permanently shut down on December 4, 2024, removing all official personal account API access.",
+      "ev": [
+        "S1",
+        "S2",
+        "S4",
+        "S5"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Content publishing requires a stateful three-step container creation and readiness polling flow before publishing, subject to a 100-post daily ceiling per account.",
+      "ev": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "unsure": true
+    }
+  ],
+  "agent_can": [
+    "Draft configuration files and OAuth redirect endpoints",
+    "Prepare text justifications and use-case explanations for App Review scopes",
+    "Implement the 3-step media container polling and publishing logic",
+    "Implement automated 60-day token refresh background jobs"
+  ],
+  "you_must": [
+    "Authenticate with your Meta for Developers account",
+    "Submit legal business verification paperwork in Meta Business Manager",
+    "Host the public Privacy Policy and Data Deletion instructions/callback",
+    "Record screencasts showing the app UI and permission usage for Meta reviewers",
+    "Provide working test credentials for reviewer access"
+  ],
+  "blockers": [
+    {
+      "text": "Target user has a personal Instagram account rather than a Business or Creator account.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": true,
+      "fix": "Instruct the user to switch their Instagram account to a Professional (Business or Creator) account in Instagram app settings."
+    },
+    {
+      "text": "Reviewer rejects app submission due to inability to reproduce the flow or failure of test credentials.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": true,
+      "fix": "Ensure test user accounts have bypasses for 2FA, clearly document login steps, and submit a detailed, end-to-end screen recording."
+    },
+    {
+      "text": "Mismatch between company registration details and Meta Business Verification documents.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": true,
+      "fix": "Ensure legal entity name and address match official corporate filings exactly when submitting to Meta Business Manager."
+    }
+  ],
+  "open_questions": [
+    "What specific review criteria or policies Meta enforces for autonomous AI actions versus user-initiated actions in Instagram DMs and publishing.",
+    "Exact turnaround times for initial App Review responses in current 2026 queue cycles (third-party sources report 2 to 4 weeks total, but official documentation should be consulted for current SLA)."
+  ],
+  "slug": "instagram",
+  "input": "Instagram",
+  "generated_at": "2026-12-05T18:24:30.458Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.facebook.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://handlehaul.com/guides/instagram-api",
+      "title": "Instagram API in 2026: official vs public data | HandleHaul",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13762,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://zernio.com/blog/instagram-api",
+      "title": "Instagram API in 2026: every option, free or paid, explained",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://zernio.com/blog/instagram-graph-api",
+      "title": "Instagram Graph API 2026: Dev Questions Meta's Docs Leave Open",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.outstand.so/blog/instagram-graph-api",
+      "title": "Instagram Graph API: 2026 Developer Guide & Posting API",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.outstand.so/blog/instagram-api-pricing",
+      "title": "Instagram API Pricing 2026: Free Tier, Limits, Real Costs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.getphyllo.com/post/instagram-api-permissions-scopes",
+      "title": "Instagram API Permissions: Every Scope, Explained",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.saurabhdhar.com/blog/6-meta-app-review-approvals-in-one-day-our-secrets",
+      "title": "6 Meta App Review Approvals in One Day: Our Secrets",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login-for-instagram",
+      "title": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login-for-instagram",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.facebook.com/docs/instagram-platform/overview",
+      "title": "https://developers.facebook.com/docs/instagram-platform/overview",
+      "ok": false,
+      "status": 400,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.facebook.com/docs/instagram-platform/app-review",
+      "title": "https://developers.facebook.com/docs/instagram-platform/app-review",
+      "ok": false,
+      "status": 400,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:24:16.889Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.facebook.com",
+      "final_url": "https://developers.facebook.com/",
+      "title": "Social technologies | Meta for Developers",
+      "login_wall": false,
+      "observation": "Opened https://developers.facebook.com/ → landed on https://developers.facebook.com/ (“Social technologies | Meta for Developers”). No sign-in wall; page content was readable. Headings: Social technologies | Get started | What's new | Build with us | 200M+ businesses use our services every month to connect with customers and grow. | Explore all our products. Buttons/links: Facebook | Messenger | Instagram | WhatsApp | Threads | View success stories | Explore all products | More on the blog.",
+      "shot": "instagram-mxaqrk59-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:24:05.044Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://developers.facebook.com/apps/create/",
+      "final_url": "https://business.facebook.com/business/loginpage/?next=https%3A%2F%2Fdevelopers.facebook.com%2Fapps%2Fcreate%2F#",
+      "title": "Meta for Business (formerly Facebook for Business)",
+      "login_wall": true,
+      "observation": "Opened https://developers.facebook.com/apps/create/ → landed on https://business.facebook.com/business/loginpage/?… (“Meta for Business (formerly Facebook for Business)”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: More languages.",
+      "shot": "instagram-mxaqrqd8-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:24:13.443Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

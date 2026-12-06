@@ -1,0 +1,115 @@
+{
+  "about": "Golden facts per spot-checked guide. Each was verified by a person: an exact quote on the provider's own docs, or seen during a signed-in walk. The key-fact eval asks whether the current guide states each one, misses it, or contradicts it. Written 2026-12-06.",
+  "apps": {
+    "slack": [
+      {
+        "id": "slack-code-expiry",
+        "fact": "OAuth authorization codes expire after ten minutes.",
+        "basis": "docs.slack.dev quote: \"expire after ten minutes\""
+      },
+      {
+        "id": "slack-admin-approval",
+        "fact": "A workspace can turn on admin approval so users cannot install any app directly, listed or not.",
+        "basis": "docs.slack.dev quote: \"Workspaces can also enable admin approval requirements so that users can't directly install apps\""
+      },
+      {
+        "id": "slack-listing-threshold",
+        "fact": "An app needs at least 10 active workspaces and 20 monthly active users before it can be listed in the Slack Marketplace.",
+        "basis": "docs.slack.dev quote: \"installed on less than 10 active workspaces and have less than 20 monthly active users\" are not eligible"
+      },
+      {
+        "id": "slack-commercial-listing",
+        "fact": "Commercial apps should be submitted and approved for listing in the Slack Marketplace.",
+        "basis": "docs.slack.dev quote"
+      },
+      {
+        "id": "slack-https-distribution",
+        "fact": "An http://localhost redirect URL is accepted for development, but public distribution requires HTTPS redirect URLs.",
+        "basis": "signed-in walk, Manage Distribution checklist"
+      },
+      {
+        "id": "slack-history-rate-limit",
+        "fact": "Commercially distributed apps not approved for the Slack Marketplace can call conversations.history and conversations.replies only 1 request per minute, with at most 15 objects per request.",
+        "basis": "docs.slack.dev changelog 2025-05-29 quote: \"1 request per minute and will return a maximum of 15 objects per request\""
+      },
+      {
+        "id": "slack-review-eligibility",
+        "fact": "Before Slack Marketplace review, the app must be installed on 10 or more active workspaces.",
+        "basis": "docs.slack.dev review guide quote: \"installed on 10 or more active workspaces\""
+      }
+    ],
+    "notion": [
+      {
+        "id": "notion-owner",
+        "fact": "You must be a workspace owner to create a connection (integration).",
+        "basis": "developers.notion.com quote: \"You are required to be a workspace owner to create a connection\""
+      },
+      {
+        "id": "notion-install-scope",
+        "fact": "Installation scope is chosen at creation time and cannot be changed afterwards.",
+        "basis": "developers.notion.com quote"
+      },
+      {
+        "id": "notion-basic-auth",
+        "fact": "The token exchange authenticates with HTTP Basic auth (client ID and secret).",
+        "basis": "developers.notion.com quote: \"Authorization: Basic <encoded-value>\""
+      },
+      {
+        "id": "notion-no-review",
+        "fact": "Marketplace submission or review is not required to start authorizing users.",
+        "basis": "developers.notion.com quote"
+      },
+      {
+        "id": "notion-capabilities",
+        "fact": "Permissions are chosen as capability checkboxes on the connection, not as OAuth scope strings.",
+        "basis": "signed-in walk, connection configuration page"
+      }
+    ],
+    "gmail": [
+      {
+        "id": "gmail-scope-classes",
+        "fact": "gmail.readonly is a restricted scope and gmail.send is a sensitive scope.",
+        "basis": "signed-in walk, Google Auth Platform Data access page"
+      },
+      {
+        "id": "gmail-restricted-verification",
+        "fact": "Restricted scopes require additional verification and potentially a security assessment.",
+        "basis": "developers.google.com quote"
+      },
+      {
+        "id": "gmail-annual-assessment",
+        "fact": "Apps that access restricted data through a third-party server must pass an annual security assessment by a Google-approved assessor.",
+        "basis": "developers.google.com quote"
+      },
+      {
+        "id": "gmail-auth-platform",
+        "fact": "The OAuth consent screen is now configured in Google Auth Platform (Branding, Audience, Data access, Verification centre).",
+        "basis": "signed-in walk: old consent-screen URL redirects there"
+      },
+      {
+        "id": "gmail-redirect-https",
+        "fact": "With a sensitive scope in use, a plain-http non-localhost redirect URI is rejected, while http://localhost is accepted.",
+        "basis": "signed-in walk, Create OAuth client form"
+      }
+    ],
+    "linkedin": [
+      {
+        "id": "linkedin-open-permissions",
+        "fact": "Only Open Permissions (such as Sign In with LinkedIn and Share on LinkedIn) are available to all developers without special approval.",
+        "basis": "learn.microsoft.com quote"
+      },
+      {
+        "id": "linkedin-marketing-approval",
+        "fact": "Advertising and marketing (Community Management, company page) permissions must be applied for and approved.",
+        "basis": "learn.microsoft.com quote: \"must be approved\""
+      }
+    ],
+    "shopify": [
+      {
+        "id": "shopify-emergency-contact",
+        "fact": "Submitting an app for App Store review requires an emergency contact email and phone number.",
+        "basis": "shopify.dev quote"
+      }
+    ]
+  }
+}

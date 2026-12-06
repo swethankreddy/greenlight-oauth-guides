@@ -1,0 +1,79 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Callback URL",
+      "value": "{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must match the redirect_uri parameter used in authorization calls."
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Required when enabling distribution/sharing in the developer console."
+    },
+    {
+      "field": "Vendor name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "read:jira-work",
+      "purpose": "Read Jira issues and work items.",
+      "justification": "Allows the AI agent to read Jira issue details, work items, and related metadata to understand user tasks. This access is required to display and analyze relevant issue context for the user. Only data permitted by the user's Jira permissions is retrieved.",
+      "in_guide": true
+    },
+    {
+      "scope": "write:jira-work",
+      "purpose": "Create and update Jira issues.",
+      "justification": "Allows the AI agent to create, update, and manage Jira issues on behalf of the user. This is necessary to execute user-requested changes and automate ticket workflows. It operates strictly within the authenticating user's existing Jira permissions.",
+      "in_guide": true
+    },
+    {
+      "scope": "read:jira-user",
+      "purpose": "View Jira user profiles.",
+      "justification": "Allows the AI agent to look up Jira user profile details such as assignees and reporters. This ensures issues can be accurately assigned and associated with team members. The agent only reads user information needed to fulfill issue operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "manage:jira-project",
+      "purpose": "Manage Jira projects.",
+      "justification": "Allows the AI agent to access and configure Jira project settings as needed for issue organization. This enables project-level operations requested by the user within their Jira workspace. Operations are constrained by the authenticating user's Jira project permissions.",
+      "in_guide": true
+    },
+    {
+      "scope": "offline_access",
+      "purpose": "Refresh access tokens for offline capabilities.",
+      "justification": "Enables the application to obtain refresh tokens to maintain connectivity without prompting the user to re-authorize repeatedly. This allows background processing and scheduled tasks to complete reliably. Access can be revoked by the user at any time.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Provide a valid Privacy Policy URL when enabling app distribution (sharing) in the developer console."
+  ],
+  "env": [
+    {
+      "name": "JIRA_CLIENT_ID",
+      "note": "Client ID from Atlassian developer console Settings"
+    },
+    {
+      "name": "JIRA_CLIENT_SECRET",
+      "note": "Client Secret from Atlassian developer console Settings"
+    }
+  ],
+  "caveats": [],
+  "slug": "jira",
+  "generated_at": "2026-12-05T19:20:11.043Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:20:49.905Z"
+}

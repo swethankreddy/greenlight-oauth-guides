@@ -1,0 +1,355 @@
+{
+  "app_name": "Xero",
+  "company": "Xero Limited",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Standard OAuth 2.0 integration is self-serve up to an uncertified connection cap, but scaling to production users or listing requires formal security assessments and partner certification.",
+  "tiers": [
+    {
+      "text": "Self-serve creation of OAuth 2.0 app for testing and small-scale connections using standard accounting scopes without prior review.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Development, testing, and initial connections using standard accounting data",
+      "scopes": "accounting.transactions, accounting.contacts, accounting.settings, offline_access",
+      "access": "self-serve"
+    },
+    {
+      "text": "Production multi-tenant apps scaling beyond initial caps or publishing to the Xero App Store must undergo partner review, meet security standards, and complete compliance evaluations.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Production AI agent acting across multiple external customer organisations",
+      "scopes": "All standard accounting scopes at scale + offline_access",
+      "access": "review required"
+    },
+    {
+      "text": "Integrations accessing Practice Manager, HQ, Tax, or certified developer partner programs require mandatory annual self-assessments or partner vetting.",
+      "ev": [
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "Practice management, tax integrations, and certified developer partner status",
+      "scopes": "Xero Practice Manager, Xero HQ, Xero Tax",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Production AI agent acting across multiple external customer organisations",
+  "hands_on_min": 120,
+  "hands_on_max": 360,
+  "wait_min_days": 14,
+  "wait_max_days": 45,
+  "wait_basis": {
+    "text": "Technical partner certification and review typically require 2 to 6 weeks, with security assessment remediation allowing up to 30 to 60 days.",
+    "ev": [
+      "S2"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign up for a free developer account at developer.xero.com and create a new OAuth app in the My Apps console.",
+  "steps": [
+    {
+      "text": "Create a free Xero Developer account and log in to the My Apps console.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Register developer account",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Click 'New app' and enter the App name, integration type, redirect URIs, and company URL.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Create OAuth application",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Generate and securely store the Client ID and Client Secret from the Configuration tab.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Retrieve credentials",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Implement OAuth 2.0 flow with offline_access, encrypting refresh tokens using AES-128+ at rest and TLS 1.2+ in transit.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Implement authentication and security standards",
+      "owner": "agent",
+      "minutes": 90
+    },
+    {
+      "text": "Publish a publicly accessible privacy policy and dedicated landing page detailing the integration.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Publish policies and documentation",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Submit application for partner certification or complete the security self-assessment once scaling.",
+      "ev": [
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Submit for certification review",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Wait for Xero Developer team evaluation, feedback, or remediation notices.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": true,
+      "title": "Awaiting partner approval",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Mandatory use of OAuth 2.0; OAuth 1.0a is deprecated and non-compliant.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Persistent storage of refresh tokens must be encrypted using a symmetric algorithm such as AES-128 or greater.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Mandatory transport encryption using TLS version 1.2 with AES 256 or higher and SHA-256.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publicly accessible privacy policy on the integration website.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Annual security self-assessment for consumers with over 1,000 connections or accessing Practice/Tax APIs.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Apps are self-serve for early testing and initial users, but formal certification is needed to lift connection caps or list on the App Store.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The offline_access scope is mandatory if your agent needs long-lived access to refresh tokens for autonomous execution.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Multi-tenant integrations require explicit handling and storage of tenant_id per connected organization.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Redirect endpoints receiving tokens must issue an HTTP 302 redirect instead of serving HTML response bodies to prevent token leakage via Referer headers.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft code for the OAuth 2.0 authorization code flow and token refresh handling.",
+    "Generate encryption implementations for storing refresh tokens with AES-256.",
+    "Formulate API calls passing the required tenant context headers.",
+    "Verify redirect URI matching and configuration fields."
+  ],
+  "you_must": [
+    "Log into the Xero Developer portal and accept developer terms.",
+    "Generate and configure the client secret in production secret managers.",
+    "Publish the legal terms, privacy policy, and public landing page.",
+    "Complete and submit the security self-assessment questionnaire when scaling past connection thresholds."
+  ],
+  "blockers": [
+    {
+      "text": "Failing to meet Xero API security specifications (e.g. unencrypted tokens, insecure hosting, lack of TLS 1.2+).",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": false,
+      "fix": "Audit app infrastructure against DSPANZ/Xero security requirements and submit remediation plan within 30 days."
+    },
+    {
+      "text": "Missing offline_access scope preventing unattended agent workflows once access tokens expire.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Add offline_access to authorization request scopes and re-authenticate."
+    }
+  ],
+  "open_questions": [
+    "What is the exact current connection limit (typically 25) before an uncertified app must complete mandatory App Store certification?",
+    "Does Xero enforce paid developer platform subscription tiers (Core/Plus) for private multi-tenant AI agents that do not list on the public App Store?"
+  ],
+  "slug": "xero",
+  "input": "Xero",
+  "generated_at": "2026-12-05T18:34:59.273Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.xero.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.xero.com/",
+      "title": "Xero Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2581,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.xero.com/partner/security-standard-for-xero-api-consumers",
+      "title": "Security standard for Xero api consumers — Xero Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6830,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://nango.dev/docs/api-integrations/xero/how-to-register-your-own-xero-api-oauth-app",
+      "title": "How to register your own Xero OAuth app - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.xero.com/partner/security-requirements-for-developer-partners",
+      "title": "Security – requirements for developer partners — Xero Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1868,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.xero.com/partner/xero-developer-partner-terms-of-agreement",
+      "title": "Xero Developer Partner – terms of agreement — Xero Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5655,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/overview",
+      "title": "OAuth 2.0 — Xero Developer",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 30,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow",
+      "title": "The standard authorization code flow — Xero Developer",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 57,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.xero.com/documentation/guides/oauth2/scopes",
+      "title": "Scopes — Xero Developer",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 27,
+      "accessed_at": "2026-12-05T18:34:42.243Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.xero.com",
+      "final_url": "https://developer.xero.com/",
+      "title": "Xero Developer Platform",
+      "login_wall": false,
+      "observation": "Opened https://developer.xero.com/ → landed on https://developer.xero.com/ (“Xero Developer Platform”). No sign-in wall; page content was readable. Headings: Xero Developer: Powering Your Innovation and Growth | What do you want to build? | Build an app for your own organisation | Build or integrate an existing app for many organisations | Build an app for a client | Who are you?. Buttons/links: Getting Started | Grow with Xero | Documentation | Tools | Support | Manage cookies | Reject Non-Essential | Accept All.",
+      "shot": "xero-mxar4u51-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:34:24.282Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://developer.xero.com/myapps",
+      "final_url": "https://login.xero.com/identity/user/login?ReturnUrl=%2Fidentity%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dxero_dxt_devportal_ui%26redirect_uri%3Dhttps%253A%252F%252Fdeveloper.xero.com%252Foidc%252Fcallback.html%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520email%2520xero_frontend-apis%2520xero_dxt_devportal_api%2520xero_frontend-platform-apis%2520xero_ecosystem_marketplace-api.reviews.readwrite%26state%3D55096582035b4193ab8c315a953aed23%26code_challenge%3DV4w8SohzD_5-0HrtB-j6MyDLGA5Smd4S95lG-hyt-V8%26code_challenge_method%3DS256%26response_mode%3Dquery",
+      "title": "Login | Xero Accounting Software",
+      "login_wall": true,
+      "observation": "Opened https://developer.xero.com/myapps → landed on https://login.xero.com/identity/user/login?… (“Login | Xero Accounting Software”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in to your account. Buttons/links: Log in | Use password instead.",
+      "shot": "xero-mxar50xq-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:34:33.088Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

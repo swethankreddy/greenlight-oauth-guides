@@ -1,0 +1,131 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Must have at least 3 Latin letters/digits and cannot contain 'Pinterest'"
+    },
+    {
+      "field": "Privacy policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be live, publicly accessible, and hosted on a domain clearly associated with your app/company"
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Secure redirect URIs configured with exact match validation"
+    },
+    {
+      "field": "Use case descriptions",
+      "value": "The app connects user accounts to manage Pinterest boards, publish Pins, and view pin/user analytics directly through an automated AI agent workflow.",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "boards:read",
+      "purpose": "Read user boards to identify posting destinations and fetch board configurations",
+      "justification": "Our application needs to read board information so users can select existing boards for automated content organization. Without this scope, the agent cannot identify destination boards for user content.",
+      "in_guide": true
+    },
+    {
+      "scope": "boards:write",
+      "purpose": "Create and manage boards on behalf of the user",
+      "justification": "This scope allows the application to automatically create and update boards specified by the user. It is required to organize generated Pins into relevant board categories.",
+      "in_guide": true
+    },
+    {
+      "scope": "pins:read",
+      "purpose": "Fetch user pins and related pin metrics",
+      "justification": "The application requires access to existing Pins to verify published status and display pin performance analytics to the user. This ensures users can track the engagement of published content.",
+      "in_guide": true
+    },
+    {
+      "scope": "pins:write",
+      "purpose": "Create and publish live user Pins",
+      "justification": "This scope enables the core function of publishing user-approved Pins directly to their Pinterest boards. Without this permission, the agent cannot perform automated Pin creation.",
+      "in_guide": true
+    },
+    {
+      "scope": "ads:read",
+      "purpose": "Access reporting and analytics data associated with the user account",
+      "justification": "This scope is used to retrieve performance metrics and analytics on behalf of the user. It allows the integration to provide unified reporting on account activities.",
+      "in_guide": true
+    },
+    {
+      "scope": "ads:write",
+      "purpose": "Manage marketing and campaign assets for the account",
+      "justification": "Allows the app to manage campaign settings and promotional assets as defined by the user workflow. It is required for automating campaign-related publishing operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "catalogs:read",
+      "purpose": "Read product catalogs and collections",
+      "justification": "Used to access product catalogs so the agent can reference catalog items when creating Pins. This ensures Pins can be populated with accurate product metadata.",
+      "in_guide": true
+    },
+    {
+      "scope": "catalogs:write",
+      "purpose": "Manage catalog feeds and items",
+      "justification": "Enables the application to update and organize catalog feeds connected to the user profile. This is required for maintaining synchronized product listings.",
+      "in_guide": true
+    },
+    {
+      "scope": "user_accounts:read",
+      "purpose": "Retrieve user profile details for account identification",
+      "justification": "The app reads the user's basic profile details to confirm identity and associate API operations with the correct account. It ensures user data is mapped correctly inside our service.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "What is the primary use case of the application?",
+      "draft": "The application enables users to manage their Pinterest boards, automate the publishing of live Pins, and view performance analytics through our integration."
+    },
+    {
+      "question": "How do you handle user authentication and authorization?",
+      "draft": "We implement the standard Pinterest OAuth 2.0 authorization code flow where users explicitly log in on Pinterest's consent screen and approve requested scopes. Basic authentication with client credentials is used to securely exchange codes for access and refresh tokens."
+    },
+    {
+      "question": "Where is the privacy policy hosted and how does it protect user data?",
+      "draft": "Our privacy policy is publicly accessible at {{PRIVACY_POLICY_URL}} on our associated domain, outlining our data handling practices, user data retention, and how users can revoke access."
+    }
+  ],
+  "demo_video_script": [
+    "Step 1: Open the application interface and initiate the Pinterest connection process.",
+    "Step 2: Show the browser navigating to the live Pinterest OAuth consent screen, displaying the requested scopes.",
+    "Step 3: Complete the interactive user authorization and show the redirect back to the application.",
+    "Step 4: Execute a live API action demonstrating Pin and Board creation in real time without wireframes or manual cookie entry.",
+    "Step 5: Verify the created Pin and Board directly within the user's Pinterest account."
+  ],
+  "privacy_checklist": [
+    "Must be live and publicly accessible.",
+    "Must be hosted on a domain clearly associated with your app/company.",
+    "Must not be generic or inaccessible."
+  ],
+  "env": [
+    {
+      "name": "PINTEREST_CLIENT_ID",
+      "note": "Retrieved from My Apps in the Pinterest developer portal"
+    },
+    {
+      "name": "PINTEREST_CLIENT_SECRET",
+      "note": "Retrieved from My Apps in the Pinterest developer portal; used for Basic auth token exchange"
+    },
+    {
+      "name": "PINTEREST_REDIRECT_URI",
+      "note": "Configured exact match callback URI"
+    }
+  ],
+  "caveats": [
+    "Review turnaround times for Trial access and Standard access upgrades rely on uncertain statements; Trial may take business days while Standard upgrade times have no published SLA and can take several weeks.",
+    "Approval requirements for initial Trial access are marked uncertain regarding whether manual review is enforced prior to development testing."
+  ],
+  "slug": "pinterest",
+  "generated_at": "2026-12-05T19:20:26.807Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:24:52.653Z"
+}

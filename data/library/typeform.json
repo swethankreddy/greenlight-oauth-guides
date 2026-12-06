@@ -1,0 +1,337 @@
+{
+  "app_name": "Typeform",
+  "company": "Typeform",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Fully self-serve OAuth 2.0 app registration in the account admin panel with no mandatory app review before real users can connect.",
+  "tiers": [
+    {
+      "text": "Full self-serve access to read and create forms, responses, webhooks, themes, images, and workspaces using standard OAuth scopes.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Read and manage forms, responses, and webhooks",
+      "scopes": "accounts:read, forms:read, forms:write, responses:read, responses:delete, webhooks:read, webhooks:write, workspaces:read, workspaces:write, offline",
+      "access": "self-serve"
+    },
+    {
+      "text": "Automated enterprise user provisioning via SCIM requires an Enterprise plan with SSO configured.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Automated account user provisioning via SCIM",
+      "scopes": "SCIM / Enterprise API",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Read and manage forms, responses, and webhooks",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Typeform OAuth apps can be registered and used immediately without a submission or approval process.",
+    "ev": [
+      "S1",
+      "S3"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to your Typeform account and navigate to Developer Apps in the organization dropdown menu.",
+  "steps": [
+    {
+      "text": "Sign in to your Typeform account via the web UI.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Log in to Typeform",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Click the organization dropdown menu in the upper-left corner and select Developer Apps.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Navigate to Developer Apps",
+      "owner": "you",
+      "minutes": 1
+    },
+    {
+      "text": "Click 'Register a new app' and supply App Name, App website URL, and Redirect URI(s).",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Register Application",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy the client_secret immediately upon creation because it is displayed only once. Note the client_id.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Secure Client Credentials",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Implement OAuth 2.0 authorization code flow pointing to https://api.typeform.com/oauth/authorize and https://api.typeform.com/oauth/token, ensuring the 'offline' scope is requested for refresh tokens.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth Flow and Scopes",
+      "owner": "agent",
+      "minutes": 20
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid Typeform account to register the application.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Valid production redirect URI with a verified SSL/TLS certificate (self-signed certificates are rejected).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "App website homepage URL.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "You must include the 'offline' scope in your authorization request if you want Typeform to issue a refresh token.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "OAuth clients are region-specific; apps registered for the standard environment do not work against the EU data center (api.typeform.eu), which requires separate registration.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Rate limits on Typeform REST APIs are restricted to 2 requests per second per token.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The /me endpoint returns only the authenticated user profile; there is no REST endpoint to enumerate all users across an account.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the OAuth 2.0 authorization URL with required scopes including 'offline'",
+    "Implement the authorization code exchange and token refresh logic",
+    "Configure API requests using Bearer authentication"
+  ],
+  "you_must": [
+    "Sign in to Typeform and register the OAuth application in the Developer Apps panel",
+    "Copy and securely store the client_secret upon app registration",
+    "Host the application on a domain with a valid SSL/TLS certificate"
+  ],
+  "blockers": [
+    {
+      "text": "Client secret is shown only once and cannot be viewed later.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Use the 'Regenerate client secret' button inside the Edit app panel in Developer Apps."
+    },
+    {
+      "text": "Using a self-signed SSL/TLS certificate on the redirect URI will cause authorization failures.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Deploy your callback endpoint behind a trusted, publicly validated CA certificate."
+    }
+  ],
+  "open_questions": [
+    "Whether Typeform has unannounced user count thresholds or quotas for unverified multi-tenant apps before requiring a partner directory listing."
+  ],
+  "slug": "typeform",
+  "input": "Typeform",
+  "generated_at": "2026-12-05T18:26:23.566Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://admin.typeform.com/user/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.typeform.com/developers/get-started/applications/",
+      "title": "Create applications that integrate with Typeform's APIs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13262,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.typeform.com/developers/get-started/scopes/",
+      "title": "OAuth 2.0 scopes for your applications",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6948,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://nango.dev/docs/api-integrations/typeform/how-to-register-your-own-typeform-api-oauth-app",
+      "title": "How to register your own Typeform OAuth app - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.cdata.com/kb/tech/typeform-jdbc-pentaho-data-integration.rst",
+      "title": "Integrate Typeform Data in Pentaho Data Integration",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6964,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://pathfix.com/integrations/typeform/",
+      "title": "Pathfix | Typeform OAuth Integration",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2628,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.n8n.io/integrations/builtin/credentials/typeform",
+      "title": "Typeform credentials | Nodes | n8n Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 10909,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.stitchflow.com/user-management/typeform/api",
+      "title": "Typeform User Management API Guide | Stitchflow",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://formbricks.com/blog/typeform-review",
+      "title": "Typeform Review 2026: G2, Trustpilot Scores and Complaints",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.jetadmin.io/blog/typeform-review/",
+      "title": "Typeform Review 2026: Features, Pros, and Cons",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://admin.typeform.com/login?redirect_uri=https%3A%2F%2Fadmin.typeform.com%2Fuser%2Fapps",
+      "title": "Typeform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 20,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.postman.com/typeform/typeform-public-workspace/documentation/sau1ujn/typeform-api-reference",
+      "title": "Postman",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 39,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.g2.com/products/typeform/reviews",
+      "title": "https://www.g2.com/products/typeform/reviews",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:11.425Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://admin.typeform.com/user/apps",
+      "final_url": "https://admin.typeform.com/login?redirect_uri=https%3A%2F%2Fadmin.typeform.com%2Fuser%2Fapps",
+      "title": "Typeform",
+      "login_wall": true,
+      "observation": "Opened https://admin.typeform.com/user/apps → landed on https://admin.typeform.com/login?… (“Typeform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Cookie consent | Cookie Preference Centre | Cookie Preference Centre | Your Privacy | Strictly Necessary Cookies | Analytics Cookies. Buttons/links: English | Continue with Google | Continue with Microsoft | Continue with email | Log in with SSO | Cookie settings | Back Button | Filter Button.",
+      "shot": "typeform-mxaqu57b-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:06.101Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

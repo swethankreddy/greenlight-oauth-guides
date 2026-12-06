@@ -1,0 +1,97 @@
+{
+  "portal_fields": [
+    {
+      "field": "Callback URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must be HTTPS"
+    },
+    {
+      "field": "PKCE",
+      "value": "Enabled",
+      "note": ""
+    },
+    {
+      "field": "Refresh Token Rotation",
+      "value": "Enabled",
+      "note": ""
+    },
+    {
+      "field": "Idle Refresh Token Timeout",
+      "value": "30 days",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "api",
+      "purpose": "Provides programmatic access to Salesforce data via REST and SOAP APIs for the agent.",
+      "justification": "This scope is required for the integration to read and write records across the user's Salesforce instance via standard APIs. The application executes automated workflows on behalf of the authorized user. Access is restricted to the permissions configured for the authenticated user.",
+      "in_guide": true
+    },
+    {
+      "scope": "refresh_token",
+      "purpose": "Allows the agent to obtain new access tokens when they expire without re-prompting the user.",
+      "justification": "This scope allows the application to maintain background connectivity and execute scheduled tasks when the user is not actively logged in. Token refresh is governed by refresh token rotation and idle expiration controls. It prevents unnecessary re-authorization interruptions.",
+      "in_guide": true
+    },
+    {
+      "scope": "offline_access",
+      "purpose": "Enables persistent offline operations and token renewal when the user is offline.",
+      "justification": "This scope ensures the integration can securely refresh its session to process ongoing background sync operations. It allows continuous agent access subject to rotation and revocation settings. It is required alongside refresh token handling for offline operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "custom packaging",
+      "purpose": "Required for 2GP managed packaging and distribution on AgentExchange.",
+      "justification": "This permission is necessary to bundle the External Client App components into a second-generation (2GP) managed package. It enables installation, version management, and distribution through AgentExchange. It ensures components are properly scoped and deployed into subscriber orgs.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "What is the architecture and data flow between Salesforce and your external endpoints?",
+      "draft": "Data flows securely via standard HTTPS APIs between the customer's Salesforce instance and our backend services. Integration components and API calls conform to the documented data flow diagrams, using PKCE-secured OAuth authorization and refresh token rotation."
+    },
+    {
+      "question": "How does the application satisfy OAuth technical security controls?",
+      "draft": "The External Client App implements PKCE on all OAuth authorization flows, enforces Refresh Token Rotation (RTR), and applies a 30-day idle refresh token timeout to prevent stale credential abuse."
+    },
+    {
+      "question": "What automated security scans have been completed?",
+      "draft": "Automated code analyzers, including Salesforce Code Analyzer, and vulnerability scans have been executed on all package code, composite components, and backend services, with documented explanations provided for any scanner false positives."
+    },
+    {
+      "question": "How are test credentials provided for security review?",
+      "draft": "Live test environment credentials, including functional API and OAuth access, are provided in the Partner Console for security team penetration testing."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "SALESFORCE_CLIENT_ID",
+      "note": "Consumer Key / Client ID of the External Client App"
+    },
+    {
+      "name": "SALESFORCE_CLIENT_SECRET",
+      "note": "Consumer Secret / Client Secret if applicable"
+    },
+    {
+      "name": "SALESFORCE_REDIRECT_URI",
+      "note": "Registered HTTPS OAuth callback URL"
+    }
+  ],
+  "caveats": [
+    "The 4 to 8 week security review timeline is marked uncertain in the guide.",
+    "The deprecation of legacy Connected Apps in favor of External Client Apps (ECAs) is marked uncertain in the guide.",
+    "The requirement for PKCE, Refresh Token Rotation, and a 30-day idle refresh token timeout is marked uncertain in the guide; verify current technical requirements in Setup.",
+    "Subscriber orgs blocking unmanaged apps via API Access Control (OAUTH_APP_BLOCKED) is marked uncertain."
+  ],
+  "slug": "salesforce",
+  "generated_at": "2026-12-05T19:20:26.771Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:18:55.904Z"
+}

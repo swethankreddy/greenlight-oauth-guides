@@ -1,0 +1,83 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "User support email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "Developer contact email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "User Type",
+      "value": "External",
+      "note": ""
+    },
+    {
+      "field": "Authorized redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must be HTTPS"
+    },
+    {
+      "field": "Privacy Policy",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "must be publicly accessible"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/calendar.events",
+      "purpose": "Read, create, and manage user calendar events",
+      "justification": "Our application needs this scope to read, create, and edit calendar events directly on behalf of the user as part of the core scheduling features. Narrower read-only scopes or freebusy scopes are insufficient because the user explicitly asks the agent to create and update their appointments. All data is handled strictly in accordance with Google API Services User Data Policy to perform these user-directed actions.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Scope justification: Why does your application need each requested sensitive scope?",
+      "draft": "Our application requests https://www.googleapis.com/auth/calendar.events so users can view, create, and update calendar appointments directly through the agent interface. Narrower scopes like calendar.freebusy or calendar.events.readonly are insufficient because the app actively schedules and modifies events at the user's direction."
+    },
+    {
+      "question": "How is user data handled?",
+      "draft": "User calendar data is accessed strictly to read, create, or update user-requested events in accordance with the Google API Services User Data Policy. Data is only processed to deliver scheduling actions requested directly by the user."
+    }
+  ],
+  "demo_video_script": [
+    "Open the browser showing the application and start the OAuth grant process.",
+    "Show the full browser URL bar clearly displaying the client_id parameter in English.",
+    "Display the OAuth consent screen listing the requested https://www.googleapis.com/auth/calendar.events scope and grant access.",
+    "Demonstrate within the application how the app uses the granted scope to read, create, or edit user calendar events."
+  ],
+  "privacy_checklist": [
+    "Must be publicly accessible",
+    "Must comply with and agree to the Google API Services User Data Policy"
+  ],
+  "env": [
+    {
+      "name": "GOOGLE_CALENDAR_CLIENT_ID",
+      "note": "OAuth 2.0 Client ID for Web application from Google Cloud Console"
+    },
+    {
+      "name": "GOOGLE_CALENDAR_CLIENT_SECRET",
+      "note": "OAuth 2.0 Client Secret from Google Cloud Console"
+    }
+  ],
+  "caveats": [
+    "Review turnaround times (sensitive scope reviews taking 3 to 10 business days) and Trust & Safety review steps are marked as uncertain in the guide.",
+    "The broader scopes https://www.googleapis.com/auth/calendar (full calendar control) and redundant read-only scopes (calendar.events.readonly, calendar.readonly) listed under the headline tier were excluded to adhere to least-privilege principles, relying solely on https://www.googleapis.com/auth/calendar.events."
+  ],
+  "slug": "google-calendar",
+  "generated_at": "2026-12-05T19:20:03.936Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:07:45.815Z"
+}

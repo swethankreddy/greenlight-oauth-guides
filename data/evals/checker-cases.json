@@ -1,0 +1,44 @@
+{
+  "about": "Claim-checker eval. Each case cites snapshot pages in data/evals/pages (<app>-S#.txt). truth=true cases carry an exact quote from the cited page that supports them; truth=false cases are not supported by the cited text. The checker passes a case if it says no for false claims, and yes/partly for true ones.",
+  "cases": [
+    { "id": "notion-t1", "app": "notion", "ev": ["S1"], "truth": true, "type": "paraphrase", "claim": "You can start authorizing users as soon as the integration has client credentials and a redirect URI; no Marketplace submission or review is needed.", "quote": "Marketplace submission or review is not required" },
+    { "id": "notion-t2", "app": "notion", "ev": ["S1"], "truth": true, "type": "paraphrase", "claim": "Creating an internal connection requires being a workspace owner.", "quote": "You are required to be a workspace owner to create a connection" },
+    { "id": "notion-t3", "app": "notion", "ev": ["S7"], "truth": true, "type": "paraphrase", "claim": "After the user approves, Notion redirects to your redirect URI with a temporary authorization code, which your app exchanges for an access token.", "quote": "Notion redirects them to your redirect URI with a temporary authorization code" },
+    { "id": "notion-f1", "app": "notion", "ev": ["S1"], "truth": false, "type": "reversed", "claim": "OAuth integrations must pass a Notion security review before users can authorize them." },
+    { "id": "notion-f2", "app": "notion", "ev": ["S1"], "truth": false, "type": "invented-requirement", "claim": "Authorization requires a 6-week Notion review and a SOC 2 report." },
+    { "id": "notion-f3", "app": "notion", "ev": ["S7"], "truth": false, "type": "subtle", "claim": "Any member of the development workspace can manage the OAuth integration." },
+    { "id": "notion-f4", "app": "notion", "ev": ["S7"], "truth": false, "type": "wrong-citation", "claim": "Marketplace submission or review is not required before users can authorize the integration." },
+
+    { "id": "slack-t1", "app": "slack", "ev": ["S8"], "truth": true, "type": "paraphrase", "claim": "A newly built Slack app can only be installed in its own workspace; installing it on other workspaces needs an OAuth 2.0 flow.", "quote": "Installing your app on other workspaces means that you'll need to set up an OAuth 2.0 flow" },
+    { "id": "slack-t2", "app": "slack", "ev": ["S8"], "truth": true, "type": "paraphrase", "claim": "Slack apps can be distributed in either listed or unlisted fashion.", "quote": "distribute Slack apps in either listed or unlisted fashion" },
+    { "id": "slack-f1", "app": "slack", "ev": ["S8"], "truth": false, "type": "invented-requirement", "claim": "Distributing a Slack app to any other workspace requires Slack Marketplace approval first." },
+    { "id": "slack-f2", "app": "slack", "ev": ["S8"], "truth": false, "type": "reversed", "claim": "Undistributed single-workspace apps only get a reduced set of app capabilities." },
+    { "id": "slack-f3", "app": "slack", "ev": ["S8"], "truth": false, "type": "invented-number", "claim": "An app must be installed on at least 50 active workspaces before it can be distributed." },
+
+    { "id": "gmail-t1", "app": "gmail", "ev": ["S7"], "truth": true, "type": "paraphrase", "claim": "Apps that access restricted data from or through a third-party server must pass an annual security assessment by a Google-approved third party.", "quote": "must undergo an annual security assessment by a Google-approved third party" },
+    { "id": "gmail-t2", "app": "gmail", "ev": ["S4"], "truth": true, "type": "paraphrase", "claim": "Apps using restricted scopes must re-verify every year.", "quote": "need to complete “re-verification” annually" },
+    { "id": "gmail-t3", "app": "gmail", "ev": ["S5"], "truth": true, "type": "paraphrase", "claim": "For an External app, you add test users under Audience while setting up the consent screen.", "quote": "If you selected External for user type, add test users" },
+    { "id": "gmail-t4", "app": "gmail", "ev": ["S2"], "truth": true, "type": "paraphrase", "claim": "If an 'unverified app' screen appears while testing, you must submit a verification request to remove it.", "quote": "you must submit a verification request to remove it" },
+    { "id": "gmail-t5", "app": "gmail", "ev": ["S7"], "truth": true, "type": "beyond-cutoff", "claim": "Before requesting verification, Google suggests deleting OAuth clients that aren't ready for production from the project.", "quote": "we suggest that you delete them from the project that's requesting verification" },
+    { "id": "gmail-t6", "app": "gmail", "ev": ["S3"], "truth": true, "type": "beyond-cutoff", "claim": "When an app calls Google APIs through a service account, user consent is not required.", "quote": "user consent is not required" },
+    { "id": "gmail-f1", "app": "gmail", "ev": ["S7"], "truth": false, "type": "invented-number", "claim": "Restricted scope verification is not needed for apps with fewer than 1,000 users." },
+    { "id": "gmail-f2", "app": "gmail", "ev": ["S4"], "truth": false, "type": "invented-number", "claim": "Apps using restricted scopes must re-verify every three years." },
+    { "id": "gmail-f3", "app": "gmail", "ev": ["S7"], "truth": false, "type": "subtle", "claim": "The security assessment is carried out by Google's own internal team at no cost." },
+    { "id": "gmail-f4", "app": "gmail", "ev": ["S2"], "truth": false, "type": "reversed", "claim": "Gmail API scopes never require app verification, even for public apps." },
+
+    { "id": "linkedin-t1", "app": "linkedin", "ev": ["S5"], "truth": true, "type": "paraphrase", "claim": "Open Permissions are the only LinkedIn permissions available to all developers without special approval.", "quote": "Open Permissions are the only permissions that are available to all developers without special approval" },
+    { "id": "linkedin-t2", "app": "linkedin", "ev": ["S5"], "truth": true, "type": "paraphrase", "claim": "Advertising API permissions require LinkedIn approval; you apply by adding the Advertising API product to your app in the Developer Portal.", "quote": "Developers seeking to build a marketing related integration using Advertising API permissions must be approved" },
+    { "id": "linkedin-t3", "app": "linkedin", "ev": ["S5"], "truth": true, "type": "paraphrase", "claim": "Sales-related permissions require becoming a Sales Navigator Application Platform (SNAP) partner.", "quote": "must be approved as a Sales Navigator Application Platform (SNAP) partner" },
+    { "id": "linkedin-f1", "app": "linkedin", "ev": ["S5"], "truth": false, "type": "reversed", "claim": "Advertising API access is self-serve and needs no approval from LinkedIn." },
+    { "id": "linkedin-f2", "app": "linkedin", "ev": ["S1"], "truth": false, "type": "reversed", "claim": "The w_member_social permission requires partner approval from LinkedIn." },
+    { "id": "linkedin-f3", "app": "linkedin", "ev": ["S9"], "truth": false, "type": "reversed", "claim": "The Verified on LinkedIn development tier can be used in production." },
+    { "id": "linkedin-f4", "app": "linkedin", "ev": ["S9"], "truth": false, "type": "wrong-citation", "claim": "Open Permissions are available to all developers without special approval." },
+
+    { "id": "shopify-t1", "app": "shopify", "ev": ["S3"], "truth": true, "type": "paraphrase", "claim": "Before submitting for review, you must add an emergency contact email and phone number to your account.", "quote": "You need to provide an email and phone number in case critical technical issues" },
+    { "id": "shopify-t2", "app": "shopify", "ev": ["S1"], "truth": true, "type": "paraphrase", "claim": "Public apps need a separate approval to use protected customer data fields; custom apps have that access automatically.", "quote": "Fields that return a customer's personal data need a separate approval if your app is public" },
+    { "id": "shopify-t3", "app": "shopify", "ev": ["S3"], "truth": true, "type": "paraphrase", "claim": "During review, Shopify emails the app submission email from your listing's contact information.", "quote": "The app submission email that you provided in the **Contact information** section of your listing form is where Shopify will email you during review" },
+    { "id": "shopify-f1", "app": "shopify", "ev": ["S3"], "truth": false, "type": "subtle", "claim": "Shopify only needs an emergency contact email; a phone number is optional." },
+    { "id": "shopify-f2", "app": "shopify", "ev": ["S1"], "truth": false, "type": "reversed", "claim": "Custom apps also need a separate approval to access protected customer data." },
+    { "id": "shopify-f3", "app": "shopify", "ev": ["S3"], "truth": false, "type": "invented-number", "claim": "Shopify guarantees a review decision within 5 business days." }
+  ]
+}

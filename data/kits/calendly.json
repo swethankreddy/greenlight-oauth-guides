@@ -1,0 +1,84 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "https only for Production; http://localhost allowed for Sandbox. Exactly one redirect URI can be entered per OAuth app configuration."
+    },
+    {
+      "field": "Environment type",
+      "value": "Production",
+      "note": ""
+    },
+    {
+      "field": "Scopes",
+      "value": "default, users:read, events:read, event_types:read, webhook_subscriptions:write",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "http://localhost:{{PORT}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "default",
+      "purpose": "Basic authorization and base access",
+      "justification": "Required as a base scope for OAuth authorization with Calendly. Enables foundational access to the connected user's account context. Necessary for the integration to function.",
+      "in_guide": true
+    },
+    {
+      "scope": "users:read",
+      "purpose": "Retrieve user profile details",
+      "justification": "Allows the agent to read user profile information to identify the authenticated Calendly account. This ensures actions and bookings are mapped to the correct user. The agent does not modify profile settings.",
+      "in_guide": true
+    },
+    {
+      "scope": "events:read",
+      "purpose": "View scheduled events and invitee details",
+      "justification": "Required to monitor and read scheduled calendar events and invitee data on behalf of external users. The agent uses this data to coordinate scheduling and check availability. Data is read strictly to fulfill agent tasks.",
+      "in_guide": true
+    },
+    {
+      "scope": "event_types:read",
+      "purpose": "List available event types",
+      "justification": "Enables the agent to read the user's configured event types to present appropriate scheduling options. This allows external users to select valid appointment formats. No configuration changes are made to event types.",
+      "in_guide": true
+    },
+    {
+      "scope": "webhook_subscriptions:write",
+      "purpose": "Manage webhook subscriptions for real-time scheduling updates",
+      "justification": "Required to register and manage webhooks for real-time notifications about scheduling events and invitee actions. This allows the agent to update event states asynchronously without constant polling. Subscriptions are scoped only to necessary event triggers.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "CALENDLY_CLIENT_ID",
+      "note": "OAuth Client ID generated upon app creation."
+    },
+    {
+      "name": "CALENDLY_CLIENT_SECRET",
+      "note": "OAuth Client Secret; must be saved immediately as it cannot be viewed again."
+    },
+    {
+      "name": "CALENDLY_WEBHOOK_SIGNING_KEY",
+      "note": "Signing key for validating webhooks; cannot be viewed again after creation."
+    }
+  ],
+  "caveats": [
+    "Production OAuth apps are reported to be available immediately with no review or verification delay, but this is marked uncertain in the guide. Verify if Calendly introduces a review step prior to full production use."
+  ],
+  "slug": "calendly",
+  "generated_at": "2026-12-05T19:46:33.888Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:45:54.611Z"
+}

@@ -1,0 +1,106 @@
+{
+  "portal_fields": [
+    {
+      "field": "App Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "App website URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI(s)",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must have a verified SSL/TLS certificate; self-signed certificates are rejected"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "accounts:read",
+      "purpose": "Read user account details",
+      "justification": "Allows the agent to view authenticated account information to verify user identity. Required to configure the workspace integration accurately.",
+      "in_guide": true
+    },
+    {
+      "scope": "forms:read",
+      "purpose": "Read forms created in Typeform",
+      "justification": "Enables the agent to retrieve form structures and question definitions. Required for analyzing form fields and displaying forms to the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "forms:write",
+      "purpose": "Create and update forms",
+      "justification": "Enables the agent to programmatically generate and edit forms on behalf of the user. Required for automated form creation workflows.",
+      "in_guide": true
+    },
+    {
+      "scope": "responses:read",
+      "purpose": "Read responses submitted to forms",
+      "justification": "Allows the agent to fetch and process form submissions. Required to extract user answers and integrate them into internal systems.",
+      "in_guide": true
+    },
+    {
+      "scope": "responses:delete",
+      "purpose": "Delete form responses",
+      "justification": "Permits the agent to remove specific submission entries upon user request. Required for automated data cleanup and compliance.",
+      "in_guide": true
+    },
+    {
+      "scope": "webhooks:read",
+      "purpose": "List existing webhooks",
+      "justification": "Allows the agent to check active webhooks configured on forms. Required to ensure event notifications are properly mapped.",
+      "in_guide": true
+    },
+    {
+      "scope": "webhooks:write",
+      "purpose": "Create and manage webhooks",
+      "justification": "Enables the agent to register real-time submission webhooks. Required to ingest incoming form responses automatically as they arrive.",
+      "in_guide": true
+    },
+    {
+      "scope": "workspaces:read",
+      "purpose": "Read workspace structures",
+      "justification": "Allows the agent to view accessible workspaces. Required to organize and find forms under the correct workspace.",
+      "in_guide": true
+    },
+    {
+      "scope": "workspaces:write",
+      "purpose": "Create and manage workspaces",
+      "justification": "Enables the agent to create and modify workspaces. Required to set up dedicated organizational areas for forms.",
+      "in_guide": true
+    },
+    {
+      "scope": "offline",
+      "purpose": "Receive a refresh token for persistent access",
+      "justification": "Enables the agent to obtain a refresh token. Required to maintain authorized API access without forcing the user to re-authenticate repeatedly.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "TYPEFORM_CLIENT_ID",
+      "note": "OAuth application client identifier"
+    },
+    {
+      "name": "TYPEFORM_CLIENT_SECRET",
+      "note": "OAuth application client secret; displayed only once upon app creation"
+    }
+  ],
+  "caveats": [
+    "OAuth clients are region-specific; standard environment clients do not work against the EU data center (api.typeform.eu), which requires separate registration.",
+    "Typeform REST APIs have a strict rate limit of 2 requests per second per token.",
+    "The redirect URI must have a valid production SSL/TLS certificate; self-signed certificates fail authorization."
+  ],
+  "slug": "typeform",
+  "generated_at": "2026-12-05T19:20:43.339Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:26:23.566Z"
+}

@@ -1,0 +1,411 @@
+{
+  "app_name": "Linear",
+  "company": "Linear Orbit, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Linear OAuth applications are entirely self-serve with instant production access across external workspaces once distribution is set to public.",
+  "tiers": [
+    {
+      "text": "Self-serve personal or workspace-level access using standard user scopes (read, write, issues:create, comments:create, admin). Any workspace can authorize immediately if the app is marked public.",
+      "ev": [
+        "S3",
+        "S5",
+        "S6",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Standard user-delegated access to issues, comments, and workspace data",
+      "scopes": "read, write, issues:create, comments:create, admin",
+      "access": "self-serve"
+    },
+    {
+      "text": "Self-serve AI Agent installation acting as an application actor (actor=app) to receive webhook events, be assigned tasks as a delegate, or be mentioned in issues without billable user seats.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "AI Agent installation and interaction (native delegate assignment and mentions)",
+      "scopes": "read, write, app:assignable, app:mentionable, customer:read, customer:write, initiative:read, initiative:write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Inclusion in the official Linear Integration Directory requires meeting company quality standards, submitting marketing/Figma assets, and manual review by the Linear team.",
+      "ev": [
+        "S2",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Public listing in Linear Integration Directory",
+      "scopes": "Any",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "AI Agent installation and interaction (native delegate assignment and mentions)",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "No review or approval from Linear is required before external workspaces can authorize a public OAuth app. Directory listing review is purely optional.",
+    "ev": [
+      "S3",
+      "S6",
+      "S10"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to a Linear workspace as an admin, navigate to https://linear.app/settings/api, and create a new OAuth application with the Public toggle enabled.",
+  "steps": [
+    {
+      "text": "Sign in to Linear and open Settings > API (https://linear.app/settings/api). You must be a workspace admin to access API administration and create OAuth apps. Linear recommends using a dedicated workspace so all admins can manage the app.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Open Linear API settings as workspace admin",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'New OAuth application'. Enter Application Name (must not contain 'Linear' or URLs), Developer Name, Developer URL, Description, and between 1 and 32 Redirect URIs.",
+      "ev": [
+        "S3",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth application settings",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Toggle 'Public' distribution to ON. If kept private, users outside your workspace cannot authorize the application.",
+      "ev": [
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Enable public distribution",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Configure webhook settings if your agent requires session events or updates: provide an HTTPS delivery URL and select relevant resource types such as AgentSessionEvent, Issue, and Comment.",
+      "ev": [
+        "S3",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure webhooks for agent events",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Save the application and securely store the generated Client ID and Client Secret.",
+      "ev": [
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Save and retrieve OAuth credentials",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Implement OAuth 2.0 authorization code flow in your agent backend. For AI agents acting as their own entity, include 'actor=app' in the authorization URL. Implement refresh token rotation as Linear access tokens expire in 24 hours.",
+      "ev": [
+        "S4",
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth flow and token handling",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Linear account with workspace admin permissions in the managing workspace.",
+      "ev": [
+        "S2",
+        "S3",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A developer name (2-80 characters) and developer URL.",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An application name between 2 and 80 characters that does not contain 'Linear' or 'http://' / 'https://'.",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "At least one valid absolute HTTPS or HTTP redirect URI (up to 32 supported).",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If webhooks are enabled, an HTTPS endpoint URL that is not localhost, private-network, or linear.app.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "New applications default to private distribution. If you forget to toggle Public, external users will receive authorization errors with no explanation.",
+      "ev": [
+        "S3",
+        "S6",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "When using 'actor=app' for agent installations, the requesting app cannot include the 'admin' scope, and the installing user in the target workspace must be a workspace admin.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Linear rotates refresh tokens. Once used, an old refresh token is invalidated after 30 minutes, so systems must store new refresh tokens immediately upon refresh.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Linear access tokens last 24 hours, and requests must send the access token with the Bearer scheme.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Installed agents in Linear do not count against workspace billable user seats, and assigning an issue to an agent marks the agent as a delegate rather than assignee.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft application manifest JSON matching the Linear OAuth app manifest schema",
+    "Generate authorization URLs including appropriate scopes (e.g., read, write, app:mentionable, app:assignable) and actor=app",
+    "Handle OAuth authorization code exchange and refresh token rotation logic",
+    "Process incoming webhook events such as AgentSessionEvent"
+  ],
+  "you_must": [
+    "Log in to Linear with admin rights in your workspace",
+    "Create the OAuth app in the Linear web UI or paste the manifest URL",
+    "Toggle distribution to 'Public'",
+    "Safely store the client ID and client secret"
+  ],
+  "blockers": [
+    {
+      "text": "External workspace users cannot authorize the app.",
+      "ev": [
+        "S3",
+        "S6",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Open the OAuth application settings in Linear (https://linear.app/settings/api) and ensure the Public toggle is turned ON."
+    },
+    {
+      "text": "Authorization fails when using actor=app parameter.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Ensure the 'admin' scope is not requested in the authorization URL, and make sure the person authorizing the app in the target workspace is an admin."
+    },
+    {
+      "text": "Token refresh requests fail with invalid_request: Invalid refresh token.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Ensure your token storage updates the refresh token on every refresh call, as Linear rotates refresh tokens and invalidates the previous token after 30 minutes."
+    }
+  ],
+  "open_questions": [
+    "Does Linear enforce any workspace-level rate limits on newly created OAuth apps before listing in the directory beyond the standard 5,000 requests/hr workspace limit?",
+    "What is the exact review turnaround time if an app developer decides to submit their agent to the public Linear Integration Directory?"
+  ],
+  "slug": "linear",
+  "input": "Linear",
+  "generated_at": "2026-12-05T18:21:08.122Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://linear.app/settings/api",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://linear.app/developers",
+      "title": "Linear Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1343,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://linear.app/docs/integration-directory",
+      "title": "Integration Directory – Linear Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3717,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.apideck.com/apis/issue-tracking/linear/configuration",
+      "title": "Linear configuration - Apideck",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7763,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://nango.dev/docs/api-integrations/linear/how-to-register-your-own-linear-api-oauth-app",
+      "title": "How to register your own Linear OAuth app - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://nocodb.com/docs/product/sync/app-sync/on-premise-oauth/linear",
+      "title": "https://nocodb.com/docs/product/sync/app-sync/on-premise-oauth/linear",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4323,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://r28-ai-inc.mintlify.app/charter/auth/apps/linear",
+      "title": "Register a Linear OAuth application - Charter Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://linear.app/developers/oauth-app-manifests",
+      "title": "OAuth application manifests – Linear Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11794,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://better-auth.com/docs/authentication/linear",
+      "title": "https://better-auth.com/docs/authentication/linear",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2945,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://linear.app/developers/agents",
+      "title": "Getting Started – Linear Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6310,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.apideck.com/apis/issue-tracking/linear/overview",
+      "title": "Linear connector - Apideck",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3516,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://linear.app/docs/third-party-app-approvals",
+      "title": "https://linear.app/docs/third-party-app-approvals",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://linear.app/settings/api",
+      "title": "Linear",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 47,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://studio.apollographql.com/public/Linear-API/variant/current/schema/reference/inputs/OAuthApplicationCreateInput?query=customViews",
+      "title": "Linear API's Graph | GraphOS Studio",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 49,
+      "accessed_at": "2026-12-05T18:20:48.658Z"
+    }
+  ],
+  "attempts": [],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

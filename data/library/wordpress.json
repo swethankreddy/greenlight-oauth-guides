@@ -1,0 +1,349 @@
+{
+  "app_name": "WordPress.com",
+  "company": "Automattic",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Fully self-serve OAuth2 setup with immediate client credentials and no mandatory app review or user caps before going live.",
+  "tiers": [
+    {
+      "text": "Login with WordPress.com Connect using the specialized /oauth2/authenticate endpoint, providing access restricted to basic profile information via /rest/v1.1/me.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "User identity and authentication",
+      "scopes": "auth",
+      "access": "self-serve"
+    },
+    {
+      "text": "Full REST API access to view, create, or edit posts, media, and site content on WordPress.com and Jetpack-connected sites via standard Authorization Code Flow.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Full content management and AI agent automation",
+      "scopes": "posts media (or space-separated scopes; defaults to single-blog or specified blog/global)",
+      "access": "self-serve"
+    }
+  ],
+  "headline_tier": "Full content management and AI agent automation",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "App creation in the Applications Manager instantly generates the client ID and client secret with no approval queue or review waiting period.",
+    "ev": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to https://developer.wordpress.com/apps/ and click 'Create New Application'.",
+  "steps": [
+    {
+      "text": "Log in to your WordPress.com account at developer.wordpress.com/apps. You can use standard credentials or social SSO options.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Log in to WordPress Developer portal",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Click 'Create New Application' and fill in App Name, Description, Website URL, and Redirect URLs.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Register application details",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Complete the human verification challenge, select 'Web' under Type, and agree to Developer Guidelines to submit.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Submit app registration",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Copy the generated Client ID and Client Secret from the application's OAuth Information dashboard into your agent configuration.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Obtain credentials",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Implement OAuth2 authorization code flow pointing to https://public-api.wordpress.com/oauth2/authorize and exchange code at /oauth2/token.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth2 flow in agent",
+      "owner": "agent",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A standard WordPress.com account to access the developer portal.",
+      "ev": [
+        "S1",
+        "S7",
+        "A2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Application Name, Description, Website URL, and registered Redirect URI.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Passing an interactive human verification test during app creation.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Agreeing to Developer Guidelines.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "The redirect_uri parameter must match the registered URI exactly; minor differences like trailing slashes will fail authorization.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Developers can optionally test API endpoints using the Password Grant flow directly with their own credentials before wiring the full user authorization flow.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "WordPress.com Connect uses /oauth2/authenticate instead of /oauth2/authorize and restricts token scope to profile endpoints (/me/).",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Implicit flow tokens are issued with expires_in=1209600, returning token and site_id directly in the URL fragment.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Construct the OAuth2 authorization redirect URL with required client ID, redirect URI, response_type, state, and scopes",
+    "Exchange the authorization code for an access token via server-to-server POST to /oauth2/token",
+    "Validate tokens via GET /oauth2/token-info",
+    "Execute authenticated requests against the WordPress.com REST API endpoints using Bearer token authentication"
+  ],
+  "you_must": [
+    "Log into WordPress.com and navigate the sign-in authentication screen",
+    "Complete the interactive human verification test during app creation",
+    "Provide application name, description, website URL, and callback URL",
+    "Copy and securely store the client secret"
+  ],
+  "blockers": [
+    {
+      "text": "Mismatch between authorization request redirect_uri and registered application callback URL causes immediate failure.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Ensure redirect_uri in your code strictly matches the exact registered URL string in developer.wordpress.com/apps down to trailing slashes."
+    },
+    {
+      "text": "Human verification test failure prevents application registration form submission.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": false,
+      "fix": "Manually complete the CAPTCHA in the browser."
+    }
+  ],
+  "open_questions": [
+    "The official docs do not list the exhaustive set of all available scope strings for the REST API (only 'auth', 'posts', 'media' are explicitly mentioned in documentation examples). Check the developer console or API reference for any undocumented scope restrictions."
+  ],
+  "slug": "wordpress",
+  "input": "WordPress.com",
+  "generated_at": "2026-12-05T18:26:56.225Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.wordpress.com/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.wordpress.com/docs/api/oauth2/",
+      "title": "OAuth2 Authentication - Secure API Access",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://wpmet.com/doc/wp-social-wordpress-app/",
+      "title": "WordPress APP Integration For WordPress Login with WP Social",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7216,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.ultimatemember.com/article/1533-social-login-wordpress-app-setup",
+      "title": "Social Login: WordPress App Setup - Ultimate Member",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2356,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://social-login.nextendweb.com/documentation/providers/wordpress-com/",
+      "title": "WordPress.com - Nextend Social Login for WordPress",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5716,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.wordpress.com/docs/api/wpcc/",
+      "title": "Seamlessly Integrate WordPress.com Connect for Login",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://github.com/catehstn/social-brain",
+      "title": "GitHub - catehstn/social-brain · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.wordpress.com/docs/api/getting-started/",
+      "title": "Getting Started - Build Your First REST API App",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.wordpress.com/docs/rest-api-example-apps/",
+      "title": "REST API Example Apps - WordPress.com Code Samples",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1941,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://wp-oauth.com/docs/how-to/using-user-scopes-with-wp-oauth-server-and-rest-api/",
+      "title": "Icon For Loading",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3032,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fdeveloper.wordpress.com%2Fapps%2F",
+      "title": "https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fdeveloper.wordpress.com%2Fapps%2F",
+      "ok": false,
+      "status": 403,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://rudrastyh.com/wordpress/create-post-wordpress-com-rest-api.html",
+      "title": "https://rudrastyh.com/wordpress/create-post-wordpress-com-rest-api.html",
+      "ok": false,
+      "status": 0,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:43.501Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A2",
+      "url": "https://developer.wordpress.com/apps/new",
+      "final_url": "https://wordpress.com/log-in?redirect_to=https%3A%2F%2Fdeveloper.wordpress.com%2Fapps%2Fnew%2F",
+      "title": "Log in — WordPress.com",
+      "login_wall": true,
+      "observation": "Opened https://developer.wordpress.com/apps/new → landed on https://wordpress.com/log-in?… (“Log in — WordPress.com”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in to WordPress.com | By continuing with any of the options below, you agree to our Terms of Service and have read our Privacy Policy.. Buttons/links: Continue with Google | Continue with Apple | Continue with GitHub | Continue.",
+      "shot": "wordpress-mxaquvew-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:39.787Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

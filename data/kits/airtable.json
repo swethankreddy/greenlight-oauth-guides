@@ -1,0 +1,100 @@
+{
+  "portal_fields": [
+    {
+      "field": "Integration name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "OAuth redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    },
+    {
+      "field": "Support email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "Privacy policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": ""
+    },
+    {
+      "field": "Terms of service URL",
+      "value": "{{TERMS_URL}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "data.records:read",
+      "purpose": "Read records in bases authorized by the user",
+      "justification": "Allows the integration to inspect and retrieve record content within user-selected bases to fulfill data processing tasks. The application only accesses data in bases explicitly granted during authorization. Access is restricted to designated user operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "data.records:write",
+      "purpose": "Create, modify, and delete records in user-selected bases",
+      "justification": "Required so the application can insert new records and update existing entries based on user instructions. Updates are constrained to authorized bases and schemas selected during setup. No actions occur without explicit workflow prompts.",
+      "in_guide": true
+    },
+    {
+      "scope": "data.recordComments:read",
+      "purpose": "Read comments on records in user-selected bases",
+      "justification": "Enables the integration to read discussion threads and feedback attached to individual records. This context is used to track changes and user annotations. Data access remains restricted to permitted bases.",
+      "in_guide": true
+    },
+    {
+      "scope": "data.recordComments:write",
+      "purpose": "Post and modify comments on records",
+      "justification": "Allows the application to post automated updates, execution summaries, and system notes directly to record discussion threads. This provides transparent activity logging to users inside Airtable. Access is applied solely to specified records.",
+      "in_guide": true
+    },
+    {
+      "scope": "schema.bases:read",
+      "purpose": "Inspect base schemas, tables, fields, and views",
+      "justification": "Required to read field types, table structures, and relationships before querying or updating data. This prevents schema mismatch errors when reading or writing records. It inspects only bases authorized by the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "schema.bases:write",
+      "purpose": "Modify base schemas and table configurations",
+      "justification": "Enables the application to create or alter tables and fields necessary for storing structured agent outputs. Structural adjustments only occur within user-designated bases. No structural changes are applied outside user-defined tasks.",
+      "in_guide": true
+    },
+    {
+      "scope": "user.email:read",
+      "purpose": "Read the authorizing user's email address",
+      "justification": "Required to confirm the identity of the Airtable user and map their authorization to their internal application account. This facilitates secure account linking and authentication session tracking. The email is strictly used for identification.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Public Privacy Policy URL and Terms of Service URL configured in integration settings before sharing with external users"
+  ],
+  "env": [
+    {
+      "name": "AIRTABLE_CLIENT_ID",
+      "note": "OAuth client ID generated in Developer Hub"
+    },
+    {
+      "name": "AIRTABLE_CLIENT_SECRET",
+      "note": "OAuth client secret generated in Developer Hub"
+    }
+  ],
+  "caveats": [
+    "The guide marks as uncertain whether vendor review is required for standalone OAuth integrations; verify if external users can access the integration immediately without submission.",
+    "Public Privacy Policy URL and Terms of Service URL requirement before sharing with external users is marked uncertain in the guide.",
+    "API rate limit of 5 requests per second per base is marked uncertain in the guide."
+  ],
+  "slug": "airtable",
+  "generated_at": "2026-12-05T19:19:41.537Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:21:53.350Z"
+}

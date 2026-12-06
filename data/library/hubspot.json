@@ -1,0 +1,479 @@
+{
+  "app_name": "HubSpot",
+  "company": "HubSpot, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "self-serve, review only for listing",
+  "one_liner": "Standard CRM OAuth scopes can be self-served and distributed to external accounts immediately, but listing publicly on the HubSpot App Marketplace requires formal review, a verified domain, and at least 3 active production installs.",
+  "tiers": [
+    {
+      "text": "Direct unlisted OAuth distribution across customer HubSpot accounts using standard CRM scopes (e.g. contacts, deals, companies).",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "use_case": "Direct OAuth integration & unlisted multi-tenant distribution",
+      "scopes": "crm.objects.contacts.read, crm.objects.contacts.write, automation, etc.",
+      "access": "self-serve"
+    },
+    {
+      "text": "Marketplace listing for public discovery and removing unverified/unreviewed warning banners requires submission and manual review by the HubSpot Ecosystem Quality team.",
+      "ev": [
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Public Marketplace listing & unverified install warning removal",
+      "scopes": "All requested production scopes (must match actual functionality and shared data)",
+      "access": "review required"
+    },
+    {
+      "text": "AI connectors that connect HubSpot to generative AI tools must enforce user-level permissions or be built with HubSpot's Model Context Protocol (MCP) server.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "AI agent / AI connector integration",
+      "scopes": "User-level access or MCP server configuration",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Public Marketplace listing & unverified install warning removal",
+  "hands_on_min": 120,
+  "hands_on_max": 360,
+  "wait_min_days": 10,
+  "wait_max_days": 30,
+  "wait_basis": {
+    "text": "Marketplace listing submissions are manually reviewed by the HubSpot Ecosystem Quality team; standard initial reviews take approximately 10 business days, expanding to 30+ days if review feedback cycles occur.",
+    "ev": [
+      "S8",
+      "S9"
+    ],
+    "unsure": true
+  },
+  "next_step": "Create a free HubSpot developer account at developers.hubspot.com and register your OAuth application.",
+  "steps": [
+    {
+      "text": "Sign up for a HubSpot developer account and log in to the developer portal.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Create developer account",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Create a new app (using developer platform CLI/projects or UI) and retrieve the OAuth Client ID and Client Secret.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Create app & fetch credentials",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Add HTTPS redirect URLs and configure required, conditionally required, and optional OAuth scopes in app Auth settings.",
+      "ev": [
+        "S1",
+        "S2",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Configure redirect URIs and scopes",
+      "owner": "agent",
+      "minutes": 20
+    },
+    {
+      "text": "Enter your company domain under Contact & Support in app settings, obtain the TXT verification record value, and add it to your DNS settings.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Verify domain via DNS TXT record",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Implement OAuth 2.0 Authorization Code flow and token refresh handling in your agent backend; ensure AI agents enforce user-level access rules.",
+      "ev": [
+        "S1",
+        "S2",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth exchange & refresh flow",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Install the unlisted app into at least 3 active, unique, unaffiliated production accounts with active OAuth API activity over 30 days.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Meet 3 active installs requirement",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Prepare public setup documentation, terms of service, privacy policy, support contact, and a demo video.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Compile listing collateral and legal URLs",
+      "owner": "you",
+      "minutes": 90
+    },
+    {
+      "text": "Submit the app listing wizard under App Listings in the developer portal for review by the HubSpot Ecosystem Quality team.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Submit app listing for review",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for HubSpot Ecosystem Quality team review and respond to any feedback.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": true,
+      "title": "HubSpot Ecosystem Quality review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "HTTPS redirect URI with a live domain (IP addresses unsupported, localhost permitted only for local dev).",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "DNS TXT record verification for your company domain to remove the unverified domain install banner.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "At least 3 active, unique installs in unaffiliated HubSpot production accounts with successful OAuth API activity in the past 30 days prior to Marketplace submission.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "AI connectors must enforce user-level permissions (setting access to user-level) or be built with HubSpot's MCP Server.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publicly accessible setup documentation, Terms of Service, and Privacy Policy URLs (each under 250 characters).",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Demo video and screenshots illustrating how the integration functions.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Agreement to HubSpot's Technology Partner Program Agreement.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Access tokens expire in 1800 seconds (30 minutes), requiring refresh token management for background agent tasks.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Your app does not appear in a customer's 'Connected Apps' list until both an initial access token and a refresh token are generated.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "HubSpot access tokens reflect requested app scopes rather than the specific user's permission limits in standard tokens, but AI connector listing rules require enforcing user-level permissions.",
+      "ev": [
+        "S1",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Users installing your app must have Super Admin rights or Marketplace Access permissions in their HubSpot portal.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Optional scopes should be passed via optional_scope so accounts on lower subscription tiers (e.g. Free) can still install without failing.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Unverified and unlisted apps display warning banners during install stating the app is unverified or has not been reviewed by HubSpot.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate authorization URLs with required and optional query parameters",
+    "Exchange authorization codes at https://api.hubapi.com/oauth/v1/token for access and refresh tokens",
+    "Automate refresh token renewals before the 30-minute expiration",
+    "Format scope requests to match least-privilege needs",
+    "Validate state nonces on OAuth callbacks to prevent CSRF"
+  ],
+  "you_must": [
+    "Sign up for a HubSpot developer account and accept account terms",
+    "Configure DNS TXT records with your domain registrar for domain verification",
+    "Ensure at least 3 unaffiliated production portals install and actively run the app for beta testing",
+    "Record an app demo video and author public integration setup docs",
+    "Submit the Marketplace listing wizard and accept the Technology Partner Program Agreement"
+  ],
+  "blockers": [
+    {
+      "text": "User attempting to authorize the app lacks Super Admin or Marketplace Access permissions, causing an install failure.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Instruct the customer to have a Super Admin install the app on their HubSpot portal."
+    },
+    {
+      "text": "Required scopes include tools unavailable in the customer's portal subscription tier, causing the install page to display an error.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Reconfigure non-essential scopes as optional_scope or conditionally required so lower-tier portals can install."
+    },
+    {
+      "text": "Submitting for Marketplace listing before having at least 3 active, unique installs from external production accounts.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Distribute your direct OAuth install URL to at least three independent production beta users and ensure API calls are made within 30 days prior to submission."
+    },
+    {
+      "text": "AI connector app rejection due to not restricting data access to user-level permissions.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Update app configuration to set access to user-level or integrate using HubSpot's MCP Server."
+    }
+  ],
+  "open_questions": [
+    "Does HubSpot impose an exact hard cap on total installs for unlisted/unreviewed apps prior to marketplace listing approval (such as 25 or 100 portals)? Verify by checking developer portal distribution limits under project settings.",
+    "What is the exact current calendar day SLA for the Ecosystem Quality team's initial response on Marketplace submissions? Verify by checking the developer dashboard listing review tracker upon submission."
+  ],
+  "slug": "hubspot",
+  "input": "HubSpot",
+  "generated_at": "2026-12-05T18:33:50.087Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.hubspot.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth",
+      "title": "Working with OAuth - HubSpot docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6168,
+      "accessed_at": "2026-12-05T18:33:36.311Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/oauth-quickstart-guide",
+      "title": "Working with OAuth | OAuth Quickstart Guide - HubSpot docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 10725,
+      "accessed_at": "2026-12-05T18:33:36.311Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.hubspot.com/",
+      "title": "HubSpot Developers | Create tomorrow's solutions today on HubSpot's Developer Platform.",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4280,
+      "accessed_at": "2026-12-05T18:33:36.311Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://frontal.so/gtm-apis/crm-apis/hubspot-api-review",
+      "title": "HubSpot API review: limits, auth and what is free",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:33:36.311Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/overview",
+      "title": "Developer platform - HubSpot docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3105,
+      "accessed_at": "2026-12-05T18:33:36.311Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.reform.app/blog/setup-oauth-hubspot-api",
+      "title": "How to Set Up OAuth for HubSpot API",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 1483,
+      "accessed_at": "2026-12-05T18:33:36.311Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
+      "title": "Legacy public apps - HubSpot docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13151,
+      "accessed_at": "2026-12-05T18:33:36.311Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "title": "App listing requirements in the HubSpot Marketplace - HubSpot docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9711,
+      "accessed_at": "2026-12-05T18:33:36.312Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app",
+      "title": "HubSpot Marketplace | Listing your app - HubSpot docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 12050,
+      "accessed_at": "2026-12-05T18:33:36.312Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.digikat.com.au/blog/before-you-approve-another-hubspot-scope-a-practical-app-permission-review",
+      "title": "HubSpot App Scopes: A Permission Review | DigiKat",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 9331,
+      "accessed_at": "2026-12-05T18:33:36.312Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.hubspot.com/docs/marketplace/listing-requirements",
+      "title": "https://developers.hubspot.com/docs/marketplace/listing-requirements",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:33:36.312Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.hubspot.com/docs/marketplace/listing-your-app",
+      "title": "https://developers.hubspot.com/docs/marketplace/listing-your-app",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:33:36.312Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developers.hubspot.com/docs/marketplace/certification-requirements",
+      "title": "https://developers.hubspot.com/docs/marketplace/certification-requirements",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:33:36.312Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.hubspot.com",
+      "final_url": "https://developers.hubspot.com/",
+      "title": "HubSpot Developers | Create tomorrow's solutions today on HubSpot's Developer Platform.",
+      "login_wall": false,
+      "observation": "Opened https://developers.hubspot.com/ → landed on https://developers.hubspot.com/ (“HubSpot Developers | Create tomorrow's solutions today on HubSpot's Developer Platform.”). No sign-in wall; page content was readable. Headings: Create tomorrow's solutions today on HubSpot's Developer Platform. | Craft seamless experiences that help businesses grow better powered by HubSpot's Smart CRM | Fuel Your Applications: Seamlessly Bring Data Into HubSpot | Surface Insights: Bring Data to Life in HubSpot | Act on Data: Keep Work Moving | Ship Intelligent Features. Buttons/links: Get Started | Apps | CMS | Tooling | Marketplace | For Developers | Company | Manage Cookies.",
+      "shot": "hubspot-mxar3bti-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:33:13.883Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://app.hubspot.com/signup-hubspot/developers",
+      "final_url": "https://app.hubspot.com/signup-hubspot/crm?intent=developer&uuid=3f1bf4b1-dd50-4acc-9010-c6c218eda82e&step=landing_page",
+      "title": "Get started with HubSpot",
+      "login_wall": true,
+      "observation": "Opened https://app.hubspot.com/signup-hubspot/developers → landed on https://app.hubspot.com/signup-hubspot/crm?… (“Get started with HubSpot”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Continue with Microsoft | Continue with Apple | Continue with ChatGPT | Continue with email | Manage Cookies | ×\nclose | Accept All | Decline All.",
+      "shot": "hubspot-mxar3i7x-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:33:22.176Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

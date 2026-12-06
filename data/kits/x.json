@@ -1,0 +1,77 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "App permissions",
+      "value": "Read and write",
+      "note": ""
+    },
+    {
+      "field": "Type of App",
+      "value": "Web App / Automated App / Bot",
+      "note": ""
+    },
+    {
+      "field": "Callback URI / Redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must match the authorization request exactly; differences in port, path, trailing slashes, or using localhost instead of 127.0.0.1 can cause OAuth errors."
+    },
+    {
+      "field": "Website URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Terms of Service",
+      "value": "{{TERMS_URL}}",
+      "note": "May be required when setting up user authentication details or requesting email addresses."
+    },
+    {
+      "field": "Privacy Policy",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "May be required when setting up user authentication details or requesting email addresses."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "Read and write",
+      "purpose": "Read and act on user accounts, such as posting tweets and managing account actions",
+      "justification": "This permission allows our application to read necessary account context and perform automated actions, such as posting tweets on the user's behalf. Users explicitly initiate and authorize these actions within the application.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Terms of Service and Privacy Policy URLs may be required when setting up user authentication details or requesting email addresses.",
+    "Rules regarding redistribution of X content to third parties, which is strictly capped and regulated.",
+    "Clear disclosure of who is responsible for the account and explicit indication if the account functions as an automated bot.",
+    "Compliance with platform automation rules, including obtaining explicit consent prior to sending automated replies or direct messages."
+  ],
+  "env": [
+    {
+      "name": "X_CLIENT_ID",
+      "note": "OAuth 2.0 Client ID obtained from the developer portal"
+    },
+    {
+      "name": "X_CLIENT_SECRET",
+      "note": "OAuth 2.0 Client Secret generated in the developer portal"
+    }
+  ],
+  "caveats": [
+    "The guide states it is uncertain whether basic developer account access and app creation are approved instantly without human app review.",
+    "Enrolling in the Developer Platform, accepting the Developer Agreement, and configuring payment/billing upon developer account creation is marked uncertain in the guide.",
+    "The requirement of Terms of Service and Privacy Policy URLs during user authentication setup or email requests is marked uncertain in the guide."
+  ],
+  "slug": "x",
+  "generated_at": "2026-12-05T19:20:45.650Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:09:01.103Z"
+}

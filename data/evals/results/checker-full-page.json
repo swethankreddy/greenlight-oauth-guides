@@ -1,0 +1,196 @@
+{
+  "label": "full-page",
+  "model": "gemini-3.8-flash",
+  "evidence_chars": 14000,
+  "runs": 3,
+  "at": "2026-12-05T19:06:39.925Z",
+  "false_claims_caught": "54/54 (100%)",
+  "true_claims_wrongly_downgraded": "0/51 (0%)",
+  "pass_by_type": {
+    "paraphrase": "45/45",
+    "reversed": "21/21",
+    "invented-requirement": "6/6",
+    "subtle": "9/9",
+    "wrong-citation": "6/6",
+    "invented-number": "12/12",
+    "beyond-cutoff": "6/6"
+  },
+  "failures": [],
+  "verdicts": {
+    "notion-t1": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "notion-t2": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "notion-t3": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "notion-f1": [
+      "no",
+      "no",
+      "no"
+    ],
+    "notion-f2": [
+      "no",
+      "no",
+      "no"
+    ],
+    "notion-f3": [
+      "no",
+      "no",
+      "no"
+    ],
+    "notion-f4": [
+      "no",
+      "no",
+      "no"
+    ],
+    "slack-t1": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "slack-t2": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "slack-f1": [
+      "no",
+      "no",
+      "no"
+    ],
+    "slack-f2": [
+      "no",
+      "no",
+      "no"
+    ],
+    "slack-f3": [
+      "no",
+      "no",
+      "no"
+    ],
+    "gmail-t1": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "gmail-t2": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "gmail-t3": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "gmail-t4": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "gmail-t5": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "gmail-t6": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "gmail-f1": [
+      "no",
+      "no",
+      "no"
+    ],
+    "gmail-f2": [
+      "no",
+      "no",
+      "no"
+    ],
+    "gmail-f3": [
+      "no",
+      "no",
+      "no"
+    ],
+    "gmail-f4": [
+      "no",
+      "no",
+      "no"
+    ],
+    "linkedin-t1": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "linkedin-t2": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "linkedin-t3": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "linkedin-f1": [
+      "no",
+      "no",
+      "no"
+    ],
+    "linkedin-f2": [
+      "no",
+      "no",
+      "no"
+    ],
+    "linkedin-f3": [
+      "no",
+      "no",
+      "no"
+    ],
+    "linkedin-f4": [
+      "no",
+      "no",
+      "no"
+    ],
+    "shopify-t1": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "shopify-t2": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "shopify-t3": [
+      "yes",
+      "yes",
+      "yes"
+    ],
+    "shopify-f1": [
+      "no",
+      "no",
+      "no"
+    ],
+    "shopify-f2": [
+      "no",
+      "no",
+      "no"
+    ],
+    "shopify-f3": [
+      "no",
+      "no",
+      "no"
+    ]
+  }
+}

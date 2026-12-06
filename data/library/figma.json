@@ -1,0 +1,397 @@
+{
+  "app_name": "Figma",
+  "company": "Figma, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Internal/team apps are self-serve, but any multi-tenant app acting on external users' Figma files requires mandatory app review and scope justifications before public authorization works.",
+  "tiers": [
+    {
+      "text": "Internal automation and team-scoped apps: can be published privately without review to make requests on behalf of users within the owning team or organization.",
+      "ev": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Internal tools and private team agents",
+      "scopes": "Any standard scopes (e.g., file_content:read, file_comments:write)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public multi-tenant apps: allows any external Figma user to authorize the agent; requires submitting an app description, logo, per-scope justifications, and reviewer testing instructions for mandatory Figma review.",
+      "ev": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Public AI agents reading files and posting comments for external users",
+      "scopes": "current_user:read, file_content:read, file_comments:read, file_comments:write, file_dev_resources:write",
+      "access": "review required"
+    },
+    {
+      "text": "Enterprise-restricted scopes: certain endpoints like reading/writing variables, duplicating files, and org logs are only available to Enterprise plans or private Enterprise OAuth apps.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Design token / variable management and enterprise org administration",
+      "scopes": "file_variables:read, file_variables:write, file_duplicate:write, folders:write, org:activity_log_read",
+      "access": "partner-gated"
+    },
+    {
+      "text": "Figma MCP Server client integration: handles its own flow without REST API scopes, but access to connect new MCP clients is waitlist-gated.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Model Context Protocol (MCP) tool integration",
+      "scopes": "N/A (Managed by MCP Catalog)",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Public AI agents reading files and posting comments for external users",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 2,
+  "wait_max_days": 7,
+  "wait_basis": {
+    "text": "Official docs state that review times vary by volume, while third-party developer reports cite a turnaround of up to 5 business days.",
+    "ev": [
+      "S3",
+      "S6"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to figma.com/developers/apps, click 'Create a new app', designate an owning team/org, and copy your Client ID and Client Secret.",
+  "steps": [
+    {
+      "text": "Go to figma.com/developers/apps, click 'Create a new app', enter an app name, and associate it with a Figma team or organization.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Register OAuth app in Figma developer portal",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Copy and store the Client ID and Client Secret immediately upon creation, as the secret is shown only once.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Secure OAuth credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Configure the redirect URLs under the OAuth credentials tab to match your application callback endpoints.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Add OAuth redirect URIs",
+      "owner": "agent",
+      "minutes": 10
+    },
+    {
+      "text": "Select the granular scopes your agent requires (e.g. file_content:read, file_comments:write) and write clear justifications explaining the intended use for each scope.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Select scopes and draft justification statements",
+      "owner": "agent",
+      "minutes": 25
+    },
+    {
+      "text": "Provide an app logo, accurate description, support contact, and ensure a valid privacy policy is published.",
+      "ev": [
+        "S1",
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Configure public app profile and legal metadata",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Prepare testing instructions on the submission page, including test credentials, a free trial link or sandbox URL, and optionally a demo walkthrough video for the reviewer.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Prepare reviewer instructions and demo access",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Submit the public OAuth app for review on the Review and Submit page.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Submit app for review",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Wait for Figma's moderation team to review and notify you of the approval decision via email.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Await Figma review decision",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "OAuth apps must be associated with an owning Figma team or organization, not an unattached personal user.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "App logo/icon matching the brand and an accurate description of the app functionality.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Established support contact mechanism (support email or help center URL).",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Compliance with Figma Developer Terms and legal documentation such as a privacy policy.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Testing instructions for reviewers, including trial credentials or a test environment, and optionally a video demo.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Public OAuth apps cannot authorize external accounts while in draft state; unapproved public apps only allow testing by the creator or admins on the plan.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Deprecated scopes like file_read and files:read should not be used; apps must migrate to granular scopes like file_content:read and file_metadata:read.",
+      "ev": [
+        "S4",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Figma review guidelines strictly forbid bulk export or indexing of file content for AI/LLM training or enterprise search across an entire team/org.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Certain enterprise scopes (such as variables write/read or file duplication) are gated to Enterprise plans or private Enterprise apps.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Changes to configuration on a published public app will trigger a required re-review.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Configure redirect URLs and technical endpoint integrations.",
+    "Draft scope justification statements tailored to requested Figma REST API scopes.",
+    "Implement token exchange, storage, and refresh flows.",
+    "Construct API payloads for reading file content or posting comments."
+  ],
+  "you_must": [
+    "Log into Figma and register the application under your team or organization.",
+    "Safely copy the Client Secret at creation time (it is only shown once).",
+    "Provide a public privacy policy and contact/support URL.",
+    "Supply test account credentials or a trial environment and submit the app for public review."
+  ],
+  "blockers": [
+    {
+      "text": "Reviewers cannot test the app because OAuth authorization fails for accounts outside the owner org before approval.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": true,
+      "fix": "Provide a test login/trial URL in your testing instructions with an account pre-bound to your test instance or provide clear walkthrough video recordings."
+    },
+    {
+      "text": "App rejection due to unpermitted bulk indexing or file ingestion for general AI training.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Refactor the agent to only fetch specific file content or metadata on explicit user demand (e.g., pasting a link)."
+    }
+  ],
+  "open_questions": [
+    "How does Figma officially recommend configuring reviewer accounts to test the OAuth flow without encountering the draft-state authorization restriction (per forum reports in S7)?",
+    "What are the exact SLA review turnaround times when submission volume is elevated?"
+  ],
+  "slug": "figma",
+  "input": "Figma",
+  "generated_at": "2026-12-05T18:21:56.503Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://www.figma.com/developers/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+      "title": "OAuth apps | Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.figma.com/docs/rest-api/authentication/",
+      "title": "Authentication | Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3875,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://medium.com/@abu112abu112abu112/figma-oauth-made-no-sense-to-me-until-i-understood-this-flow-438372611541",
+      "title": "Medium",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3416,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.figma.com/docs/updates-to-figmas-developer-platform/",
+      "title": "Updates to Figma's Developer Platform | Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5046,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://pathfix.com/integrations/figma/",
+      "title": "Pathfix | Figma OAuth Integration",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2520,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://help.figma.com/hc/en-us/articles/34963247780247-App-review-guidelines",
+      "title": "App review guidelines – Figma Learn - Help Center",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7776,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://forum.figma.com/ask-the-community-7/oauth-app-review-testing-clarification-54037",
+      "title": "Oauth App Review - Testing Clarification | Figma Forum",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8555,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.figma.com/docs/rest-api/scopes/",
+      "title": "Scopes | Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4482,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://providers.apievangelist.com/providers/figma/",
+      "title": "Figma - API Evangelist Providers",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.figma.com/docs/updates-to-developer-platform/",
+      "title": "https://developers.figma.com/docs/updates-to-developer-platform/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.figma.com/developers/apps",
+      "title": "Figma",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 29,
+      "accessed_at": "2026-12-05T18:21:36.808Z"
+    }
+  ],
+  "attempts": [],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Reviewers cannot test the app because OAuth authorization fails for accounts outside the o…”: S7 shows Celine from Figma directly stating that reviewers use a dedicated Figma service account that works even on unapproved/draft apps, refuting the claim that reviewers cannot test."
+    ]
+  }
+}

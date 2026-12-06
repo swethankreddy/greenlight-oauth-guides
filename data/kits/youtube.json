@@ -1,0 +1,108 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Must not contain the trademarked word 'YouTube' unless prior written approval is granted."
+    },
+    {
+      "field": "User type",
+      "value": "External",
+      "note": ""
+    },
+    {
+      "field": "Application home page",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Domain ownership must be verified in Google Search Console."
+    },
+    {
+      "field": "Application privacy policy link",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be hosted on the same domain as application homepage and link from it."
+    },
+    {
+      "field": "Authorized domains",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "Ownership must be verified in Google Search Console using the project owner/editor account."
+    },
+    {
+      "field": "Authorized JavaScript origins",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Authorized redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth2/callback",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth2/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/youtube.readonly",
+      "purpose": "View user YouTube channel data.",
+      "justification": "Our application needs read-only access to view channel data as selected by the user. This data is displayed to the user within the agent interface and is not used for any unrelated operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/youtube.upload",
+      "purpose": "Upload videos to the user's YouTube channel.",
+      "justification": "This scope enables the application to upload video content directly to the user's channel upon explicit user instruction. The application only performs uploads initiated by the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/youtube.force-ssl",
+      "purpose": "Manage comments and perform actions requiring SSL on the user's channel.",
+      "justification": "This scope is used to manage comments and channel interactions securely as requested by the user. Actions are executed strictly based on user-driven workflows within the application.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Scope justification",
+      "draft": "The requested scopes (youtube.readonly, youtube.upload, youtube.force-ssl) are strictly required to allow users to view their channel details, upload new videos, and manage comments through our integration. We do not request full YouTube administrative access."
+    },
+    {
+      "question": "Data access, usage, storage, and sharing",
+      "draft": "The application accesses YouTube channel data, video information, and comments strictly to execute user-requested actions within the platform. Data is stored securely and only as necessary to provide integration features, and is never shared with third parties."
+    }
+  ],
+  "demo_video_script": [
+    "Show the OAuth consent screen displaying the verified application name and requested YouTube scopes.",
+    "Show user granting consent and the application handling the OAuth authorization code exchange.",
+    "Demonstrate viewing YouTube channel data within the application using read-only access.",
+    "Demonstrate uploading a video to YouTube from the application interface.",
+    "Demonstrate viewing and managing channel comments using SSL-secured access."
+  ],
+  "privacy_checklist": [
+    "Publicly accessible and hosted on the same domain as the application homepage.",
+    "Linked directly from the application homepage.",
+    "Disclose how Google user data is accessed, used, stored, and shared."
+  ],
+  "env": [
+    {
+      "name": "YOUTUBE_CLIENT_ID",
+      "note": "OAuth 2.0 Client ID generated in Google Cloud Console."
+    },
+    {
+      "name": "YOUTUBE_CLIENT_SECRET",
+      "note": "OAuth 2.0 Client Secret generated in Google Cloud Console."
+    },
+    {
+      "name": "YOUTUBE_REDIRECT_URI",
+      "note": "Authorized redirect URI configured in Google Cloud Console."
+    }
+  ],
+  "caveats": [
+    "The broad scope https://www.googleapis.com/auth/youtube was omitted in favor of narrower scopes (youtube.readonly, youtube.upload, youtube.force-ssl) to adhere to least-privilege review guidelines.",
+    "Review wait times of 4-6 weeks (official) or 7+ weeks (community reports) rest on an uncertain statement.",
+    "The statement that all YouTube OAuth scopes are classified as sensitive rests on an uncertain statement.",
+    "The statement that Google revokes all refresh tokens carrying YouTube scopes when a user changes their password rests on an uncertain statement."
+  ],
+  "slug": "youtube",
+  "generated_at": "2026-12-05T19:20:46.752Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:08:54.463Z"
+}

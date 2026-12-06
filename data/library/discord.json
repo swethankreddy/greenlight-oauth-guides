@@ -1,0 +1,439 @@
+{
+  "app_name": "Discord",
+  "company": "Discord Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Standard user profile OAuth2 scopes are self-serve, but an AI agent acting in servers or reading message content requires bot infrastructure that hits mandatory Stripe identity verification at 100 servers and formal intent review at 10,000 users.",
+  "tiers": [
+    {
+      "text": "Self-serve OAuth2 user identification and metadata access (identify, email, guilds, connections, role_connections.write) without bot gateway permissions.",
+      "ev": [
+        "S1",
+        "S3",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "User profile, email, and guild metadata read",
+      "scopes": "identify, email, guilds, connections, role_connections.write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Self-serve bot interaction using slash commands and webhooks below scale thresholds (under 100 servers and under 10,000 unique users for privileged intents).",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Bot interaction via slash commands and small-scale testing",
+      "scopes": "bot, applications.commands",
+      "access": "self-serve"
+    },
+    {
+      "text": "Mandatory App Verification via Stripe identity verification once the bot scales past 100 servers, plus privileged intent review once reaching 10,000 unique reachable users.",
+      "ev": [
+        "S5",
+        "S6",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Production AI bot scaling past 100 servers and reading server message content/members",
+      "scopes": "bot, applications.commands, Privileged Gateway Intents (MESSAGE_CONTENT, GUILD_MEMBERS)",
+      "access": "review required"
+    },
+    {
+      "text": "Restricted user scopes such as direct message reading, activity updates, Nitro premium identification, and RPC controls are strictly partner-gated.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "use_case": "Direct message reading and local RPC client control",
+      "scopes": "dm_channels.read, messages.read, identify.premium, rpc, voice",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Production AI bot scaling past 100 servers and reading server message content/members",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 5,
+  "wait_max_days": 21,
+  "wait_basis": {
+    "text": "Third-party community documentation cites a typical 5 business day turnaround for Discord bot verification, though human review and privileged intent reviews can extend to several weeks.",
+    "ev": [
+      "S10"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to the Discord Developer Portal and create a new application container.",
+  "steps": [
+    {
+      "text": "Navigate to https://discord.com/developers/applications and sign in with your Discord developer account.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Log in to Developer Portal",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'New Application', enter the application name, and agree to the Discord Developer Terms of Service and Developer Policy.",
+      "ev": [
+        "S2",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Create Application",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Go to the OAuth2 settings tab, retrieve Client ID and Client Secret, and register your redirect URIs.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth2 Credentials and Redirects",
+      "owner": "agent",
+      "minutes": 10
+    },
+    {
+      "text": "In the Bot tab, provision a bot user, copy the bot token securely, and configure bot permissions and required gateway intents.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Provision Bot User and Retrieve Token",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Configure standard OAuth2 authorization flow and command endpoints in your AI agent application.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Implement API Integration and Commands",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "When your bot approaches 75-100 servers, submit App Verification in the Developer Portal, including government ID verification of the team owner via Stripe.",
+      "ev": [
+        "S6",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Complete Stripe Identity App Verification",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "If reading message content or member lists and crossing 10,000 unique users, submit the Privileged Intent Review form in the Developer Portal detailing your use cases.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Submit Privileged Intent Review",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Wait for Discord developer support and trust & safety to review and approve your verification and intent requests.",
+      "ev": [
+        "S5",
+        "S6",
+        "S10"
+      ],
+      "unsure": true,
+      "title": "Wait for Discord Review Approval",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Compliance with Discord Developer Policy, including transparent consent for account changes and avoiding unsolicited DMs.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Stripe identity verification of the application team owner using a valid government-issued photo ID.",
+      "ev": [
+        "S6",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Published Privacy Policy and Terms of Service URLs in Developer Portal application settings.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Detailed justification and data practice disclosures for privileged gateway intents once reaching 10,000 users.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "User OAuth tokens cannot read channel or DM messages; reading messages or interacting in servers requires a bot user token.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Bots can access privileged intents by self-serve toggle under 10,000 unique users, but once reaching 10,000 users, review is required and reapplication is annual.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Bots cannot scale past 100 servers without completing App Verification.",
+      "ev": [
+        "S6",
+        "S9",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Attempting to use an unapproved privileged intent after reaching threshold triggers Gateway close code 4014.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "The token exchange and revocation endpoints strictly require application/x-www-form-urlencoded payloads; JSON is rejected.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft application metadata, descriptions, and redirect URIs",
+    "Generate OAuth2 authorization URLs with requested scopes and bitfield permissions",
+    "Execute OAuth2 token exchange and refresh flows using application/x-www-form-urlencoded requests",
+    "Implement interaction handling and slash command responses"
+  ],
+  "you_must": [
+    "Sign in to the Discord Developer Portal and create the application",
+    "Reset and securely store the client secret and bot token",
+    "Submit government-issued photo ID through Stripe identity verification for App Verification",
+    "Complete the written justifications and data practice forms for Privileged Intent access",
+    "Perform annual reapplication for privileged intents when notified"
+  ],
+  "blockers": [
+    {
+      "text": "Team owner fails or refuses Stripe identity verification when scaling past 100 servers.",
+      "ev": [
+        "S6",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Transfer team ownership to a team member who can submit an accepted government ID via Stripe."
+    },
+    {
+      "text": "Requesting partner-only scopes like dm_channels.read or messages.read without a Discord partnership.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Architect your AI agent to operate as a server bot using application commands or permitted gateway intents rather than restricted user scopes."
+    },
+    {
+      "text": "Reaching 10,000 users and missing the 90-day window to apply for privileged intent review.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Submit the Privileged Intent review application in the Developer Portal immediately to restore access."
+    }
+  ],
+  "open_questions": [
+    "Exact turnaround times for modern 10,000-user Privileged Intent reviews are not published in official documentation; developers must monitor their Developer Portal alerts."
+  ],
+  "slug": "discord",
+  "input": "Discord",
+  "generated_at": "2026-12-05T18:36:12.216Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://discord.com/developers/applications",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.discord.com/developers/topics/oauth2",
+      "title": "OAuth2 - Documentation - Discord",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy",
+      "title": "Discord Developer Policy – Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11889,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.discord.com/developers/platform/oauth2-and-permissions",
+      "title": "OAuth2 and Permissions - Documentation - Discord",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.discord.com/developers/bots/overview",
+      "title": "Discord Bots & Companion Apps - Documentation - Discord",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/40281523410967-Changes-to-Privileged-Intent-Access-for-Discord-Apps",
+      "title": "Changes to Privileged Intent Access for Discord Apps – Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9428,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+      "title": "How Do I Get My App Verified? – Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1920,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://docs.unified.to/guides/how_to_get_your_discord_oauth_2_credentials_and_bot_token",
+      "title": "How to get your Discord OAuth 2 credentials and bot token",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://nango.dev/docs/api-integrations/discord/how-to-register-your-own-discord-api-oauth-app",
+      "title": "How to register your own Discord OAuth app - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://discordforge.org/blog/discord-privileged-intents-2026",
+      "title": "Discord Privileged Intents 2026: 10K… - DiscordForge Blog",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 9724,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://gist.github.com/imjuniper/647404a48c7df34aeb21dce2c511b4a0",
+      "title": "Rundown of all the info about Discord's bot verification · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7709,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://docs.discord.com/developers/resources/oauth2",
+      "title": "https://docs.discord.com/developers/resources/oauth2",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://support-dev.discord.com/hc/en-us/articles/360040720412-How-Do-I-Get-My-App-Verified",
+      "title": "https://support-dev.discord.com/hc/en-us/articles/360040720412-How-Do-I-Get-My-App-Verified",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://discord.com/developers/applications",
+      "title": "Discord Developer Portal",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 32,
+      "accessed_at": "2026-12-05T18:35:53.276Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://discord.com/developers/applications",
+      "final_url": "https://discord.com/developers/applications",
+      "title": "My Applications | Discord Developer Portal",
+      "login_wall": false,
+      "observation": "Opened https://discord.com/developers/applications → landed on https://discord.com/developers/applications (“My Applications | Discord Developer Portal”). No sign-in wall; page content was readable. Headings: Applications\nNew Application | Welcome to the Developer Portal. Buttons/links: Create | Docs | Teams | New Application | apps | Create Account | Log In.",
+      "shot": "discord-mxar6ar5-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:35:32.468Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “User OAuth tokens cannot read channel or DM messages; reading messages or interacting in s…”: S1 lists scopes like 'dm_channels.read' (approved partners) and 'messages.read' (for local rpc server api access) under OAuth2 scopes; S1 and S3 do not state that user tokens can never read messages or that reading messages strictly requires a bot user token.",
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

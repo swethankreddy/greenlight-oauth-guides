@@ -1,0 +1,339 @@
+{
+  "app_name": "Miro",
+  "company": "RealtimeBoard, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve, review only for listing",
+  "one_liner": "Standard REST API scopes to read and edit boards are completely self-serve via direct authorization links, with review only required if listing publicly on the Miro Marketplace.",
+  "tiers": [
+    {
+      "text": "Core board read/write access (e.g., boards:read, boards:write) and user profile scopes can be enabled immediately and authorized by external users via an OAuth installation link without Miro approval.",
+      "ev": [
+        "S1",
+        "S4",
+        "S10"
+      ],
+      "unsure": true,
+      "use_case": "Read and modify Miro boards and items on behalf of users",
+      "scopes": "boards:read, boards:write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Listing your app publicly on the Miro Marketplace requires meeting strict prerequisites (>50 MAU for 2 months, >10 org installs) and passing an 8-12 week security and design review.",
+      "ev": [
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Public Miro Marketplace distribution",
+      "scopes": "Marketplace listing approval",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and modify Miro boards and items on behalf of users",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Direct sharing of the app install link requires zero wait time or manual approval from Miro for standard OAuth authorization.",
+    "ev": [
+      "S1",
+      "S4"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign in to Miro, ensure you have a Developer team created, and create a new app under Profile Settings > Your apps.",
+  "steps": [
+    {
+      "text": "Sign in to Miro and create or access a sandboxed Developer team.",
+      "ev": [
+        "S1",
+        "S2",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Set up Developer Team",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Navigate to Profile Settings > Your apps, click create new app, and choose whether access tokens will expire.",
+      "ev": [
+        "S1",
+        "S2",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Register Miro App",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Under Permissions, check the required REST API scopes (such as boards:read and boards:write).",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Configure Scopes",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Configure the redirect URI and retrieve the client ID and client secret from App Credentials.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Set Redirect URI and Copy Credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Construct the authorization URL (https://miro.com/oauth/authorize) with your client ID and redirect URI, and direct users to it to connect their accounts.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Implement Authorization Code Flow",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Miro account with an active Developer team.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Configured Redirect URI handling OAuth responses over HTTPS (or localhost for dev).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Compliance with Miro branding guidelines if displaying the Miro logo.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "The choice between expiring and non-expiring access tokens is set at app creation time and cannot be changed later.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Expiring access tokens are valid for 60 minutes and refresh tokens expire in 60 days. Requesting a new token rolls the refresh token, invalidating the previous pair.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Marketplace submission is impossible for new apps: it explicitly requires at least 50 MAU for two consecutive months and at least 10 installs across unique organizations first.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Format OAuth authorization URLs and token exchange requests.",
+    "Handle token refresh logic and secure storage of rotating refresh tokens.",
+    "Call Miro REST API endpoints (v2) for reading and creating board items using Bearer access tokens."
+  ],
+  "you_must": [
+    "Sign up/in to Miro and authenticate past login barriers.",
+    "Create the Developer team and register the app in your user settings.",
+    "Select permission scopes and copy the client ID and secret."
+  ],
+  "blockers": [
+    {
+      "text": "If building for enterprise Miro customers whose workspace policies restrict unlisted apps, you will be blocked until reaching traction requirements (>50 MAU, >10 org installs) and completing Marketplace review.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": true,
+      "fix": "Initially distribute the direct install link to non-enterprise teams or workspaces that permit unlisted custom apps until reaching the required install threshold."
+    }
+  ],
+  "open_questions": [
+    "Does Miro impose hard unverified installation count limits on direct unlisted install links before requiring Marketplace verification?"
+  ],
+  "slug": "miro",
+  "input": "Miro",
+  "generated_at": "2026-12-05T18:22:05.265Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://miro.com/app/settings/user-profile/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.miro.com/docs/getting-started-with-oauth",
+      "title": "Get started with OAuth 2.0 and Miro",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5992,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.miro.com/reference/authorization-flow-for-expiring-tokens",
+      "title": "Authorization flow for expiring tokens",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1895,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.miro.com/docs/publish-your-app",
+      "title": "Publish your app",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1877,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.miro.com/docs/submit-and-share-your-app",
+      "title": "Submit and share your app",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 773,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.miro.com/docs/understand-app-submission-requirements",
+      "title": "2) Understand app submission requirements",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1985,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.miro.com/docs/miro-marketplace",
+      "title": "Miro Marketplace",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2498,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.lonti.com/integrations/miro",
+      "title": "Miro Integration Guide: APIs, Webhooks, Data Sync and Automation | Martini",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://apis.io/providers/miro/",
+      "title": "Miro API — Docs, Pricing & OpenAPI | APIs.io",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.miro.com/docs/build-and-deploy-your-app",
+      "title": "Build and deploy your app",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2098,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.miro.com/docs/add-permission-scopes-to-your-app",
+      "title": "Add permission scopes to your app",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1825,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.miro.com/reference/permission-scopes",
+      "title": "https://developers.miro.com/reference/permission-scopes",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://miro.com/signup/",
+      "title": "miro.com",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 13,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.youtube.com/watch?v=2vqZK4qPcno",
+      "title": "Getting Started with Miro's OAuth 2.0 in 3 minutes - YouTube",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 295,
+      "accessed_at": "2026-12-05T18:21:51.786Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://miro.com/app/settings/user-profile/apps",
+      "final_url": "https://miro.com/signup/",
+      "title": "Sign up | Miro | The Visual Workspace for Innovation",
+      "login_wall": true,
+      "observation": "Opened https://miro.com/app/settings/user-profile/apps → landed on https://miro.com/signup/ (“Sign up | Miro | The Visual Workspace for Innovation”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Your canvas is ready. Buttons/links: Skip to main content | EN | Take me to my canvas | Google | Office365 | Slack | Sign up to a different region or a private organization.",
+      "shot": "miro-mxaqof0x-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:21:38.463Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 3,
+    "notes": [
+      "Downgraded: “Direct sharing of the app install link requires zero wait time or manual approval from Mir…”: Neither S1 nor S4 mentions 'zero wait time' or states that direct sharing requires no manual approval from Miro.",
+      "Downgraded: “Core board read/write access (e.g., boards:read, boards:write) and user profile scopes can…”: None of the cited sources state that core scopes can be enabled 'immediately' or authorized 'without Miro approval'.",
+      "Downgraded: “Configured Redirect URI handling OAuth responses over HTTPS (or localhost for dev).…”: S1 discusses redirect URIs, but does not mention requiring HTTPS or allowing localhost for dev.",
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

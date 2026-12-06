@@ -1,0 +1,92 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Requires a custom app name."
+    },
+    {
+      "field": "App icon",
+      "value": "{{LOGO_URL}}",
+      "note": "Must be 1024x1024 px and under 5 MB."
+    },
+    {
+      "field": "Website URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Must be a functional website that is not just a landing or login page, with visible Privacy Policy and Terms of Service links. Requires domain ownership verification."
+    },
+    {
+      "field": "Redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/api/auth/callback/tiktok",
+      "note": "Requires domain ownership verification."
+    },
+    {
+      "field": "Upload URL",
+      "value": "https://{{YOUR_DOMAIN}}/api/tiktok/upload",
+      "note": "Requires domain ownership verification."
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be visibly linked on the website."
+    },
+    {
+      "field": "Terms of Service URL",
+      "value": "{{TERMS_URL}}",
+      "note": "Must be visibly linked on the website."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/api/auth/callback/tiktok"
+  ],
+  "scopes": [
+    {
+      "scope": "video.publish",
+      "purpose": "Direct posting videos and photos to creator accounts",
+      "justification": "Our integration enables authorized creators to publish video and photo content directly to their TikTok accounts. The video.publish scope is required to initiate and complete Direct Post publishing to creator feeds. It is used strictly when the user triggers a direct publish action.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Product and Scope Justification",
+      "draft": "Our application uses the Content Posting API and the video.publish scope to allow creators to post videos and photos directly to their TikTok feed from our application interface. The scope is only utilized when a user explicitly initiates a direct post action."
+    }
+  ],
+  "demo_video_script": [
+    "Step 1: Record your application user interface demonstrating the feature entry point (ensure video is under 50 MB).",
+    "Step 2: Show the user initiating the TikTok connection and navigating the OAuth consent screen inside the sandbox.",
+    "Step 3: Show the user configuring content and posting settings within the app interface.",
+    "Step 4: Execute the direct post to the sandbox test creator account.",
+    "Step 5: Verify the published post to demonstrate end-to-end functionality."
+  ],
+  "privacy_checklist": [
+    "Visible Privacy Policy link on a functional website (cannot be just a landing or login page)",
+    "Visible Terms of Service link on a functional website"
+  ],
+  "env": [
+    {
+      "name": "TIKTOK_CLIENT_KEY",
+      "note": "Application client identifier from TikTok Developer portal"
+    },
+    {
+      "name": "TIKTOK_CLIENT_SECRET",
+      "note": "Application client secret from TikTok Developer portal"
+    },
+    {
+      "name": "TIKTOK_REDIRECT_URI",
+      "note": "Configured and verified redirect URL for OAuth"
+    }
+  ],
+  "caveats": [
+    "The guide marks the requirement and scopes for the Direct posting tier as uncertain; verify in the portal whether video.publish alone is sufficient or if video.upload is also required.",
+    "Direct Post requires an app review and an API client audit; pre-audit behavior forces posts to private (SELF_ONLY), caps use at 5 posting users per 24 hours, and mandates private accounts.",
+    "Requirements including domain ownership verification, 1024x1024 app icon under 5 MB, and video under 50 MB are labeled [uncertain] in the guide.",
+    "Review timelines of several days to two weeks are marked [uncertain] with no official guarantee.",
+    "Direct Post audit requirement differs from inbox draft upload mode (video.upload), which mentions requiring review but not a client audit."
+  ],
+  "slug": "tiktok",
+  "generated_at": "2026-12-05T19:20:39.080Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:24:55.068Z"
+}

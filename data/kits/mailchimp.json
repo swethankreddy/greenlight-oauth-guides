@@ -1,0 +1,56 @@
+{
+  "portal_fields": [
+    {
+      "field": "App Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Company",
+      "value": "{{COMPANY_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Website URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Description",
+      "value": "AI agent integration to manage campaigns, audiences, and automations.",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "localhost/127.0.0.1 is permitted for local development"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "http://localhost/oauth/callback"
+  ],
+  "scopes": [],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "MAILCHIMP_CLIENT_ID",
+      "note": "Client ID generated in Registered Apps"
+    },
+    {
+      "name": "MAILCHIMP_CLIENT_SECRET",
+      "note": "Client secret generated in Registered Apps; only visible once"
+    }
+  ],
+  "caveats": [
+    "It is uncertain whether OAuth credentials function immediately without review or verification.",
+    "The required application metadata fields (Application Name, Company, Website URL, Description) are marked as uncertain in the guide.",
+    "The requirement to call GET https://login.mailchimp.com/oauth2/metadata to resolve the datacenter prefix is marked as uncertain in the guide."
+  ],
+  "slug": "mailchimp",
+  "generated_at": "2026-12-05T19:20:12.271Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:26:22.178Z"
+}

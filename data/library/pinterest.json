@@ -1,0 +1,443 @@
+{
+  "app_name": "Pinterest",
+  "company": "Pinterest, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Trial access requires basic app registration review, but public posting and production rate limits require a second manual review with a demo video of your live OAuth flow.",
+  "tiers": [
+    {
+      "text": "Trial Access allows app development, testing, and sandbox operations, but any Pins and Boards created remain sandbox entities visible only to their creator.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Development, testing, and sandbox Pin/Board generation",
+      "scopes": "boards:read, boards:write, pins:read, pins:write, ads:read, ads:write, catalogs:read, catalogs:write, user_accounts:read",
+      "access": "review required"
+    },
+    {
+      "text": "Standard Access enables public Pin creation and Board management for external users, along with per-minute rate limits.",
+      "ev": [
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Live user Pin posting, Board management, and analytics",
+      "scopes": "boards:read, boards:write, pins:read, pins:write, ads:read, ads:write, catalogs:read, catalogs:write, user_accounts:read",
+      "access": "review required"
+    },
+    {
+      "text": "Marketing Developer Partners (MDP) is a curated, partner-gated program for software companies managing brand ad publishing and analytics at scale.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "use_case": "Enterprise marketing and high-volume ad platform partner tooling",
+      "scopes": "ads:read, ads:write, custom partner scopes",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Live user Pin posting, Board management, and analytics",
+  "hands_on_min": 60,
+  "hands_on_max": 150,
+  "wait_min_days": 2,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "Pinterest reviews initial Trial access requests and subsequently requires a manual review of a demo video for Standard access; third parties report Trial taking business days while Standard upgrade times have no published SLA and can take several weeks.",
+    "ev": [
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to Pinterest with a business account, verify its email, and accept the Developer Terms to open the app registration form.",
+  "steps": [
+    {
+      "text": "Create or convert your Pinterest account into a Business account and verify your email address.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Set up Pinterest Business Account",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to the developer portal at developers.pinterest.com/apps/ and accept the Developer Terms of Service.",
+      "ev": [
+        "S2",
+        "A1"
+      ],
+      "unsure": false,
+      "title": "Accept Developer Terms",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Draft your app details, including app name (must have at least 3 Latin letters/digits and no 'Pinterest'), privacy policy URL, and clear use case descriptions.",
+      "ev": [
+        "S2",
+        "S3",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Prepare App Registration Data",
+      "owner": "agent",
+      "minutes": 20
+    },
+    {
+      "text": "Submit the 'Connect app' form to request Trial access, specifying redirect URIs and detailed descriptions of your integration.",
+      "ev": [
+        "S2",
+        "S3",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Submit for Trial Access",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for Pinterest to review and approve your initial Trial access request.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": true,
+      "title": "Wait for Trial Access Approval",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Retrieve your client_id and client_secret from My Apps, configure redirect URIs, and build the live OAuth 2.0 authorization code flow.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth 2.0 Integration",
+      "owner": "agent",
+      "minutes": 45
+    },
+    {
+      "text": "Record a screen video demonstrating the full Pinterest OAuth flow and live API actions (such as Pin/Board creation or retrieval) without wireframes or manual cookie entry.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Record Demo Video",
+      "owner": "you",
+      "minutes": 25
+    },
+    {
+      "text": "Go to My Apps, click 'Upgrade' on your app card, upload your video demo, re-verify use cases and privacy policy link, and submit for Standard access.",
+      "ev": [
+        "S3",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Submit Standard Access Upgrade",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for Pinterest review team to evaluate the demo video and grant Standard access for public user actions.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": true,
+      "title": "Wait for Standard Access Review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Pinterest Business account with a verified email address.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Live, publicly accessible Privacy Policy hosted on a domain clearly associated with your app/company.",
+      "ev": [
+        "S3",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "App name containing at least 3 Latin alphanumeric characters without containing the word 'Pinterest'.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Screen recording demo demonstrating the real OAuth authorization consent flow and working API calls.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Secure redirect URIs configured with exact match validation.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Pins and Boards created during Trial access are treated as sandbox entities and are visible only to the creator, not external users.",
+      "ev": [
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Standard access upgrades require a video recording of the interactive OAuth flow even if you are the sole intended user of the app.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Trial access uses coarse daily app rate limits (1,000 req/day per app, 300 for Pin/Board creation), while Standard access shifts to granular per-minute per-user quotas.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Basic authentication with base64-encoded client_id:client_secret is mandatory in the Authorization header when exchanging codes at the token endpoint.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Apps created on or after September 25, 2025 automatically receive continuous refresh tokens (60-day expiration, indefinitely refreshable) instead of legacy 365-day tokens.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate OAuth authorization redirect URLs and parameter payloads.",
+    "Exchange authorization codes for tokens using HTTP Basic auth headers.",
+    "Manage continuous token refresh operations before the 60-day expiry.",
+    "Formulate and execute Pin and Board REST API requests against sandbox and production endpoints.",
+    "Draft application description text and technical justification for the Trial and Standard review forms."
+  ],
+  "you_must": [
+    "Log in to or create the Pinterest Business account.",
+    "Accept the Pinterest Developer Terms of Service.",
+    "Provide a public, live privacy policy URL matching your company domain.",
+    "Record and upload a screen demonstration of the live OAuth consent screen and working API interactions."
+  ],
+  "blockers": [
+    {
+      "text": "Trial access or Standard upgrade is rejected due to an inaccessible or generic privacy policy.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Ensure the privacy policy URL is publicly reachable, fully loads, and is hosted on a domain directly associated with your business or app name."
+    },
+    {
+      "text": "Standard upgrade denied because the demo video shows wireframes, mocks, or skips the live OAuth browser consent screen.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Record an end-to-end screen capture showing the actual browser redirection to pinterest.com/oauth/, user approval, callback redirect, and real API execution."
+    },
+    {
+      "text": "Pins and boards appear to publish successfully but are completely invisible to other users.",
+      "ev": [
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Verify whether your app is still in Trial access. You must submit and pass the Standard access upgrade to make user-created entities public."
+    }
+  ],
+  "open_questions": [
+    "Pinterest docs do not publish concrete review SLA turnaround days for either Trial or Standard upgrade approvals; verify current wait times by checking notifications under My Apps or filing a Help Center ticket."
+  ],
+  "slug": "pinterest",
+  "input": "Pinterest",
+  "generated_at": "2026-12-05T18:24:52.653Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.pinterest.com/apps/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.pinterest.com/docs/getting-started/set-up-authentication-and-authorization/",
+      "title": "Pinterest Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:38.298Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.pinterest.com/docs/getting-started/connect-app/",
+      "title": "Pinterest Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3519,
+      "accessed_at": "2026-12-05T18:24:38.298Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.pinterest.com/docs/key-concepts/access-tiers/",
+      "title": "Pinterest Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6041,
+      "accessed_at": "2026-12-05T18:24:38.298Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.ayrshare.com/pinterest-api/",
+      "title": "Pinterest API: Approval, Pins & Boards · Ayrshare",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 11413,
+      "accessed_at": "2026-12-05T18:24:38.298Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://siaran.my/pinterest-api/access",
+      "title": "Pinterest API Trial vs Standard access: a guide | Siar",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4435,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.blotato.com/blog/pinterest-api-pricing",
+      "title": "Pinterest API Pricing: Complete Guide for 2026 - Blotato",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.pinterest.com/docs/overview/welcome/",
+      "title": "Pinterest Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2741,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://help.alteryx.com/platform/pt/connections/configure-connectivity/enable-oauth-2-0-authentication/oauth-2-0-for-pinterest.html",
+      "title": "OAuth 2.0 for Pinterest",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2358,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.pinterest.com/docs/developer-tools/quickstart-tools/",
+      "title": "Pinterest Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3595,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.outstand.so/pinterest",
+      "title": "Pinterest API - Create Pins & Schedule | Outstand",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 10208,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.pinterest.com/docs/api/v5/oauth-token/",
+      "title": "Pinterest Developers",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 102,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.pinterest.com/account-setup/",
+      "title": "Pinterest Developers",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 141,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.reddit.com/r/SideProject/comments/1ocxd34/trying_to_build_an_app_for_pinterest_but/",
+      "title": "Reddit",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 8,
+      "accessed_at": "2026-12-05T18:24:38.299Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.pinterest.com/apps/",
+      "final_url": "https://developers.pinterest.com/account-setup/",
+      "title": "Pinterest Developers | Create your new developer account",
+      "login_wall": false,
+      "observation": "Opened https://developers.pinterest.com/apps/ → landed on https://developers.pinterest.com/account-setup/ (“Pinterest Developers | Create your new developer account”). No sign-in wall; page content was readable. Headings: Developer Platform | Create your new developer account | Log in to a Pinterest Business account | Verify your account | Agree to the Developer Terms | Pinterest. Buttons/links: Docs | API reference | My apps.",
+      "shot": "pinterest-mxaqrwaj-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:24:20.765Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

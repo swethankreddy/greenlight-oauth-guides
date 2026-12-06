@@ -1,0 +1,62 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Description",
+      "value": "{{APP_DESCRIPTION}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/auth/callback",
+      "note": ""
+    },
+    {
+      "field": "Required scopes",
+      "value": "{{FRESHDESK_EQUIVALENT_SCOPES}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "http://localhost:10001/auth/callback",
+    "https://{{YOUR_DOMAIN}}/auth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "Freshdesk equivalent scopes",
+      "purpose": "Connect directly to Freshdesk account APIs for the private agent",
+      "justification": "The agent requires access to Freshdesk account APIs to perform actions on Freshworks data directly. This permission allows the private integration to execute relevant agent tasks on behalf of the user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "FRESHDESK_CLIENT_ID",
+      "note": "OAuth Client ID retrieved from Developer Settings"
+    },
+    {
+      "name": "FRESHDESK_CLIENT_SECRET",
+      "note": "OAuth Client Secret retrieved from Developer Settings"
+    },
+    {
+      "name": "FRESHDESK_ORG_DOMAIN",
+      "note": "Tenant-specific organization domain used for authorization endpoints"
+    }
+  ],
+  "caveats": [
+    "Navigating to 'Developer Settings > OAuth Credentials' to select 'Create OAuth Credentials' is marked uncertain in the guide; verify the exact path in the developer portal.",
+    "The guide mentions 'Resource scopes (e.g. freshsales.deals.create or Freshdesk equivalent scopes)' rather than specifying concrete Freshdesk scope strings; verify exact scope identifiers for Freshdesk in the portal.",
+    "Be sure to supply the organization URL when constructing the OAuth authorization endpoint (https://<org-domain>/org/oauth/v2/authorize) to avoid errors, as noted in the blockers."
+  ],
+  "slug": "freshdesk",
+  "generated_at": "2026-12-05T19:19:54.002Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:19:42.360Z"
+}

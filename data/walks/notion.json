@@ -1,0 +1,51 @@
+{
+  "slug": "notion",
+  "walked_at": "2026-12-06T09:30:00.000Z",
+  "account": "throwaway test account",
+  "attempts": [
+    {
+      "url": "https://app.notion.com/developers/connections",
+      "final_url": "https://app.notion.com/developers/connections",
+      "title": "Developer connections",
+      "login_wall": false,
+      "observation": "Signed in. Integrations are now called \"Developer connections\" under Developer tools. \"New connection\" asks for a name, a development workspace (cannot be changed later) and an authentication method: API token or OAuth. Choosing OAuth adds \"Installable in\" (default: Any workspace) and Redirect URIs to the create form.",
+      "text": "Developer tools\nGet started\nWorkers\nDeveloper connections\nPersonal access tokens\nMCP tokens\nOAuth connections appear only in their development workspace\nNew connection\nCreate a connection to authenticate apps, agents, and workflows with Notion. Choose a single or multi-workspace scope.\nConnection name\nDevelopment workspace\nYour connection is created in this workspace. This can’t be changed later.\nAuthentication method\nAPI token\nWorkspace-scoped static API token, shared across collaborators, with its own access settings. Limited to 1 workspace and not Marketplace-eligible.\nOAuth\nUser-scoped OAuth 2.0, with access limited to the signed-in user. Supports multiple workspaces and is Marketplace-eligible.\nInstallable in\nWorkspaces allowed to use this OAuth connection\nAny workspace\nRedirect URIs\nA redirect URI is where the user gets directed after sign in.\nCreate connection\nBy creating a connection, you agree to Notion’s Developer Terms.",
+      "shot": "walk-notion-1",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://app.notion.com/developers/connections",
+      "final_url": "https://app.notion.com/developers/connections",
+      "title": "New connection",
+      "login_wall": false,
+      "observation": "Typed redirect URIs into the create form. For http://example.com/callback the field only offered https://example.com/callback. For http://localhost:3000/callback it offered http://localhost:3000/callback unchanged, and the connection was created with that localhost redirect.",
+      "text": "Redirect URIs\nTyped: http://example.com/callback -> suggestion: https://example.com/callback\nTyped: http://localhost:3000/callback -> suggestion: http://localhost:3000/callback\nCreated with redirect URI http://localhost:3000/callback",
+      "shot": "walk-notion-2",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://app.notion.com/developers/connections",
+      "final_url": "https://app.notion.com/developers/connections/",
+      "title": "Greenlight Test",
+      "login_wall": false,
+      "observation": "After creating the OAuth connection: the configuration page shows Client ID, Client secret (hidden), an Authorization URL, installation scope, and capabilities chosen with checkboxes rather than scope strings. Marketplace listing shows \"Unpublished\" with a \"Publish to Marketplace\" link.",
+      "text": "Marketplace listing\nUnpublished\nPublish to Marketplace\nOAuth connection\nUse OAuth 2.0 to authenticate API requests as the signed-in user. Each user connects individually, and this connection can be installed in any workspace, so it’s eligible for Marketplace submission.\nRedirect URIs\nhttp://localhost:3000/callback\nAfter users sign in with Notion, they’ll be redirected to one of these HTTPS URLs. Redirect URLs can’t include URL fragments, relative paths, wildcards, or public IP addresses.\nClient ID\nClient secret\nAuthorization URL\nInstallation scope\nInstallable in\nPublic\nCapabilities\nThese capabilities determine what this connection can do when called with its access token\nContent capabilities\nRead content\nUpdate content\nInsert content\nComment capabilities\nRead comments\nInsert comments\nUser capabilities\nNo user information\nRead user information without email addresses\nRead user information including email addresses",
+      "shot": "walk-notion-3",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://app.notion.com/developers/connections/",
+      "final_url": "https://app.notion.com/profile/connections/form/new",
+      "title": "Edit connection listing",
+      "login_wall": false,
+      "observation": "Opened \"Publish to Marketplace\". It is a listing draft form with required fields, ending in \"Submit for review\". The walk did not submit.",
+      "text": "Edit connection listing\nUpdate your connection listing draft before submitting for review.\nGallery listing\nIcon *\nConnection name *\nTagline *\nDescription *\nGallery images *\nHow to get started *\nInstallation URL *\nA deep link to where users can install your connection.\nDeveloper information\nCompany name *\nWebsite *\nEmail *\nPrivacy policy URL *\nTerms of use URL *\nDiscard draft\nSave\nSubmit for review",
+      "shot": "walk-notion-4",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "app_name": "Bitbucket Cloud",
+  "company": "Atlassian",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Bitbucket OAuth consumers are completely self-serve with no review process, allowing external multi-tenant connections immediately upon creation.",
+  "tiers": [
+    {
+      "text": "Bitbucket Cloud provides OAuth 2.0 consumer registration inside workspace settings without requiring app review for standard API access scopes such as account, repositories, pull requests, and webhooks.",
+      "ev": [
+        "S2",
+        "S5",
+        "S6",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "unsure": true,
+      "use_case": "Full repository, pull request, and webhook automation",
+      "scopes": "account (read/email), repository (read/write), pullrequest (read/write), webhook (read/write)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Publishing an app publicly on the Atlassian Marketplace requires registration and adheres to marketplace listing guidelines, although Connect apps are undergoing deprecation in favor of Forge.",
+      "ev": [
+        "S3",
+        "S4",
+        "S10"
+      ],
+      "unsure": true,
+      "use_case": "Listing in the Atlassian Marketplace for one-click installation",
+      "scopes": "Marketplace distribution (Connect / Forge)",
+      "access": "self-serve"
+    }
+  ],
+  "headline_tier": "Full repository, pull request, and webhook automation",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Bitbucket Cloud does not require an approval or review process for standalone OAuth 2.0 consumers; credentials become active immediately upon saving.",
+    "ev": [
+      "S2",
+      "S5",
+      "S8",
+      "S9"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to your Bitbucket Cloud workspace, navigate to Workspace settings > OAuth consumers, and click Add consumer.",
+  "steps": [
+    {
+      "text": "Sign in to Bitbucket Cloud and open your target workspace.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Access Bitbucket workspace",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Navigate to Workspace settings > Apps and features > OAuth consumers.",
+      "ev": [
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Open OAuth consumers page",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Click Add consumer and supply the application Name and Callback URL (e.g., https://your-domain.com/oauth/callback). For multi-tenant external user authorization, ensure 'This is a private consumer' is unselected.",
+      "ev": [
+        "S2",
+        "S5",
+        "S6",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Register OAuth consumer details",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Select the required permissions for your AI agent, such as Account (Read, Email), Repositories (Read, Write), and Pull requests (Read, Write), then click Save.",
+      "ev": [
+        "S5",
+        "S6",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Configure permission scopes",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Save the generated Key (Client ID) and Secret into your environment variables and implement the RFC-6749 authorization code flow using https://bitbucket.org/site/oauth2/authorize and https://bitbucket.org/site/oauth2/access_token.",
+      "ev": [
+        "S2",
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Implement Authorization Code Flow",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Administrator access to a Bitbucket Cloud workspace to create an OAuth consumer.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A predefined Callback URL pointing to your application's redirect handler.",
+      "ev": [
+        "S2",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "OAuth scopes are statically defined on the OAuth consumer in the UI rather than requested dynamically at authorization runtime.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If 'This is a private consumer' is selected, external workspaces will be prevented from authorizing the integration.",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Bitbucket Cloud only supports Authorization Code Grant and Client Credentials Grant; Implicit Grant and Resource Owner Password Credentials Grant are no longer supported.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Atlassian is gradually ending support for Connect apps in Bitbucket Cloud as of February 2026, transitioning extensibility toward Forge, though standard OAuth 2.0 backend integrations remain supported.",
+      "ev": [
+        "S3",
+        "S10"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the OAuth 2.0 authorization URL and token exchange logic",
+    "Construct API requests using bearer tokens against Bitbucket Cloud REST API endpoints",
+    "Configure environment variables and token storage mechanisms"
+  ],
+  "you_must": [
+    "Sign in to the Bitbucket Cloud Workspace settings as an administrator",
+    "Manually create the OAuth consumer and configure callback URLs and scope checkboxes",
+    "Copy the generated OAuth Client ID (Key) and Client Secret"
+  ],
+  "blockers": [
+    {
+      "text": "Lacking administrator privileges on the Bitbucket workspace prevents creating OAuth consumers.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Request workspace administrator permissions or set up the consumer in a separate developer workspace."
+    },
+    {
+      "text": "Setting a Callback URL in the consumer that does not match the URL prefix used during the OAuth authorization code exchange.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Ensure the runtime callback URL exactly matches or begins with the base URL configured on the Bitbucket OAuth consumer."
+    }
+  ],
+  "open_questions": [
+    "What are the exact rotation requirements, lifetimes, and refresh policies for Bitbucket Cloud OAuth 2.0 refresh tokens (check official OAuth 2.0 guide at developer.atlassian.com)?"
+  ],
+  "slug": "bitbucket",
+  "input": "Bitbucket",
+  "generated_at": "2026-12-05T18:22:56.786Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.atlassian.com/cloud/bitbucket/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://support.atlassian.com/bitbucket-cloud/docs/use-oauth-on-bitbucket-cloud/",
+      "title": "Use OAuth on Bitbucket Cloud | Bitbucket Cloud | Atlassian Support",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.atlassian.com/cloud/bitbucket/rest/intro/",
+      "title": "The Bitbucket Cloud REST API",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.atlassian.com/cloud/bitbucket/",
+      "title": "Integrating with Bitbucket Cloud",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4373,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://community.developer.atlassian.com/t/bitbucket-connect-without-predefined-oauth-consumer/14787",
+      "title": "Bitbucket Connect without predefined oauth consumer - Bitbucket Cloud - The Atlassian Developer Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3628,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://prreviewpilot.archadi.dev/docs/bitbucket-setup",
+      "title": "PRReviewPilot — Production AI Code Review for GitHub & Bitbucket",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 1460,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://vssue.js.org/guide/bitbucket.html",
+      "title": "BitBucket OAuth Consumer | Vssue",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 1760,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.atlassian.com/cloud/bitbucket/rest/",
+      "title": "The Bitbucket Cloud REST API",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 878,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.jetbrains.com/help/hub/bitbucket-cloud-auth-module.html",
+      "title": "Bitbucket Cloud Auth Module | Hub Documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 12654,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://docs.stackone.com/connectors/bitbucket/guides/connector-profile/oauth-2-0-legacy",
+      "title": "Bitbucket OAuth 2.0 (Legacy) Connector Profile - StackOne",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.atlassian.com/cloud/bitbucket/modules/oauth-consumer/",
+      "title": "OAuth consumer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2497,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.atlassian.com/platform/marketplace/approval-requirements/",
+      "title": "https://developer.atlassian.com/platform/marketplace/approval-requirements/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.servicenow.com/docs/r/it-service-management/devops-change-velocity/set-up-oauth-2-0-authorization-code.html",
+      "title": "Docs | ServiceNow",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 52,
+      "accessed_at": "2026-12-05T18:22:42.513Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://community.atlassian.com/forums/discussion/859419/oauth-private-consumer-vs-non-private-consumer",
+      "title": "OAuth Private Consumer vs \"Non-private\" consumer - Atlassian",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 338,
+      "accessed_at": "2026-12-05T18:22:42.514Z"
+    }
+  ],
+  "attempts": [],
+  "checks": {
+    "downgraded": 3,
+    "notes": [
+      "Downgraded: “Bitbucket Cloud does not require an approval or review process for standalone OAuth 2.0 co…”: None of the cited texts state that Bitbucket does not require an approval/review process or that credentials become active immediately without review.",
+      "Downgraded: “Bitbucket Cloud provides OAuth 2.0 consumer registration inside workspace settings without…”: None of the cited sources mention whether or not an app review is required.",
+      "Downgraded: “Bitbucket Cloud only supports Authorization Code Grant and Client Credentials Grant; Impli…”: S2 states it supports two RFC-6749 grant flows (Authorization Code and Client Credentials) 'plus a custom Bitbucket flow for exchanging JWT tokens for access tokens', so it does not 'only' support those two."
+    ]
+  }
+}

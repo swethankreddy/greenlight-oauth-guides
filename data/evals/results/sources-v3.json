@@ -1,0 +1,1190 @@
+{
+  "label": "v3",
+  "at": "2026-12-05T20:41:55.458Z",
+  "guides": 59,
+  "original_urls_unreadable": 160,
+  "of_those_now_readable": 67,
+  "of_those_correctly_left_to_browser_attempt": 21,
+  "all_pages_readable": "519 → 712 (after includes extra pages from llms.txt)",
+  "all_pages_unreadable": "160 → 93",
+  "dead_links_replaced_from_llms_txt": 34,
+  "js_pages_read_in_browser": 32,
+  "signin_pages_left_to_attempt": 24,
+  "readable_pages_from_llms_txt": 186,
+  "providers_with_llms_txt": 41,
+  "before_by_reason": {
+    "readable": 519,
+    "page does not exist (404)": 64,
+    "too little text (needs JavaScript or is not a doc page)": 65,
+    "site blocked automated reading (403)": 16,
+    "could not read (400)": 4,
+    "no response (timed out)": 2,
+    "site blocked automated reading (429)": 6,
+    "site error (503)": 3
+  },
+  "after_by_reason": {
+    "readable": 712,
+    "site blocked automated reading (403)": 15,
+    "page does not exist (404)": 37,
+    "too little text (needs JavaScript or is not a doc page)": 11,
+    "could not read (400)": 4,
+    "site blocked automated reading (429)": 20,
+    "no response (timed out)": 2,
+    "site error (503)": 3,
+    "site blocked automated reading (401)": 1
+  },
+  "rows": [
+    {
+      "app": "asana",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 2,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 356,
+      "llmsUsed": 6
+    },
+    {
+      "app": "box",
+      "orig_unreadable": 2,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 9,
+        "site blocked automated reading (403)": 2
+      },
+      "after": {
+        "readable": 15,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 89,
+      "llmsUsed": 5
+    },
+    {
+      "app": "airtable",
+      "orig_unreadable": 3,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 3
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 0,
+      "rendered": 3,
+      "skipped": 1,
+      "llmsListed": 226,
+      "llmsUsed": 5
+    },
+    {
+      "app": "bitbucket",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 2
+      },
+      "after": {
+        "readable": 12,
+        "page does not exist (404)": 1
+      },
+      "repaired": 0,
+      "rendered": 2,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "canva",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 9,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 14,
+      "llmsUsed": 2
+    },
+    {
+      "app": "clickup",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 9,
+        "too little text (needs JavaScript or is not a doc page)": 1,
+        "site blocked automated reading (403)": 2
+      },
+      "after": {
+        "readable": 14,
+        "site blocked automated reading (403)": 2
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 252,
+      "llmsUsed": 6
+    },
+    {
+      "app": "discord",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15,
+        "page does not exist (404)": 1
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 161,
+      "llmsUsed": 5
+    },
+    {
+      "app": "calendly",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 3
+      },
+      "after": {
+        "readable": 15,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 0,
+      "llmsListed": 119,
+      "llmsUsed": 4
+    },
+    {
+      "app": "dropbox-sign",
+      "orig_unreadable": 3,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 7,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 3,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 132,
+      "llmsUsed": 9
+    },
+    {
+      "app": "dropbox",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 9,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15,
+        "page does not exist (404)": 1
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 1103,
+      "llmsUsed": 6
+    },
+    {
+      "app": "docusign",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 7,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15,
+        "page does not exist (404)": 1
+      },
+      "repaired": 1,
+      "rendered": 1,
+      "skipped": 0,
+      "llmsListed": 120,
+      "llmsUsed": 7
+    },
+    {
+      "app": "eventbrite",
+      "orig_unreadable": 3,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 5,
+        "too little text (needs JavaScript or is not a doc page)": 3
+      },
+      "after": {
+        "readable": 8
+      },
+      "repaired": 0,
+      "rendered": 3,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "facebook-pages-meta-graph-api",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 5,
+        "could not read (400)": 2,
+        "page does not exist (404)": 1
+      },
+      "after": {
+        "readable": 5,
+        "could not read (400)": 2,
+        "page does not exist (404)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 23,
+      "llmsUsed": 0
+    },
+    {
+      "app": "figma",
+      "orig_unreadable": 2,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 9,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 14,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 99,
+      "llmsUsed": 8
+    },
+    {
+      "app": "freshdesk",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "github",
+      "orig_unreadable": 1,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 140,
+      "llmsUsed": 7
+    },
+    {
+      "app": "gitlab",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 8,
+        "site blocked automated reading (403)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 1,
+      "rendered": 1,
+      "skipped": 0,
+      "llmsListed": 590,
+      "llmsUsed": 6
+    },
+    {
+      "app": "gmail",
+      "orig_unreadable": 1,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 9,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 9
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "google-calendar",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1,
+        "site blocked automated reading (403)": 1
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "google-drive",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 2,
+        "site blocked automated reading (403)": 1
+      },
+      "after": {
+        "readable": 10,
+        "site blocked automated reading (403)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "google-sheets",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 2,
+        "site blocked automated reading (403)": 1
+      },
+      "after": {
+        "readable": 10,
+        "site blocked automated reading (403)": 2
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "instagram",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 7,
+        "page does not exist (404)": 1,
+        "could not read (400)": 2
+      },
+      "after": {
+        "readable": 7,
+        "page does not exist (404)": 1,
+        "could not read (400)": 2
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 23,
+      "llmsUsed": 0
+    },
+    {
+      "app": "hubspot",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "intercom",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 9,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 2,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 1178,
+      "llmsUsed": 7
+    },
+    {
+      "app": "jira",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 2
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "linkedin",
+      "orig_unreadable": 1,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 9,
+        "page does not exist (404)": 1
+      },
+      "after": {
+        "readable": 9,
+        "page does not exist (404)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "linear",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 2
+      },
+      "after": {
+        "readable": 15,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 124,
+      "llmsUsed": 5
+    },
+    {
+      "app": "mailchimp",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "site blocked automated reading (403)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 14,
+        "site blocked automated reading (403)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 747,
+      "llmsUsed": 5
+    },
+    {
+      "app": "microsoft-outlook",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1,
+        "site blocked automated reading (403)": 1
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "microsoft-teams",
+      "orig_unreadable": 1,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 10
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "notion",
+      "orig_unreadable": 4,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 5,
+        "page does not exist (404)": 3,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 14,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 3,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 288,
+      "llmsUsed": 9
+    },
+    {
+      "app": "miro",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 2
+      },
+      "after": {
+        "readable": 11,
+        "page does not exist (404)": 1,
+        "site blocked automated reading (429)": 4
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 1,
+      "llmsListed": 388,
+      "llmsUsed": 0
+    },
+    {
+      "app": "onedrive",
+      "orig_unreadable": 1,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 10
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "monday",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "site blocked automated reading (429)": 10,
+        "readable": 5,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 2,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 400,
+      "llmsUsed": 2
+    },
+    {
+      "app": "reddit",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 9,
+        "no response (timed out)": 1,
+        "site blocked automated reading (403)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 14,
+        "no response (timed out)": 1,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 117,
+      "llmsUsed": 5
+    },
+    {
+      "app": "pinterest",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 3
+      },
+      "after": {
+        "readable": 15,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 0,
+      "rendered": 2,
+      "skipped": 0,
+      "llmsListed": 47,
+      "llmsUsed": 3
+    },
+    {
+      "app": "pipedrive",
+      "orig_unreadable": 7,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "site blocked automated reading (429)": 6,
+        "readable": 5,
+        "page does not exist (404)": 1
+      },
+      "after": {
+        "site blocked automated reading (429)": 6,
+        "readable": 8,
+        "page does not exist (404)": 2
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 37,
+      "llmsUsed": 1
+    },
+    {
+      "app": "quickbooks",
+      "orig_unreadable": 3,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 7,
+        "too little text (needs JavaScript or is not a doc page)": 3
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 6
+      },
+      "repaired": 0,
+      "rendered": 3,
+      "skipped": 0,
+      "llmsListed": 671,
+      "llmsUsed": 0
+    },
+    {
+      "app": "shopify",
+      "orig_unreadable": 1,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 9,
+        "page does not exist (404)": 1
+      },
+      "after": {
+        "readable": 14,
+        "page does not exist (404)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 72,
+      "llmsUsed": 6
+    },
+    {
+      "app": "salesforce",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 5,
+        "site blocked automated reading (403)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 2
+      },
+      "after": {
+        "readable": 7,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 0,
+      "rendered": 2,
+      "skipped": 0,
+      "llmsListed": 9,
+      "llmsUsed": 0
+    },
+    {
+      "app": "smartsheet",
+      "orig_unreadable": 2,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15,
+        "page does not exist (404)": 1
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 0,
+      "llmsListed": 54,
+      "llmsUsed": 4
+    },
+    {
+      "app": "spotify",
+      "orig_unreadable": 2,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 2
+      },
+      "after": {
+        "readable": 11
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "slack",
+      "orig_unreadable": 4,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 5,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 2
+      },
+      "after": {
+        "readable": 12,
+        "page does not exist (404)": 3
+      },
+      "repaired": 0,
+      "rendered": 3,
+      "skipped": 0,
+      "llmsListed": 197,
+      "llmsUsed": 4
+    },
+    {
+      "app": "square",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 2,
+        "no response (timed out)": 1
+      },
+      "after": {
+        "readable": 14,
+        "no response (timed out)": 1,
+        "page does not exist (404)": 1
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 455,
+      "llmsUsed": 9
+    },
+    {
+      "app": "tiktok",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 1,
+        "site error (503)": 3
+      },
+      "after": {
+        "readable": 1,
+        "site error (503)": 3
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "strava",
+      "orig_unreadable": 3,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 10,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "stripe",
+      "orig_unreadable": 1,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 483,
+      "llmsUsed": 3
+    },
+    {
+      "app": "todoist",
+      "orig_unreadable": 1,
+      "orig_recovered": 0,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 11
+      },
+      "repaired": 0,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 26,
+      "llmsUsed": 1
+    },
+    {
+      "app": "trello",
+      "orig_unreadable": 3,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "readable": 14,
+        "site blocked automated reading (401)": 1
+      },
+      "repaired": 3,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 26,
+      "llmsUsed": 4
+    },
+    {
+      "app": "typeform",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 9,
+        "too little text (needs JavaScript or is not a doc page)": 2,
+        "site blocked automated reading (403)": 1
+      },
+      "after": {
+        "readable": 12,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 1,
+      "llmsListed": 23,
+      "llmsUsed": 2
+    },
+    {
+      "app": "twitch",
+      "orig_unreadable": 2,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 11,
+        "page does not exist (404)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 1,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 85,
+      "llmsUsed": 5
+    },
+    {
+      "app": "webflow",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 2,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 35,
+      "llmsUsed": 6
+    },
+    {
+      "app": "wordpress",
+      "orig_unreadable": 2,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 9,
+        "site blocked automated reading (403)": 1,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 15
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 1,
+      "llmsListed": 294,
+      "llmsUsed": 9
+    },
+    {
+      "app": "x",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 8,
+        "too little text (needs JavaScript or is not a doc page)": 2,
+        "site blocked automated reading (403)": 1
+      },
+      "after": {
+        "readable": 10,
+        "site blocked automated reading (403)": 1
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 1,
+      "llmsListed": 27,
+      "llmsUsed": 1
+    },
+    {
+      "app": "youtube",
+      "orig_unreadable": 3,
+      "orig_recovered": 1,
+      "orig_left_to_attempt": 1,
+      "before": {
+        "readable": 10,
+        "too little text (needs JavaScript or is not a doc page)": 3
+      },
+      "after": {
+        "readable": 11,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "repaired": 0,
+      "rendered": 1,
+      "skipped": 1,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "xero",
+      "orig_unreadable": 3,
+      "orig_recovered": 3,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 5,
+        "too little text (needs JavaScript or is not a doc page)": 3
+      },
+      "after": {
+        "readable": 8
+      },
+      "repaired": 0,
+      "rendered": 3,
+      "skipped": 0,
+      "llmsListed": 0,
+      "llmsUsed": 0
+    },
+    {
+      "app": "zendesk",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 3
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 2,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 543,
+      "llmsUsed": 6
+    },
+    {
+      "app": "zoho-crm",
+      "orig_unreadable": 2,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 2
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 2,
+      "rendered": 0,
+      "skipped": 1,
+      "llmsListed": 154,
+      "llmsUsed": 7
+    },
+    {
+      "app": "zoom",
+      "orig_unreadable": 3,
+      "orig_recovered": 2,
+      "orig_left_to_attempt": 0,
+      "before": {
+        "readable": 10,
+        "page does not exist (404)": 2,
+        "too little text (needs JavaScript or is not a doc page)": 1
+      },
+      "after": {
+        "readable": 16
+      },
+      "repaired": 2,
+      "rendered": 0,
+      "skipped": 0,
+      "llmsListed": 1119,
+      "llmsUsed": 6
+    }
+  ]
+}

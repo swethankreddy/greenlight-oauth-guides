@@ -1,0 +1,116 @@
+{
+  "portal_fields": [
+    {
+      "field": "App Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Description",
+      "value": "{{YOUR_APP_DESCRIPTION}}",
+      "note": "max 140 chars"
+    },
+    {
+      "field": "Icon",
+      "value": "{{LOGO_URL}}",
+      "note": "900x900px icon"
+    },
+    {
+      "field": "Homepage URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "must be HTTPS"
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must be HTTPS"
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "must be live"
+    },
+    {
+      "field": "Terms of Service URL",
+      "value": "{{TERMS_URL}}",
+      "note": "must be live"
+    },
+    {
+      "field": "Support Email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "cms:read",
+      "purpose": "Read CMS collection items and data for agent processing",
+      "justification": "The application requires cms:read to read content from customer CMS collections so the external AI agent can inspect and utilize site data. Without this scope, the agent cannot access or analyze customer content to perform its automated tasks.",
+      "in_guide": true
+    },
+    {
+      "scope": "cms:write",
+      "purpose": "Create and update CMS collection content",
+      "justification": "The application requires cms:write to allow the external AI agent to publish and update customer CMS items. This allows users to delegate content updates and automated content creation directly to the agent.",
+      "in_guide": true
+    },
+    {
+      "scope": "sites:read",
+      "purpose": "Inspect site metadata and settings",
+      "justification": "The application requires sites:read to list and identify sites within the authorized workspace. This allows the user to select the appropriate target site for the AI agent to operate on.",
+      "in_guide": true
+    },
+    {
+      "scope": "custom_code:read",
+      "purpose": "Read site custom code configurations",
+      "justification": "The application requires custom_code:read to inspect custom code settings across customer sites. This enables the agent to evaluate existing site scripts and ensure compatibility with automated actions.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How will reviewers access and test the app?",
+      "draft": "Reviewers can use the provided active test credentials and full-access demo account to access our live operational backend services and test the complete OAuth authorization flow and key features."
+    },
+    {
+      "question": "Why does the application require these scopes?",
+      "draft": "The application requests cms:read, cms:write, sites:read, and custom_code:read to allow the external AI agent to inspect workspace sites, evaluate existing code and CMS schemas, and automate CMS item creation and updates on behalf of the user."
+    }
+  ],
+  "demo_video_script": [
+    "Open the web application and initiate the OAuth authorization flow via the Webflow connect button.",
+    "Show redirection to Webflow's authorization screen displaying requested scopes.",
+    "Authorize the app, redirect back to the live application callback URL, and show successful token exchange.",
+    "Demonstrate core feature usage including reading site/CMS data and performing agent actions (2 to 5 minutes total in English)."
+  ],
+  "privacy_checklist": [
+    "Live Privacy Policy URL accessible to reviewers",
+    "Live Terms of Service URL accessible to reviewers",
+    "Declarations covering backend service data handling and retention"
+  ],
+  "env": [
+    {
+      "name": "WEBFLOW_CLIENT_ID",
+      "note": "OAuth Client ID from the App Development dashboard"
+    },
+    {
+      "name": "WEBFLOW_CLIENT_SECRET",
+      "note": "OAuth Client Secret from the App Development dashboard"
+    },
+    {
+      "name": "WEBFLOW_REDIRECT_URI",
+      "note": "HTTPS callback URI matching the registered portal value"
+    }
+  ],
+  "caveats": [
+    "Review turnaround time is uncertain: official documentation suggests a few days, but community reports note it can take 1 to 2 weeks.",
+    "Workspace-hosted accounts in the EU utilize distinct OAuth endpoints, client IDs, and secrets, which may require separate environment configurations if supporting EU workspaces."
+  ],
+  "slug": "webflow",
+  "generated_at": "2026-12-05T19:20:45.649Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:26:59.853Z"
+}

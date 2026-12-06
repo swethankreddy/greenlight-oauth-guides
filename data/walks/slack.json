@@ -1,0 +1,62 @@
+{
+  "slug": "slack",
+  "walked_at": "2026-12-06T09:30:00.000Z",
+  "account": "throwaway test account",
+  "attempts": [
+    {
+      "url": "https://api.slack.com/apps",
+      "final_url": "https://api.slack.com/apps",
+      "title": "Slack API: Applications | Slack",
+      "login_wall": false,
+      "observation": "Signed in and clicked \"Create an App\". The \"Create new app\" dialog offers: From a template (AI agent, Starter app), From scratch (Paste a manifest, Pick features), or With a coding agent.",
+      "text": "Create new app\nFrom a template\nAI agent\nUses AI to answer questions and pull data from your tools.\nStarter app\nComes with slash commands and event listeners.\nFrom scratch\nPaste a manifest\nFrom your agent, docs or another app\nPick features\nSet up with scopes and events\nWith a coding agent\nPaste this into your coding agent.",
+      "shot": "walk-slack-1",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://api.slack.com/apps",
+      "final_url": "https://api.slack.com/apps",
+      "title": "Slack API: Applications | Slack",
+      "login_wall": false,
+      "observation": "Chose \"Pick features\", named the app and picked the workspace. The wizard then asks for scopes as \"Step 2 of 4\" before the app exists, then events (step 3), then \"Review your app\" (step 4) with a \"Create and Install\" button.",
+      "text": "App name\nLetters, spaces, numbers, dashes, and parentheses only. You can change this later.\nWhat it can do in Slack?\nScopes define what this app can access and do. Each one grants access to a specific set of actions or data.\nBot scopes (0)\nUser scopes (0)\nStep 2 of 4\nWhat it can respond to in Slack?\nEvents let this app know when something happens in Slack. Subscribe to the ones it should react to. We’ll automatically add any scopes the event requires.\nStep 3 of 4\nReview your app\nYou can edit these anytime in App Settings after your app is created.\nStep 4 of 4\nCreate and Install",
+      "shot": "walk-slack-2",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://api.slack.com/apps",
+      "final_url": "https://<workspace>.slack.com/oauth",
+      "title": "Slack consent screen",
+      "login_wall": false,
+      "observation": "Clicked \"Create and Install\" with one scope (channels:read). The app was created and Slack showed its real install/consent screen. The walk stopped here and did not click Allow.",
+      "text": "Allow Greenlight Test to access Slack\nApp created by a member of your workspace.\nWhere do you want to use Greenlight Test?\nInformation Greenlight Test can view\nContent and info about you\nContent and info about channels & conversations\nSlack will share your granted permissions with Greenlight Test. By agreeing to allow Slack to share your granted permissions, you are also agreeing to Greenlight Test’s privacy agreement and terms of service.\nCancel\nAllow",
+      "shot": "walk-slack-3",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://app.slack.com/app-settings/",
+      "final_url": "https://app.slack.com/app-settings/",
+      "title": "OAuth & Permissions",
+      "login_wall": false,
+      "observation": "App settings now live under app.slack.com/app-settings/. On OAuth & Permissions, added the redirect URL http://localhost:3000/callback and clicked Save URLs; after a page reload it was still saved. The page also offers PKCE opt-in and token rotation (which needs a redirect URL first).",
+      "text": "OAuth & Permissions\nAdvanced token security via token rotation\nAt least one redirect URL needs to be set below before this app can be opted into token rotation\nProof Key for Code Exchange (PKCE)\nEnabling this feature lets your app use PKCE during OAuth. This is required if your app redirects to a custom URI scheme like myapp://OAuth, and optional for web-based authentication.\nRedirect URLs\nYou will need to configure redirect URLs in order to automatically generate the Add to Slack button or to distribute your app. If you pass a URL in an OAuth request, it must (partially) match one of the URLs you enter here.\nhttp://localhost:3000/callback\nSave URLs\n(after reload) http://localhost:3000/callback",
+      "shot": "walk-slack-4",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://app.slack.com/app-settings/",
+      "final_url": "https://app.slack.com/app-settings/",
+      "title": "Manage Distribution",
+      "login_wall": false,
+      "observation": "Manage Distribution lists four steps before \"Activate Public Distribution\". With only an http://localhost redirect saved, the \"Use HTTPS For Your Features\" step stayed incomplete and asked to update redirect URIs. The Prepare & Submit (Slack Marketplace) steps could not be opened before public distribution is activated: clicking them returned to Manage Distribution. Public distribution was not activated.",
+      "text": "Share Your App with Other Workspaces\nPublic Distribution\nActivate this distribution option to allow all workspaces to install your app, and to view the steps to submit your app to the Slack Marketplace.\nBefore activating distribution, please complete the steps listed below.\nEnable Features & Functionality\nAdd OAuth Redirect URLs\nOAuth redirect URLs allow other workspaces to authorize use of your app.\nRemove Hard Coded Information\nBefore activating public distribution, please remove any hard-coded information from your app, such as OAuth tokens and webhook URLs.\nUse HTTPS For Your Features\nWe require apps that are distributed to use HTTPS for added security. You’ll need to update some features to use HTTPS before you can distribute your app.\nUpdate Redirect URIs\nActivate Public Distribution\nSubmit to Slack Marketplace: Prepare & Submit, 1. Your App Listing, 2. Review scopes, 3. Security and compliance, 4. Testing information, 5. Automated checks",
+      "shot": "walk-slack-5",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    }
+  ]
+}

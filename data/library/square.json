@@ -1,0 +1,378 @@
+{
+  "app_name": "Square",
+  "company": "Block, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Square OAuth is entirely self-serve with immediate production credentials and no app review or user caps required unless seeking an official App Marketplace listing.",
+  "tiers": [
+    {
+      "text": "Full API read and write access across payments, orders, catalog, bookings, inventory, and customers via standard OAuth scopes without any prior review or merchant connection caps.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on merchant store, payments, orders, and customer data",
+      "scopes": "PAYMENTS_READ, PAYMENTS_WRITE, ORDERS_READ, ORDERS_WRITE, ITEMS_READ, ITEMS_WRITE, CUSTOMERS_READ, APPOINTMENTS_READ, APPOINTMENTS_WRITE",
+      "access": "self-serve"
+    },
+    {
+      "text": "Square App Marketplace public listing to be discovered inside the Square Seller Dashboard, which requires an App Partner application, signed partnership agreement, and QA/integration review.",
+      "ev": [
+        "S6",
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Public listing in the Square App Marketplace",
+      "scopes": "Any authorized scopes",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Read and act on merchant store, payments, orders, and customer data",
+  "hands_on_min": 30,
+  "hands_on_max": 90,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Production OAuth applications do not require compliance review, certification, or App Marketplace listing before onboarding live sellers.",
+    "ev": [
+      "S6",
+      "S8"
+    ],
+    "unsure": false
+  },
+  "next_step": "Create a free Square developer account at developer.squareup.com and create a new application in the Developer Console.",
+  "steps": [
+    {
+      "text": "Sign up for a Square account or log in at developer.squareup.com/apps.",
+      "ev": [
+        "A1"
+      ],
+      "unsure": false,
+      "title": "Create developer account",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Create an application in the Developer Console and retrieve your production Application ID (client_id) and Application Secret.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Create application and get credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Configure an HTTPS redirect URL in the production OAuth settings of the Developer Console.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Set production redirect URI",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Build the OAuth authorization redirect URL specifying required scopes, state CSRF parameter, and session=false to force seller login.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Construct authorization URL",
+      "owner": "agent",
+      "minutes": 10
+    },
+    {
+      "text": "Implement the code exchange callback endpoint calling ObtainToken to retrieve access and refresh tokens, storing them securely encrypted.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Implement token exchange and storage",
+      "owner": "agent",
+      "minutes": 20
+    },
+    {
+      "text": "Implement an automated background refresh process running at least every 7 days using the refresh_token before the 30-day access token expires.",
+      "ev": [
+        "S1",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Configure automated token refresh",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "HTTPS redirect URL for production OAuth callbacks (HTTP allowed only for localhost in sandbox).",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A secure application server to perform token exchanges and securely store credentials using encryption.",
+      "ev": [
+        "S1",
+        "S3",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "User-friendly authorization failure handling if a seller denies the authorization request.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Access tokens expire after 30 days; Square recommends refreshing them asynchronously every 7 days or less.",
+      "ev": [
+        "S1",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Refresh tokens in the confidential code flow do not expire, whereas refresh tokens obtained via PKCE flow expire after 90 days and are single-use.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Authorization codes returned by the authorize redirect expire within 5 minutes and can only be used once.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "No merchant connection caps exist for unlisted production applications.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Applications must never request or use seller personal access tokens; OAuth tokens must be used instead.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Construct the OAuth authorization URL with appropriate scopes and CSRF parameters",
+    "Implement code exchange and token retrieval via ObtainToken",
+    "Implement recurring background refresh logic for 30-day access tokens",
+    "Implement RevokeToken calls when a user disconnects their account"
+  ],
+  "you_must": [
+    "Complete the Square sign-up flow and accept legal terms",
+    "Create the app in the Square Developer Console and configure production redirect URIs",
+    "Safely configure server environment variables with production client secrets and encryption keys"
+  ],
+  "blockers": [
+    {
+      "text": "Attempting to use an unencrypted HTTP redirect URL in production.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Configure an HTTPS endpoint for your production redirect URI."
+    },
+    {
+      "text": "Letting the 30-day OAuth access token expire without refreshing it.",
+      "ev": [
+        "S1",
+        "S3",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Implement automated cron or scheduled worker routines to refresh tokens every 7 days or less."
+    }
+  ],
+  "open_questions": [
+    "Whether specific banking or money-movement capabilities beyond app_fee_money and standard payment endpoints have non-public partner requirements."
+  ],
+  "slug": "square",
+  "input": "Square",
+  "generated_at": "2026-12-05T18:27:11.348Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.squareup.com/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.squareup.com/docs/oauth-api/overview",
+      "title": "OAuth API",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.squareup.com/docs/oauth-api/square-permissions",
+      "title": "OAuth Permissions Reference",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.squareup.com/docs/oauth-api/best-practices",
+      "title": "OAuth Best Practices",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11989,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.squareup.com/reference/square/oauth-api",
+      "title": "OAuth API - Square API Reference",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1805,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.squareup.com/docs/oauth-api/movetoprod",
+      "title": "Move OAuth from the Sandbox to Production",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 10573,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.squareup.com/forums/t/mwindaa-canada-oauth-production-eligibility-and-compliance-review/28742/3",
+      "title": "MWINDAA Canada — OAuth Production Eligibility and Compliance Review - #3 by zacstlouis - Questions - Square Developer Forums",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2090,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.squareup.com/docs/oauth-api/refresh-revoke-limit-scope",
+      "title": "Refresh, Revoke, and Limit Scope of OAuth Tokens",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.squareup.com/forums/t/clarification-on-square-app-marketplace-submission-process-for-existing-integration/28402",
+      "title": "Clarification on Square App Marketplace Submission Process for Existing Integration - Questions - Square Developer Forums",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4341,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.squareup.com/forums/t/square-app-marketplace-integration-review-timeline/27453",
+      "title": "Square App Marketplace Integration Review Timeline - Questions - Square Developer Forums",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3388,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.squareup.com/forums/t/how-is-the-review-and-approval-process-and-average-processing-time-for-a-custom-api-to-publish-it/28122",
+      "title": "How is the review and approval process and average processing time for a custom API to publish it? - Questions - Square Developer Forums",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2228,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.squareup.com/docs/app-marketplace",
+      "title": "https://developer.squareup.com/docs/app-marketplace",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developer.squareup.com/docs/oauth-api/move-oauth-to-production",
+      "title": "https://developer.squareup.com/docs/oauth-api/move-oauth-to-production",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developer.squareup.com/apps",
+      "title": "https://developer.squareup.com/apps",
+      "ok": false,
+      "status": 0,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:27:01.822Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.squareup.com/apps",
+      "final_url": "https://app.squareup.com/signup?v=developers",
+      "title": "Square US | Sign up for your free account",
+      "login_wall": true,
+      "observation": "Opened https://developer.squareup.com/apps → landed on https://app.squareup.com/signup?v=developers (“Square US | Sign up for your free account”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Cookie preferences | Manage cookie preferences | Cookie List. Buttons/links: Accept all cookies | Back Button | Filter Icon | Clear | Apply | Cancel | Confirm my choices.",
+      "shot": "square-mxaqv5uq-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:53.125Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

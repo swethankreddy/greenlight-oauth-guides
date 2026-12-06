@@ -1,0 +1,111 @@
+{
+  "portal_fields": [
+    {
+      "field": "App URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Public App URL configured in Dev Dashboard or shopify.app.toml"
+    },
+    {
+      "field": "Allowed redirection URL(s)",
+      "value": "https://{{YOUR_DOMAIN}}/auth/shopify/callback",
+      "note": "Must be an HTTPS redirect URI"
+    },
+    {
+      "field": "App icon",
+      "value": "{{LOGO_URL}}",
+      "note": "1200x1200 px PNG/JPEG"
+    },
+    {
+      "field": "Emergency contact email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "Emergency contact phone",
+      "value": "{{EMERGENCY_PHONE}}",
+      "note": ""
+    },
+    {
+      "field": "Privacy policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": ""
+    },
+    {
+      "field": "Listing screenshots",
+      "value": "{{SCREENSHOT_URL}}",
+      "note": "1600x900 screenshots"
+    },
+    {
+      "field": "Demo video URL",
+      "value": "{{DEMO_VIDEO_URL}}",
+      "note": "60-90 second demo screencast"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/auth/shopify/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "read_customers",
+      "purpose": "Read customer details to manage customer information via the AI agent",
+      "justification": "The AI agent requires read access to customer profiles to look up customer records when processing inquiries and managing customer details. This ensures the agent provides relevant context and service to merchants. Customer data is processed solely to fulfill merchant requests within the integration.",
+      "in_guide": true
+    },
+    {
+      "scope": "write_customers",
+      "purpose": "Create and update customer details as directed by the merchant and agent",
+      "justification": "The AI agent requires write access to create or modify customer details directly within Shopify. This enables automated updates to customer records based on merchant agent workflows. Access is limited to actions explicitly driven by the app's functionality.",
+      "in_guide": true
+    },
+    {
+      "scope": "read_orders",
+      "purpose": "Read merchant orders and associated personal data to assist with order management",
+      "justification": "The AI agent reads order records to assist merchants with order-related queries and customer interactions. Reading order data allows the agent to summarize order status and assist support workflows. Access is strictly limited to retrieving relevant order records for the active merchant.",
+      "in_guide": true
+    },
+    {
+      "scope": "write_orders",
+      "purpose": "Update order information as managed by the agent",
+      "justification": "The AI agent requires write permissions on orders to modify order details and statuses as instructed by the merchant. This enables automated order handling and customer service updates. Changes are executed exclusively in response to explicit agent tasks.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Why does your app need access to Protected Customer Data (read_customers, write_customers, read_orders, write_orders)?",
+      "draft": "Our multi-merchant AI agent reads orders and manages customer details to assist merchants with customer and order operations. It uses customer and order details strictly to display and modify records within the authorized agent workflow, with compliance webhooks implemented to honor privacy requests."
+    }
+  ],
+  "demo_video_script": [
+    "Open the store admin and initiate installation of the AI agent app without intermediate login screens.",
+    "Show the OAuth authorization prompt displaying requested scopes for customer and order management.",
+    "Complete authorization and display the app dashboard embedded in Shopify.",
+    "Demonstrate the AI agent reading order and customer information.",
+    "Demonstrate the AI agent updating a customer record or order detail within the store.",
+    "Show proper handling of session tokens within the embedded interface."
+  ],
+  "privacy_checklist": [
+    "Subscription and active handling for mandatory compliance webhooks",
+    "Publicly accessible privacy policy URL"
+  ],
+  "env": [
+    {
+      "name": "SHOPIFY_CLIENT_ID",
+      "note": "Client ID generated after app creation in the Shopify Partner Developer Dashboard"
+    },
+    {
+      "name": "SHOPIFY_CLIENT_SECRET",
+      "note": "Client secret used for HMAC-SHA256 signature validation and token exchange"
+    }
+  ],
+  "caveats": [
+    "The guide marks the requirement for a 60-90 second demo screencast and 1600x900 screenshots as [uncertain]; verify asset criteria in the Partner Dashboard.",
+    "The rule stating that OAuth install flows must initiate immediately without intermediate external login or registration screens is marked [uncertain].",
+    "Immediate rejection for failing mandatory compliance webhooks is marked [uncertain]; however, handling them is confirmed as a requirement.",
+    "Review wait time estimates (3 days to 1-3 weeks) are marked [uncertain]."
+  ],
+  "slug": "shopify",
+  "generated_at": "2026-12-05T19:20:32.258Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T16:15:54.325Z"
+}

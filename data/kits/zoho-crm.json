@@ -1,0 +1,62 @@
+{
+  "portal_fields": [
+    {
+      "field": "Client Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Alphanumeric, underscores, and ampersands only"
+    },
+    {
+      "field": "Homepage URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Must be in format https://www.yourdomain.com"
+    },
+    {
+      "field": "Authorized Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/callback",
+      "note": "Must be in format https://www.yourdomain.com/callback"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "ZohoCRM.modules.ALL",
+      "purpose": "Read, write, and manage CRM records across modules",
+      "justification": "This application requires access to read, write, and manage CRM records to execute standard CRM operations requested by the user. It allows the integration to synchronize and update modules such as leads, contacts, and deals. Access is restricted to authorized CRM operations initiated by the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "ZohoCRM.settings.ALL",
+      "purpose": "Access and manage CRM settings",
+      "justification": "This scope allows the integration to configure and verify CRM settings necessary for data synchronization and module management. It ensures that operations conform to the user's organizational CRM rules. The application only accesses settings required to support direct CRM actions.",
+      "in_guide": true
+    },
+    {
+      "scope": "ZohoCRM.coql.READ",
+      "purpose": "Execute COQL queries to read CRM data",
+      "justification": "This permission is needed to execute COQL queries to efficiently retrieve specific records and module data. It allows the application to search and filter CRM records according to user requests. Data retrieved via COQL queries is used strictly to present relevant information to the user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "ZOHO_CRM_CLIENT_ID",
+      "note": "Client ID generated in the Client Secret tab of the Zoho API Console"
+    },
+    {
+      "name": "ZOHO_CRM_CLIENT_SECRET",
+      "note": "Client Secret generated in the Client Secret tab of the Zoho API Console"
+    }
+  ],
+  "caveats": [
+    "ZohoCRM.modules.READ was omitted in favor of ZohoCRM.modules.ALL because the headline tier specifies standard CRM operations including write and manage capabilities."
+  ],
+  "slug": "zoho-crm",
+  "generated_at": "2026-12-05T19:20:49.632Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:18:47.222Z"
+}

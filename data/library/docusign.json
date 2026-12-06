@@ -1,0 +1,412 @@
+{
+  "app_name": "DocuSign",
+  "company": "DocuSign, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 5,
+  "band": "partner-gated",
+  "one_liner": "Creating demo keys is self-serve, but taking a multi-tenant public integration live so external users can connect their own accounts requires joining the DocuSign Partner Program.",
+  "tiers": [
+    {
+      "text": "Internal automated integration using JWT or Authorization Code grant for internal users within the developer's company.",
+      "ev": [
+        "S1",
+        "S4",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Private custom integration for internal company documents",
+      "scopes": "signature, extended, impersonation",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public integration where external multi-tenant DocuSign customers connect and authorize your agent via OAuth to read and send documents on their accounts.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Multi-tenant AI agent acting on external users' DocuSign accounts",
+      "scopes": "signature, extended, openid, impersonation",
+      "access": "partner-gated"
+    },
+    {
+      "text": "Embedded integration where features are embedded inside your app without users needing their own DocuSign accounts, requiring ISV Embed partner licensing.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Embedded signature capabilities offered directly to end-users",
+      "scopes": "signature",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Multi-tenant AI agent acting on external users' DocuSign accounts",
+  "hands_on_min": 120,
+  "hands_on_max": 360,
+  "wait_min_days": 7,
+  "wait_max_days": 30,
+  "wait_basis": {
+    "text": "DocuSign documentation explicitly mandates joining the DocuSign Partner Program for public integrations. While standard manual Go-Live reviews take 24–48 hours, partner onboarding and program approval timelines typically take 1 to 4 weeks.",
+    "ev": [
+      "S4",
+      "S7"
+    ],
+    "unsure": true
+  },
+  "next_step": "Create a free DocuSign Developer Account and register an Integration Key in the developer demo environment.",
+  "steps": [
+    {
+      "text": "Sign up for a free developer account at developers.docusign.com and navigate to Apps and Keys in the Developer Console.",
+      "ev": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Create developer sandbox account",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Add a new App / Integration Key, add redirect URIs, and generate either a secret key (Authorization Code Grant) or an RSA keypair (JWT Grant).",
+      "ev": [
+        "S1",
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Register OAuth app in demo environment",
+      "owner": "agent",
+      "minutes": 20
+    },
+    {
+      "text": "Implement OAuth 2.0 flow using the required scopes (such as signature, extended, or impersonation) against https://account-d.docusign.com and test API operations against demo.docusign.net.",
+      "ev": [
+        "S1",
+        "S3",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Build and test agent integration",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Acquire or link a paid production DocuSign account with administrator or developer access to act as the production management account.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Set up production management account",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Apply to and join the DocuSign Partner Program, which is required before launching a public integration.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Join DocuSign Partner Program",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Complete one-time account-level Identity Verification (IDV) if prompted by the Developer Console.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Complete identity verification",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Initiate the Go-Live process from your developer account, select your production account, choose the Public Integration classification, and submit for review.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Submit Go-Live request",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for partner validation and Go-Live approval from DocuSign. Standard manual reviews take 24–48 hours, but partner approvals can take several weeks.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": true,
+      "title": "Provider Go-Live and partner approval",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Once live status is achieved, re-enter your redirect URIs and generate production secrets/RSA keys in the production account, updating your base URI to production.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Configure production settings",
+      "owner": "agent",
+      "minutes": 20
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Membership in the DocuSign Partner Program is mandatory to launch a public integration.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A paid DocuSign production account with administrator or developer access to manage the integration key in production (or a partner-provided free management account).",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "One-time account-level Identity Verification (IDV) for the account administrator prior to promoting an app to production.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Use OAuth 2.0 authentication (Authorization Code Grant, Implicit Grant, or JWT Grant).",
+      "ev": [
+        "S1",
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Integration keys are duplicated into production rather than moved, but configuration parameters like client secrets, RSA keys, and redirect URIs do not copy over automatically and must be re-added in production.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Production API and OAuth URLs differ from demo: demo uses account-d.docusign.com and demo.docusign.net, whereas production uses account.docusign.com and regional server base paths.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Requesting the extended scope during Authorization Code Grant issues a refresh token with a renewed full 30-day lifetime instead of retaining the original login expiry.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "JWT grant authentication requires a one-time manual browser consent step before autonomous impersonation tokens can be issued.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate RSA key pairs or manage client secrets programmatically where supported.",
+    "Formulate consent URLs with requested scopes (signature, extended, impersonation).",
+    "Construct and sign JWT assertions for JWT Grant token generation.",
+    "Handle OAuth token exchanges and refresh requests."
+  ],
+  "you_must": [
+    "Create and own the paid production DocuSign account.",
+    "Apply to and be accepted into the DocuSign Partner Program.",
+    "Complete identity verification (IDV) prompts in the Developer Console.",
+    "Manually re-input redirect URIs and manage secrets in the production environment after promotion."
+  ],
+  "blockers": [
+    {
+      "text": "Attempting to launch a multi-tenant public integration without joining the DocuSign Partner Program.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Enroll in the DocuSign Partner Program or require each client to provide their own integration key as a private custom integration."
+    },
+    {
+      "text": "Failing to complete account administrator Identity Verification when Go-Live status returns Declined with a Verification required notice.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Follow the Identity Verification settings prompts in the production account to verify administrator identity, then re-submit for Go-Live."
+    },
+    {
+      "text": "Missing redirect URIs or secrets in production after promotion, causing auth requests to fail.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Open Apps and Keys in the production account and manually add the redirect URIs and secrets that were configured in demo."
+    }
+  ],
+  "open_questions": [
+    "What specific business entity paperwork and technical artifacts (e.g. demo video or architecture questionnaire) are required by the DocuSign Partner Program intake?",
+    "Does DocuSign grant free production management accounts to all ISV partners or only under specific program tiers?"
+  ],
+  "slug": "docusign",
+  "input": "DocuSign",
+  "generated_at": "2026-12-05T17:18:11.076Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.docusign.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.docusign.com/platform/auth/",
+      "title": "Authenticate | Docusign | Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5558,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.docusign.com/platform/auth/choose-oauth-type/",
+      "title": "https://developers.docusign.com/platform/auth/choose-oauth-type/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.docusign.com/platform/auth/reference/scopes/",
+      "title": "Authentication scopes | Docusign | Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7542,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.docusign.com/platform/go-live/",
+      "title": "Docusign Go-Live | Docusign | Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7609,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.docusign.com/partners/application-review-process/",
+      "title": "https://developers.docusign.com/partners/application-review-process/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.docusign.com/",
+      "title": "Docusign for Developers | Docusign | Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5690,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+      "title": "Go-Live | Docusign | Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8542,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.nodshake.com/guides/docusign-api-alternatives",
+      "title": "DocuSign API Pricing 2026: Plans and Cost per Envelope",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13163,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.docusign.com/blog/developers/the-trenches-authenticate-without-user-interaction-system-user",
+      "title": "From the Trenches: Authenticate without user interaction via a system user",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13429,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://docusign.my.site.com/partner/s/article/DocuSign-Developer-FAQs-General-Administration-and-Authentication",
+      "title": "Partner Community",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 70,
+      "accessed_at": "2026-12-05T17:17:52.306Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.docusign.com",
+      "final_url": "https://developers.docusign.com/",
+      "title": "Docusign for Developers | Docusign | Documentation",
+      "login_wall": false,
+      "observation": "Opened https://developers.docusign.com → landed on https://developers.docusign.com/ (“Docusign for Developers | Docusign | Documentation”). No sign-in wall; page content was readable. Headings: Docusign for Developers | Build smarter. Agree faster. | What do you want to build? | Why build with Docusign? | Grow with us | Powering the world’s agreements\nwith Docusign APIs. Buttons/links: Search | Ask AI | Sign Out | Back Button | Filter Icon | Clear | Apply | Cancel.",
+      "shot": "docusign-mxaoe18n-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T17:17:34.559Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://admindemo.docusign.com/apps-and-keys",
+      "final_url": "https://account-d.docusign.com/oauth/auth?client_id=9f87e104-a483-405b-ab66-d0bcad57bf62&scope=signature%20admin_consent%20manage_app_keys%20connect_hmac_api%20user_read%20account_read%20user_write%20cors_manage%20manage_system_signing_groups%20account_write%20admin_communication_read%20admin_communication_write%20organization_write%20organization_read%20account_product_read%20group_management_read%20group_management_write%20me_profile%20search_read%20search_write%20organization_data_feed_config_read%20organization_data_feed_config_write%20organization_monitor_config_read%20organization_monitor_config_write%20organization_monitor_events_read%20notary_read%20notary_write%20click.manage%20service_protection_limit_manage_api%20eis_subscriptions_read%20eis_subscriptions_write%20provision_asset_group_account_read%20provision_asset_group_read%20provision_asset_group_account_clone_read%20provision_asset_group_account_clone_write%20act_read%20act_write%20valmod_manage%20account_assets_info%20account_asset_read%20asset_group_read%20asset_group_account_read%20asset_group_subscription_read%20asset_group_asset_read%20organization_sub_account_read%20organization_sub_account_write%20account_asset_write%20addon_management_api%20pup_read%20brand_service_read%20brand_service_write%20ad_seat_read%20ad_seat_write%20scim_management_write%20group_read%20group_write%20aow_manage%20cdm_read%20cdm_write%20.isRequiredToIssueClientReadableAccessTokens%3Atrue&response_type=code&redirect_uri=https%3A%2F%2Fadmindemo.docusign.com%2Fauth%2Fcallback&state=CfDJ8JU85gEA4T9Fov11zPwF98rwqJl2Vd2WF3HCuw5bDkfo4cdLd6KiBsEBFwqk20jkGKrHOtY0rXj-67dLAK8yTi_a2DURNG7-w3hln0N9RPSGJpZo4AmidlPkBzUoDkOsHObnMXSot59tCyx-x4DF2QOuVKEk_KXIQdsmNqYGDASTAUp6toOVeRAFTZs4L2wwlJcHaDcDhjLt5i8g_t1VJzlU5UEqMeRu_NWhMLbSF0fsZxCMLiPujWd8u8gaDlDMfdooLg0I31iKY5hCFi7INAv6XLfPAi-FnV1THBVR7VDiDV4gw2XpCkMABtO7T0dVwMCyar9kfrTrEw2910KJFqC8SNF08tMineoj0ABgRtUEe93RaXwChEpMIRSKX0XsJru-ljVt8NNlGUfy_j5Ud5Zf31-J3KwAtZAceJ9qkiqyc4kXcly-vLaL7WbdAYRBFPVkn-QqSnas-l6nAzmWBTneJog3U0ptkwzXhfI644L8PTF92_w8HCmmsbiowWZvI_ID2K0WsBtrVdMrVhxGr8ijwQPd9Slr4bt-X9KcxTTFfnXpPt-OEgs2iUv2pTA6tJ8hM4PP2CIyavGjkk_ovf6665MSOE7-5yeeYvqIBVj-GOfc5J15rFmWrKMY1UB0W18aXcEpDpr7GHLSQEOMdRxXhHGISfZOpx9LqBhRqO0zcU_q5oyl6n4gPY0Wm1TXD7IbuCIoUnOnBcQjXe7BUnGFhS8tetueAyBWV8o8KvUgDgwsC-Y1IJzGHLM3mgYNxPr2ce7bKJqPCptuMXvjNzsGmEd64H9ImzSCwo99JJ5UcZTd5aNtPO6vgaAFvOY42_sVtlN7yAsS9bsxvQjl_Bw6_k_o8xRgKeeZ4wOnfEm9NfCBBlHJI_5QUx7F0-RpVeFVTYzKSFzEcD6MW27H0RhYwsHHHjhpOG24DLDSAge5NHQ3TpfQxby3abreqAcSDe2Z9MFbFZHEyAQ2JU3uv3IsuvTEmTW17KOw5GXdIFjU4TRhuxk6p3si-ZRTCxXfe_MQbvwT8KYbemgf2yxWpHv_C9oEW2h_R0sNxqy3KnRocgEFCRWlrEvGaT48qt07AxoCERcjZcglSeNqzQNV-xiaySNc7ZmP5jpjbLxSbQ7WEonQQ0rrhS_eou00YCn8-8jApZUPAX7vm5jhc6OIOnhq-Bmyh1297q8_EYTaAYtARZ62B6ux_0ss8-DkVXIkZ5-s3iGjhEGhtvfQlFNW7vHLCDsHvwMM5S93PT33XXs6wf7poJhKLU1HF3ClCvdL6-jBckohH_nndAH5fYCweq8kRnOS6qHfctSkvIVr7yqc2Il8ONJ93tck5NxuflQVF2v6tx9fCAIR6UswrMz0uFfig9pKKl5WVSXmoaAXVU1KOpc7wshG4gZLHXuKqrIAJJcSOg7P2ur_eUmHoc31k0mlR5AKkLWia2p2SFE5MWdY76DmIB_jijugadB-tNDVoQtDDZdB1zKsLOf7wW6iYS4nM-dMLJqYeCVSUexh_LO1kCnBuhcCC8Eg_vTZdAgGa628V_c8Y87U8D8BVyAQfGTCaRu7mH37wNh_l05aw2Iab5sz9c2YXwZ4FUw0zxmlo00dDi6dIWCvbXuqUff8l5X9ls8oK3CjXhOqsfdL_nSctjKjd90eJzkq_DYUcf0RJRBQBreG9_UeYT4Qr6VVMFowAWe9WrqI-dRVTSknp4nNGs4N_Ht-Gu18UaSEuYYndCqBWHIxR7Pbwd9Ubn_hYU_-a653_Mp36A6ni9EIFLBYGz9_j7DYU9HP6cEHEz7IWrksDBZArTWEjm0jUyeDyi6Mh5FQyXFMR8qD11_gxFQGE_yuhac0GuO_I_3-EahrAb2BAZVJw0VO_HpCBqGZgJsd3y0GnoOgs2nJgdm71AIphVXNYeTnOhsP9uAhxrpt9jqYG_ChFS4Yl26D__YGcR-UkfNDS_cDSoWX3vyrlKYo6uhRlsY1GJWJVX8IOKgyO-ijfig0shgpvGQnvWGAU-Y_veBKE-5zaF5Ita1gxVF-QSvEXFwLCpPXedIP2qkKG2fyg5W_jVky1is3tfLDldv6xwrac_tWvjubSsACIYMi",
+      "title": "Docusign Login - Enter email to start sign in",
+      "login_wall": true,
+      "observation": "Opened https://admindemo.docusign.com/apps-and-keys → landed on https://account-d.docusign.com/oauth/auth?client_id=9f87e104-a483-405b-ab66-d0bcad57bf62&scope=signature%20admin_consent%20manage_app_keys%20connect_hmac_api%20user_read%20account_read%20user_write%20cors_manage%20manage_system_signing_groups%20account_write%20admin_communication_read%20admin_communication_write%20organization_write%20organization_read%20account_product_read%20group_management_read%20group_management_write%20me_profile%20search_read%20search_write%20organization_data_feed_config_read%20organization_data_feed_config_write%20organization_monitor_config_read%20organization_monitor_config_write%20organization_monitor_events_read%20notary_read%20notary_write%20click.manage%20service_protection_limit_manage_api%20eis_subscriptions_read%20eis_subscriptions_write%20provision_asset_group_account_read%20provision_asset_group_read%20provision_asset_group_account_clone_read%20provision_asset_group_account_clone_write%20act_read%20act_write%20valmod_manage%20account_assets_info%20account_asset_read%20asset_group_read%20asset_group_account_read%20asset_group_subscription_read%20asset_group_asset_read%20organization_sub_account_read%20organization_sub_account_write%20account_asset_write%20addon_management_api%20pup_read%20brand_service_read%20brand_service_write%20ad_seat_read%20ad_seat_write%20scim_management_write%20group_read%20group_write%20aow_manage%20cdm_read%20cdm_write%20.isRequiredToIssueClientReadableAccessTokens%3Atrue&response_type=code&redirect_uri=https%3A%2F%2Fadmindemo.docusign.com%2Fauth%2Fcallback&state=CfDJ8JU85gEA4T9Fov11zPwF98rwqJl2Vd2WF3HCuw5bDkfo4cdLd6KiBsEBFwqk20jkGKrHOtY0rXj-67dLAK8yTi_a2DURNG7-w3hln0N9RPSGJpZo4AmidlPkBzUoDkOsHObnMXSot59tCyx-x4DF2QOuVKEk_KXIQdsmNqYGDASTAUp6toOVeRAFTZs4L2wwlJcHaDcDhjLt5i8g_t1VJzlU5UEqMeRu_NWhMLbSF0fsZxCMLiPujWd8u8gaDlDMfdooLg0I31iKY5hCFi7INAv6XLfPAi-FnV1THBVR7VDiDV4gw2XpCkMABtO7T0dVwMCyar9kfrTrEw2910KJFqC8SNF08tMineoj0ABgRtUEe93RaXwChEpMIRSKX0XsJru-ljVt8NNlGUfy_j5Ud5Zf31-J3KwAtZAceJ9qkiqyc4kXcly-vLaL7WbdAYRBFPVkn-QqSnas-l6nAzmWBTneJog3U0ptkwzXhfI644L8PTF92_w8HCmmsbiowWZvI_ID2K0WsBtrVdMrVhxGr8ijwQPd9Slr4bt-X9KcxTTFfnXpPt-OEgs2iUv2pTA6tJ8hM4PP2CIyavGjkk_ovf6665MSOE7-5yeeYvqIBVj-GOfc5J15rFmWrKMY1UB0W18aXcEpDpr7GHLSQEOMdRxXhHGISfZOpx9LqBhRqO0zcU_q5oyl6n4gPY0Wm1TXD7IbuCIoUnOnBcQjXe7BUnGFhS8tetueAyBWV8o8KvUgDgwsC-Y1IJzGHLM3mgYNxPr2ce7bKJqPCptuMXvjNzsGmEd64H9ImzSCwo99JJ5UcZTd5aNtPO6vgaAFvOY42_sVtlN7yAsS9bsxvQjl_Bw6_k_o8xRgKeeZ4wOnfEm9NfCBBlHJI_5QUx7F0-RpVeFVTYzKSFzEcD6MW27H0RhYwsHHHjhpOG24DLDSAge5NHQ3TpfQxby3abreqAcSDe2Z9MFbFZHEyAQ2JU3uv3IsuvTEmTW17KOw5GXdIFjU4TRhuxk6p3si-ZRTCxXfe_MQbvwT8KYbemgf2yxWpHv_C9oEW2h_R0sNxqy3KnRocgEFCRWlrEvGaT48qt07AxoCERcjZcglSeNqzQNV-xiaySNc7ZmP5jpjbLxSbQ7WEonQQ0rrhS_eou00YCn8-8jApZUPAX7vm5jhc6OIOnhq-Bmyh1297q8_EYTaAYtARZ62B6ux_0ss8-DkVXIkZ5-s3iGjhEGhtvfQlFNW7vHLCDsHvwMM5S93PT33XXs6wf7poJhKLU1HF3ClCvdL6-jBckohH_nndAH5fYCweq8kRnOS6qHfctSkvIVr7yqc2Il8ONJ93tck5NxuflQVF2v6tx9fCAIR6UswrMz0uFfig9pKKl5WVSXmoaAXVU1KOpc7wshG4gZLHXuKqrIAJJcSOg7P2ur_eUmHoc31k0mlR5AKkLWia2p2SFE5MWdY76DmIB_jijugadB-tNDVoQtDDZdB1zKsLOf7wW6iYS4nM-dMLJqYeCVSUexh_LO1kCnBuhcCC8Eg_vTZdAgGa628V_c8Y87U8D8BVyAQfGTCaRu7mH37wNh_l05aw2Iab5sz9c2YXwZ4FUw0zxmlo00dDi6dIWCvbXuqUff8l5X9ls8oK3CjXhOqsfdL_nSctjKjd90eJzkq_DYUcf0RJRBQBreG9_UeYT4Qr6VVMFowAWe9WrqI-dRVTSknp4nNGs4N_Ht-Gu18UaSEuYYndCqBWHIxR7Pbwd9Ubn_hYU_-a653_Mp36A6ni9EIFLBYGz9_j7DYU9HP6cEHEz7IWrksDBZArTWEjm0jUyeDyi6Mh5FQyXFMR8qD11_gxFQGE_yuhac0GuO_I_3-EahrAb2BAZVJw0VO_HpCBqGZgJsd3y0GnoOgs2nJgdm71AIphVXNYeTnOhsP9uAhxrpt9jqYG_ChFS4Yl26D__YGcR-UkfNDS_cDSoWX3vyrlKYo6uhRlsY1GJWJVX8IOKgyO-ijfig0shgpvGQnvWGAU-Y_veBKE-5zaF5Ita1gxVF-QSvEXFwLCpPXedIP2qkKG2fyg5W_jVky1is3tfLDldv6xwrac_tWvjubSsACIYMi (“Docusign Login - Enter email to start sign in”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in to Docusign. Buttons/links: Next | English (US).",
+      "shot": "docusign-mxaoe4xj-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T17:17:39.341Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

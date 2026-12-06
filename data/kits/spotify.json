@@ -1,0 +1,74 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/callback",
+      "note": ""
+    },
+    {
+      "field": "Company domain email address",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": "Must come from a company email address"
+    },
+    {
+      "field": "User Management Allowlist",
+      "value": "{{USER_NAME}}, {{SPOTIFY_EMAIL}}",
+      "note": "Manually add up to 5 user names and Spotify email addresses for development testing"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "Standard Web API user scopes (playlists, playback, library, user data)",
+      "purpose": "Enables the agent to access playlists, playback state, user library, and user data for production users.",
+      "justification": "This scope access is necessary to read and manage standard user Spotify data, including playlists, library content, playback controls, and listening profile. The data is accessed directly upon explicit authorization to enable connected service features and is not ingested into machine learning or AI models.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How does your service process, retain, and protect user data?",
+      "draft": "Our service accesses user data solely to provide connected functionality. Data processing and retention strictly adhere to our public privacy policy, ensuring no Spotify Content is used to train or ingested into machine learning or AI models."
+    },
+    {
+      "question": "How can users disconnect their Spotify account and request data deletion?",
+      "draft": "Users can disconnect their Spotify account at any time through our application settings, which immediately triggers the deletion of their stored credentials and associated user data."
+    },
+    {
+      "question": "Does your organization meet the business entity and user base requirements?",
+      "draft": "Yes, our service is an active, launched commercial entity operating in key Spotify markets with over 250,000 Monthly Active Users (MAUs)."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Public privacy policy detailing user data access, processing, and retention",
+    "Easy mechanism for users to disconnect their Spotify account and delete data"
+  ],
+  "env": [
+    {
+      "name": "SPOTIFY_CLIENT_ID",
+      "note": "Retrieved from the Spotify Developer Dashboard application settings."
+    },
+    {
+      "name": "SPOTIFY_CLIENT_SECRET",
+      "note": "Retrieved from the Spotify Developer Dashboard application settings."
+    }
+  ],
+  "caveats": [
+    "The guide states the headline tier scope as 'Standard Web API user scopes (playlists, playback, library, user data)' rather than listing individual scope identifiers for Extended Quota Mode.",
+    "Spotify Developer Policy strictly prohibits ingesting Spotify Content into machine learning or AI models, or building voice assistants/voice-controlled functionality.",
+    "Extended Quota Mode requires partner eligibility verification, including an active legal entity and at least 250,000 MAUs; without it, the app remains capped at 5 allowlisted users.",
+    "The app owner must maintain an active Spotify Premium subscription, or all Development Mode API calls will cease functioning."
+  ],
+  "slug": "spotify",
+  "generated_at": "2026-12-05T19:46:46.593Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:46:05.095Z"
+}

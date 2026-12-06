@@ -1,0 +1,423 @@
+{
+  "app_name": "Webflow",
+  "company": "Webflow, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Apps are restricted to your own workspace during development, so public or external user access requires submitting for Marketplace review.",
+  "tiers": [
+    {
+      "text": "Self-serve internal access: Any Data Client app can immediately obtain OAuth tokens to access API resources across sites in the developer's own workspace without prior review.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Workspace testing and internal automation",
+      "scopes": "Any valid site or workspace scopes (e.g. sites:read, sites:write, cms:read, cms:write)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Review required for external users: To allow users outside your workspace to authorize your Data Client app, you must submit it to Webflow for review and marketplace publishing.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on customer site and CMS data (External AI Agent)",
+      "scopes": "Declared Data Client scopes (e.g. cms:read, cms:write, sites:read, custom_code:read)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and act on customer site and CMS data (External AI Agent)",
+  "hands_on_min": 120,
+  "hands_on_max": 240,
+  "wait_min_days": 3,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "Official documentation notes that Webflow's review process can take a few days, though community reports cite up to 1 to 2 weeks depending on queue load.",
+    "ev": [
+      "S5"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to your Webflow dashboard, select a development workspace where you have admin permissions, and click 'Create an App' under Workspace Settings > Apps & Integrations.",
+  "steps": [
+    {
+      "text": "Log in to Webflow and ensure you have Admin permissions and Two-Factor Authentication (2FA) enabled on your development Workspace.",
+      "ev": [
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Verify admin access and enable 2FA",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to Workspace Settings > Apps & Integrations > App Development, click 'Create an App', and enter the name, description (max 140 chars), icon, and HTTPS homepage URL.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Register the app",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Select the 'Data Client' building block capability, configure your HTTPS redirect URI, and select only the required OAuth scopes.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Configure Data Client capability and OAuth scopes",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Copy the Client ID and Client Secret from the App Development dashboard and configure your server to handle the Authorization Code Grant flow.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth 2.0 authorization server endpoints",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Prepare submission assets: privacy policy URL, terms of service URL, support email, 900x900px icon, screenshots, backend declarations, and an unlisted 2-5 minute demo video demonstrating the full OAuth flow.",
+      "ev": [
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Prepare review assets and demo video",
+      "owner": "you",
+      "minutes": 90
+    },
+    {
+      "text": "Submit the application through the Webflow App submission form and provide test credentials or a demo account for reviewers.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Submit app for review",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for Webflow's review team to evaluate the app, test live endpoints, and return approval or feedback.",
+      "ev": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Wait for review and approval",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Admin permissions on the registering Webflow Workspace.",
+      "ev": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Two-Factor Authentication (2FA) enabled on the admin account.",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid HTTPS Homepage URL and HTTPS Redirect URIs.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Live Privacy Policy and Terms of Service URLs.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A 2 to 5 minute English demo video walking through OAuth flow authorization and key feature usage.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Active test credentials or a full-access demo account for reviewers, plus live operational backend services.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "New apps are isolated to the registering workspace by default; external users cannot install or connect the app until it is submitted and approved.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The scope section of an app is locked once published; adding new scopes requires registering a new test app and undergoing the approval process again.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If reviewers encounter a single blocking issue during onboarding or OAuth flow execution, they stop testing immediately and return feedback.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Workspace-hosted accounts in the EU utilize distinct OAuth endpoints, client IDs, and secrets.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft code implementing the OAuth Authorization Code Grant flow and token exchange endpoints.",
+    "Draft short and long marketplace listing descriptions and feature lists adhering to length limits.",
+    "Formulate least-privilege scope selections tailored to specific API endpoints."
+  ],
+  "you_must": [
+    "Log into the Webflow dashboard with workspace admin credentials.",
+    "Enable two-factor authentication on your Webflow user profile.",
+    "Host the public privacy policy, terms of service, and homepage on live HTTPS endpoints.",
+    "Record and host the 2-5 minute walkthrough demo video (e.g., via Loom or unlisted YouTube link).",
+    "Submit the final application form and supply reviewer test credentials."
+  ],
+  "blockers": [
+    {
+      "text": "User is not a Workspace Admin, preventing app creation or viewing client secrets.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "fix": "Request Workspace Admin rights from the owner of the development workspace."
+    },
+    {
+      "text": "Two-factor authentication is disabled, preventing app publishing or review submissions.",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Enable 2FA in your personal Webflow account security settings."
+    },
+    {
+      "text": "Reviewers fail OAuth installation or hit dead redirect links, causing review to halt immediately.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Ensure backend callback URLs and services are live, operational, and publicly reachable over HTTPS before submission."
+    }
+  ],
+  "open_questions": [
+    "Are non-marketplace private distribution apps still required to complete the full marketplace submission form? (Inspect Webflow user testing instructions at developers.webflow.com/apps/data/docs/register-an-app)",
+    "What are the precise current review turnarounds for Data Client apps compared to Designer Extensions? (Check developer forums or support.webflow.com)"
+  ],
+  "slug": "webflow",
+  "input": "Webflow",
+  "generated_at": "2026-12-05T18:26:59.853Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.webflow.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.webflow.com/apps/docs/marketplace-guidelines",
+      "title": "Marketplace Guidelines | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.webflow.com/",
+      "title": "Webflow Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7079,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://nango.dev/docs/api-integrations/webflow/how-to-register-your-own-webflow-api-oauth-app",
+      "title": "Set up Webflow with Nango - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.webflow.com/apps/data/docs/register-an-app",
+      "title": "Register an App | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11161,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.webflow.com/apps/docs/publishing-your-app",
+      "title": "How to bundle and upload your Designer Extension to Webflow | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8065,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/submitting-your-app",
+      "title": "Submitting Your App to the Webflow Marketplace | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.webflow.com/data/reference/oauth-app",
+      "title": "OAuth | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.webflow.com/data/v2.0.0-beta/docs/marketplace/listing-your-app",
+      "title": "Listing your App | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9754,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers.webflow.com/data/v2.0.0-beta/apps/docs/marketplace-guidelines",
+      "title": "Marketplace Guidelines | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.webflow.com/data/reference/scopes",
+      "title": "Scopes | Webflow Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5794,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.webflow.com/data/docs/oauth",
+      "title": "https://developers.webflow.com/data/docs/oauth",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.webflow.com/data/docs/scopes",
+      "title": "https://developers.webflow.com/data/docs/scopes",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developers.webflow.com/data/docs/authentication",
+      "title": "https://developers.webflow.com/data/docs/authentication",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:42.763Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.webflow.com",
+      "final_url": "https://developers.webflow.com/",
+      "title": "Webflow Developer Platform",
+      "login_wall": true,
+      "observation": "Opened https://developers.webflow.com/ → landed on https://developers.webflow.com/ (“Webflow Developer Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Platform | Build | Manage | Convert | Extend | Platform Overview. Buttons/links: Platform | ←Back | Light mode | Dark mode | Auto (OS) | Solutions | ←Back | Light mode.",
+      "shot": "webflow-mxaqul2x-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:26.665Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://webflow.com/dashboard",
+      "final_url": "https://webflow.com/login?r=https%3A%2F%2Fwebflow.com%2Fdashboard&m=WW91IGhhdmUgYmVlbiBsb2dnZWQgb3V0LiBQbGVhc2Ugc2lnbiBiYWNrIGluIHRvIGNvbnRpbnVlLg%3D%3D",
+      "title": "Login - Webflow",
+      "login_wall": true,
+      "observation": "Opened https://webflow.com/dashboard → landed on https://webflow.com/login?… (“Login - Webflow”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Continue.",
+      "shot": "webflow-mxaqurzm-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:35.412Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

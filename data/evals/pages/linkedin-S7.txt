@@ -1,0 +1,80 @@
+LinkedIn Developer Solutions
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Skip to main content
+-
+Close jump menu
+## Let's bring your
+ideas to life
+Develop with MCP
+Create app
+-
+Consumer | Dec 2025
+## Introducing Verified on LinkedIn API
+Unlock powerful verification insights to better understand your users and strengthen trust across your platform. Seamlessly integrate our API to authenticate users and drive trusted experiences across marketplaces, communities, events, and review platforms.
+View docs
+Try it now
+-
+Marketing | Sep 2025
+## Introducing Company Intelligence API
+##
+Unlock company-level engagement insights and connect LinkedIn activity to pipeline and revenue outcomes. Seamlessly access paid and organic signals, integrate with customer data, and surface actionable company-level intelligence directly from your platform.
+View docs
+Apply now
+-
+Marketing | Mar 2025
+## Introducing Event Management API
+Elevate your event strategy and streamline event creation and management on LinkedIn. Seamlessly create, update, and manage both on- and off-platform LinkedIn Events directly from your platform.
+View docs
+Try it now
+## Consumer
+Enhance sign-in experience and content sharing
+View Docs
+## Marketing
+Build technology to grow B2B communities and businesses
+View Docs
+## Sales
+Integrate with LinkedIn’s APIs for sales professionals
+View Docs
+## Learning
+Add Learning content and reporting to your app
+View Docs
+## Plugins
+Offer LinkedIn functionality inside a website
+View Docs
+## Talent
+Find the right candidates with LinkedIn data
+View Docs
+## Regulatory Developer Products
+Offers transparency by providing access to organizational data through APIs
+View Docs
+View all Products
+-
+Unlock Trust and Engagement with Verified on LinkedIn
+Unlock powerful verification insights to better understand your users and strengthen trust across your platform with Verified on LinkedIn. Seamlessly integrate our API to authenticate users...
+Learn more
+-
+Q3, 2025 Partner Product Showcase: Measure impact...
+Discover LinkedIn’s latest Q3 API innovation: the Company Intelligence API. Now generally available, it gives partners the ability to surface company-level engagement signals, i...
+Learn more
+-
+Q2, 2025 Partner Product Showcase: Data to Decisions...
+Explore LinkedIn’s latest API innovations from Q2, including enhanced measurement tools, predictive targeting, and new engagement insights—built to help partners deliver smarter...
+Learn more
+View all
+-
+-
+-
+-
+-
+dismiss
+-
+-
+Cancel

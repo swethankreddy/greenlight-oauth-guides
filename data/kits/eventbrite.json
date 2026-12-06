@@ -1,0 +1,59 @@
+{
+  "portal_fields": [
+    {
+      "field": "Application Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Description",
+      "value": "{{APP_DESCRIPTION}}",
+      "note": ""
+    },
+    {
+      "field": "Website URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "OAuth Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "Ambient organizer permissions (no granular scopes required in standard authorization)",
+      "purpose": "Manage events, retrieve attendees, and view organization details",
+      "justification": "This permission is needed to allow the integration to view organization details, manage event listings, and retrieve attendee data on behalf of the organizer.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "EVENTBRITE_CLIENT_ID",
+      "note": "App Key retrieved from the app settings"
+    },
+    {
+      "name": "EVENTBRITE_CLIENT_SECRET",
+      "note": "Client Secret retrieved from the app settings"
+    }
+  ],
+  "caveats": [
+    "The guide marks standard OAuth apps avoiding manual review/verification as uncertain; verify if review is required upon creating the app.",
+    "The requirement of Application Name, Website URL, and Description fields during app registration is marked uncertain.",
+    "Granular scopes are not specified; authorization is noted to rely on ambient organizer permissions rather than explicit fine-grained scopes, though external references (e.g., Pathfix) mention scopes.",
+    "Testing must be performed on production API using test accounts or draft events because Eventbrite lacks a sandbox environment (marked uncertain).",
+    "Automated portal navigation will fail due to hCaptcha protection during sign-in."
+  ],
+  "slug": "eventbrite",
+  "generated_at": "2026-12-05T19:19:52.189Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:27:41.528Z"
+}

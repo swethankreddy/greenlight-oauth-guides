@@ -1,0 +1,483 @@
+{
+  "app_name": "Google Sheets",
+  "company": "Google",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Accessing user spreadsheets via sensitive scopes requires OAuth consent configuration, domain verification in Google Search Console, a demo video, and Google Trust & Safety verification before lifting a 100-user cap.",
+  "tiers": [
+    {
+      "text": "Internal apps restricted to users within a single Google Workspace organization bypass public verification and admin review requirements.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": true,
+      "use_case": "Internal Workspace use",
+      "scopes": "Any Sheets scopes (internal only)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Testing mode for external apps allows up to 100 specific manually allowlisted test users before completing public app verification.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Testing and staging with allowlisted users",
+      "scopes": "Any Sheets scopes (limited to 100 test users)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Basic sign-in and non-sensitive scopes do not require sensitive scope verification, though brand verification (logo/display name) is required if published.",
+      "ev": [
+        "S1",
+        "S4",
+        "S5",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Basic sign-in and non-sensitive metadata access",
+      "scopes": "openid, email, profile",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public apps accessing spreadsheet data via sensitive scopes require Google Trust & Safety review, domain ownership verification, and an unlisted YouTube demonstration video to remove unverified warnings and the 100-user cap.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Read and write user spreadsheets for arbitrary external users",
+      "scopes": "https://www.googleapis.com/auth/spreadsheets, https://www.googleapis.com/auth/spreadsheets.readonly",
+      "access": "review required"
+    },
+    {
+      "text": "Apps requesting restricted scopes (such as broad Google Drive access across all files) require full verification and a third-party security assessment.",
+      "ev": [
+        "S1",
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Full drive access across all files",
+      "scopes": "https://www.googleapis.com/auth/drive",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and write user spreadsheets for arbitrary external users",
+  "hands_on_min": 120,
+  "hands_on_max": 300,
+  "wait_min_days": 3,
+  "wait_max_days": 10,
+  "wait_basis": {
+    "text": "Brand review takes 2-3 business days if manual, while Google documentation states sensitive scope verification can take up to 10 days.",
+    "ev": [
+      "S5",
+      "S8"
+    ],
+    "unsure": false
+  },
+  "next_step": "Sign in to Google Cloud Console, create a new project, enable the Google Sheets API, and configure the OAuth consent screen with basic project details.",
+  "steps": [
+    {
+      "text": "Sign in to the Google Cloud Console, create a project, and enable the Google Sheets API.",
+      "ev": [
+        "A1",
+        "S2"
+      ],
+      "unsure": true,
+      "title": "Create project and enable API",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Verify ownership of the top private domain in Google Search Console using an account that is an Owner or Editor on the Google Cloud project.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Verify domain ownership in Search Console",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Draft public homepage and privacy policy pages meeting Google requirements, hosted on your verified domain, disclosing exact data access and usage practices.",
+      "ev": [
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Publish homepage and privacy policy",
+      "owner": "agent",
+      "minutes": 45
+    },
+    {
+      "text": "Configure the OAuth consent screen in Google Cloud Console: select External user type, enter app name, user support email, authorized domains, homepage URL, and privacy policy URL.",
+      "ev": [
+        "S1",
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth consent screen and branding",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Create OAuth 2.0 credentials (e.g., Web application) and configure authorized redirect URIs using HTTPS.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Generate OAuth client credentials",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Add test users in the Google Cloud Console Audience tab to test integration flows before public submission.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Add test users and test locally",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Record an unlisted YouTube video demonstrating the OAuth flow in English, displaying the full client ID in the browser URL bar, the app name on consent UI, and the functional usage of spreadsheet scopes.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Record and upload demo video",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Declare requested scopes under Data Access, provide written justification for each scope, submit branding and sensitive scope verification requests in Google Cloud Console.",
+      "ev": [
+        "S1",
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Submit app for verification",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Wait for Google Trust & Safety review, responding to any clarification emails regarding scope usage or consent handling.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Google Trust & Safety review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Ownership verification of all authorized top private domains in Google Search Console by a project owner/editor account.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A publicly accessible application homepage on the verified domain explaining the app's functionality and linking to policies.",
+      "ev": [
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A publicly accessible privacy policy on the same domain disclosing how Google user data is accessed, used, stored, and shared.",
+      "ev": [
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An unlisted YouTube video showing the complete OAuth grant flow in English with visible client ID in the URL bar, and demonstration of feature usage.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Written justifications explaining why requested sensitive scopes are necessary and why narrower scopes cannot suffice.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Unverified external apps requesting sensitive scopes are subject to a hard cap of 100 total users and display an 'unverified app' warning UI.",
+      "ev": [
+        "S3",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "External apps in 'Testing' status are restricted to a hard cap of 100 explicitly allowlisted test users.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Compliant brand verification results are valid for only 7 days; if not published within that window, the status resets to 'Need to re-verify'.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Google Workspace domain administrators can block external apps or restrict access to sensitive scopes regardless of Google's verification approval.",
+      "ev": [
+        "S8",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Refreshing access tokens requires secure storage of refresh tokens; Google enforces limits on refresh tokens per client-user combination.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft application homepage content and legal disclosure descriptions",
+    "Draft scope justifications explaining why specific Sheets scopes are needed",
+    "Generate code for OAuth 2.0 redirect handling, token exchange, and refresh logic"
+  ],
+  "you_must": [
+    "Log in to Google Cloud Console with Google credentials",
+    "Verify top private domain ownership in Google Search Console",
+    "Record the demonstration video displaying the OAuth flow and client ID, and upload it as an unlisted YouTube video",
+    "Submit the verification request and respond to follow-up inquiries from Google Trust & Safety"
+  ],
+  "blockers": [
+    {
+      "text": "Failure to verify authorized domains in Google Search Console with the project account prevents OAuth consent screen publication.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Add the domain to Google Search Console and verify ownership using the exact Google account that manages or owns the Google Cloud project."
+    },
+    {
+      "text": "Demo video fails Google review criteria (missing client ID in browser URL bar, not in English, or does not show actual feature usage).",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Re-record an unlisted video clearly zooming in on the client ID in the browser URL bar during the consent prompt and demonstrating the exact Sheets functionality."
+    },
+    {
+      "text": "Reaching the 100-user cap on an unverified published app, which blocks new users from authorizing.",
+      "ev": [
+        "S3",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Complete sensitive scope verification through the OAuth Verification Center in Google Cloud Console."
+    }
+  ],
+  "open_questions": [
+    "Whether the developer's specific workflow can avoid sensitive scope verification entirely by utilizing drive.file scope with the Google Picker API instead of full spreadsheet access (check Google Drive/Sheets API documentation for drive.file compatibility)."
+  ],
+  "slug": "google-sheets",
+  "input": "Google Sheets",
+  "generated_at": "2026-12-05T19:07:58.745Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://console.cloud.google.com/apis/credentials",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "title": "Configure the OAuth consent screen and choose scopes | Google Workspace | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7536,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.google.com/identity/protocols/oauth2/scopes",
+      "title": "OAuth 2.0 Scopes for Google APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://support.google.com/cloud/answer/13463073",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3192,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "title": "Submit for brand verification | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "title": "OAuth 2.0 Policies | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 13337,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://support.google.com/cloud/answer/13463073?hl=en",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3193,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://medium.com/@arnoldcsubastil/tips-on-verifying-google-application-that-uses-sensitive-scopes-3b75dfb590ae",
+      "title": "Medium",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2087,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "title": "OAuth app state overview | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6990,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-585563427:1796497657617714",
+      "title": "Google Cloud Platform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 248,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://stackoverflow.com/questions/54351702/where-is-the-list-of-which-google-oauth2-scopes-are-considered-sensitive",
+      "title": "https://stackoverflow.com/questions/54351702/where-is-the-list-of-which-google-oauth2-scopes-are-considered-sensitive",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.youtube.com/watch?v=2RCMNrTMa44",
+      "title": "Requesting Sensitive Scopes for a Google OAuth Project - YouTube",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 296,
+      "accessed_at": "2026-12-05T19:07:39.241Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1423821724:1796497631392102",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "google-sheets-mxasb6ax-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:07:19.595Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://console.cloud.google.com/apis/credentials/oauthclient",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials/oauthclient&followup=https://console.cloud.google.com/apis/credentials/oauthclient&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S2098862721:1796497640540216",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials/oauthclient → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "google-sheets-mxasbcom-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:07:27.864Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 2,
+    "notes": [
+      "Downgraded: “Internal apps restricted to users within a single Google Workspace organization bypass pub…”: While S1 and S10 indicate that internal apps bypass public verification (verification is not required by Google), S10 explicitly notes that organization-level administrative policies apply and administrators can block or review internal apps. The statement claims internal apps bypass 'admin review requirements', which contradicts S10.",
+      "Downgraded: “Sign in to the Google Cloud Console, create a project, and enable the Google Sheets API.…”: A1 is a blocked sign-in page, and S2 describes OAuth 2.0 flows and creating credentials in the Google API Console, but neither source mentions enabling the Google Sheets API."
+    ]
+  }
+}

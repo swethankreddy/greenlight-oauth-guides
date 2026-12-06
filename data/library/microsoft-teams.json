@@ -1,0 +1,427 @@
+{
+  "app_name": "Microsoft Teams",
+  "company": "Microsoft",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Multi-tenant user-delegated Microsoft Graph integration requires registering an Entra ID app, obtaining Publisher Verification via the Cloud Partner Program to bypass risk consent blocks, and customer tenant admin consent for sensitive scopes.",
+  "tiers": [
+    {
+      "text": "Sign-in and basic user profile reading with low-privilege delegated scopes (e.g., User.Read) allowing end-user direct consent.",
+      "ev": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Sign in + basic profile",
+      "scopes": "User.Read",
+      "access": "self-serve"
+    },
+    {
+      "text": "Delegated access acting on behalf of a user to interact with Teams resources; many standard Graph delegated scopes require admin consent or trigger risk-based consent blocks unless the app has Publisher Verification.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Act on behalf of users in Teams",
+      "scopes": "ChatMessage.Send, TeamsActivity.Send, ChannelMessage.Send",
+      "access": "review required"
+    },
+    {
+      "text": "Background automation or tenant-wide access without a signed-in user via app roles / application permissions, which strictly mandate customer tenant administrator consent.",
+      "ev": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Daemon or background service without signed-in user",
+      "scopes": "Teams.ReadBasic.All, Chat.Read.All (Application permissions)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Accessing sensitive Teams message export or subscription APIs (Protected APIs), which historically required specialized Microsoft approval forms though policies have evolved over time.",
+      "ev": [
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "unsure": true,
+      "use_case": "Access protected Teams message data (Protected APIs)",
+      "scopes": "ChannelMessage.Read.All, Chat.Read.All (Export/Protected APIs)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Act on behalf of users in Teams",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 3,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "Publisher verification requires setting up and vetting a Microsoft AI Cloud Partner Program (CPP) Partner Global Account, which takes several business days to verify. Teams Store review takes at least 24 hours to 1 business day per turnaround if distributing publicly via the store.",
+    "ev": [
+      "S5",
+      "S6"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign in to the Azure Portal or Entra admin center and create a new multi-tenant App Registration.",
+  "steps": [
+    {
+      "text": "Navigate to the Microsoft Entra admin center or Azure Portal and register a new multi-tenant application to obtain a Client ID.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Register Multi-Tenant Entra ID App",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "In the app registration settings under Manage > Authentication, add the appropriate platform (Web or SPA) and specify unique redirect URIs.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Configure Redirect URIs and Platform Settings",
+      "owner": "agent",
+      "minutes": 10
+    },
+    {
+      "text": "Generate a client secret or upload a public certificate under Certificates & secrets for confidential client flows.",
+      "ev": [
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure Client Credentials",
+      "owner": "agent",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to Manage > API Permissions, add Microsoft Graph delegated permissions needed for Teams access, and note permissions requiring admin consent.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Add Microsoft Graph API Permissions",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Enroll your legal business entity in the Microsoft AI Cloud Partner Program (CPP) and verify the Partner Global Account (PGA).",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Set Up and Verify Partner Center Account",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Wait for Microsoft partner verification checks to clear on your Partner Center account.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Wait for Partner Verification",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Associate your verified PartnerID (Partner One ID) with the Entra ID app registration to mark it as a Publisher Verified app.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Complete Publisher Verification",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "If distributing via the public Teams Store, create the manifest package, run validation tests, and submit via Partner Center for review by the concierge validation team.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Submit App to Teams Store (Optional for Store Distribution)",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Wait for the Teams Store validation team to provide the test report (targeted within 24 working hours) and finalize approval.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Wait for Store Review and Publication",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Microsoft Entra work or school account (personal Microsoft accounts cannot be publisher verified).",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid Microsoft AI Cloud Partner Program (CPP) account with a verified Partner Global Account (PGA) Partner One ID.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A publisher domain set on the app registration matching the domain verified on the CPP account or a DNS-verified custom domain in the tenant.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Multifactor authentication (MFA) enabled on the account that initiates publisher verification.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Application Administrator or Cloud Application Administrator role in Entra ID and CPP Partner Admin or Account Admin role in Partner Center.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Terms of Use and Privacy Policy URLs declared in the Teams app manifest when publishing.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Non-admin users cannot consent to newly registered multi-tenant apps that request permissions beyond basic profile sign-in if risk-based step-up consent is triggered, unless the publisher is verified.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Application permissions (app-only access) bypass user context completely and strictly require tenant admin consent; users cannot consent to them.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Many high-privilege delegated scopes also require tenant administrator consent on behalf of the customer organization before individual users can connect.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publisher verification is currently not supported in national clouds or for Azure AD B2C tenants.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate app manifest files (manifest.json) matching schema requirements.",
+    "Formulate Graph API scopes and endpoints required for Teams interactions.",
+    "Draft code for token acquisition and on-behalf-of (OBO) flow using MSAL."
+  ],
+  "you_must": [
+    "Sign in to the Azure Portal / Entra ID admin center with administrator credentials.",
+    "Complete identity and organization vetting for the Microsoft AI Cloud Partner Program.",
+    "Link the verified PartnerID to the Entra app registration under Publisher Verification.",
+    "Coordinate with customer tenant administrators to grant tenant-wide admin consent for high-privilege scopes."
+  ],
+  "blockers": [
+    {
+      "text": "Risk-based step-up consent blocks external users from consenting to your multi-tenant app if publisher verification is incomplete.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Complete Publisher Verification using an active and verified Microsoft AI Cloud Partner Program PGA account."
+    },
+    {
+      "text": "Selected Microsoft Graph scopes require administrator approval, preventing regular users from granting access.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Direct customer IT admins to consent tenant-wide using the admin consent URL or Entra Enterprise Applications portal."
+    }
+  ],
+  "open_questions": [
+    "Does Microsoft still enforce a manual review request form for Protected APIs (such as ChannelMessage.Read.All) or has that requirement been completely phased out in favor of client credential policy checks?",
+    "Will external organizations allow unlisted custom sideloading of the Teams app package, or will they strictly mandate public Teams Store publication?"
+  ],
+  "slug": "microsoft-teams",
+  "input": "Microsoft Teams",
+  "generated_at": "2026-12-05T18:17:42.914Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-overview",
+      "title": "Microsoft identity platform overview - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7539,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
+      "title": "Overview of permissions and consent in the Microsoft identity platform - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8856,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+      "title": "Microsoft Graph permissions reference - Microsoft Graph | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/how-to/authentication/tab-sso-graph-api",
+      "title": "Microsoft Graph Permissions for Tab - Teams | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 12681,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/publish",
+      "title": "Publish App on Teams Store - Teams | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9631,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "title": "Publisher verification overview - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8005,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/5965875/microsoft-teams-store-appsource-publication-guidan",
+      "title": "Microsoft Teams Store / AppSource Publication – Guidance Required - Microsoft Q&A",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 10498,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/254210/why-is-the-access-request-required-for-protected-a",
+      "title": "Why is the access request required for Protected APIs in Microsoft Teams? - Microsoft Q&A",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3622,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://community.veeam.com/yara-and-script-library-67/verify-access-to-the-protected-teams-api-2931",
+      "title": "Verify access to the protected Teams API | Veeam Community Resource Hub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6745,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://docs.tech-arrow.com/contentaccess/7.2/faq/azure-app-registration-for-microsoft-365-archiving/how-to-request-access-to-microsoft-protected-api/",
+      "title": "How to request access to Microsoft Protected API | Tech-Arrow Documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 1452,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://portal.azure.com/",
+      "title": "Microsoft Azure",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 15,
+      "accessed_at": "2026-12-05T18:17:29.468Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+      "final_url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2F.default%20openid%20profile%20offline_access&redirect_uri=https%3A%2F%2Fportal.azure.com%2Fauth%2Flogin%2F&client-request-id=01a2476c-86b2-7623-b10a-47970b7eabee&response_mode=fragment&client_info=1&clidata=1&nonce=01a2476c-86b4-7455-985c-e9aad380cb2e&state=eyJpZCI6IjAxYTI0NzZjLTg2YjMtNzkyMy05OTQyLTI4ZDY2OTUzOTEzMyIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D&claims=%7B%22id_token%22%3A%7B%22signin_state%22%3A%7B%22essential%22%3Afalse%7D%2C%22login_hint%22%3A%7B%22essential%22%3Afalse%7D%7D%7D&x-client-SKU=msal.js.browser&x-client-VER=5.18.0&response_type=code&code_challenge=nDk6Qja8_os3dIOQ-g77cUIMiKxAuirkwOiYmWc1wwg&code_challenge_method=S256&site_id=501430&instance_aware=true",
+      "title": "Sign in to Microsoft Azure",
+      "login_wall": true,
+      "observation": "Opened https://portal.azure.com/ → landed on https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?… (“Sign in to Microsoft Azure”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: ....",
+      "shot": "microsoft-teams-mxaqiphx-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:17:12.072Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/quickStartType~/null/isMSAApp~/false",
+      "final_url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2F.default%20openid%20profile%20offline_access&redirect_uri=https%3A%2F%2Fportal.azure.com%2Fauth%2Flogin%2F&client-request-id=01a2476c-a773-7765-b60c-a46c86e012a6&response_mode=fragment&client_info=1&clidata=1&nonce=01a2476c-a774-7fde-907b-53b442decffa&state=eyJpZCI6IjAxYTI0NzZjLWE3NzQtNzg0OC1iZWYyLThkMjZhNTFjNDcyZiIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D&claims=%7B%22id_token%22%3A%7B%22signin_state%22%3A%7B%22essential%22%3Afalse%7D%2C%22login_hint%22%3A%7B%22essential%22%3Afalse%7D%7D%7D&x-client-SKU=msal.js.browser&x-client-VER=5.18.0&response_type=code&code_challenge=T2vZPcVYvmLY8esp_7uTY7ZBi5WLK8qZhy00_ShiQ3Y&code_challenge_method=S256&site_id=501430&instance_aware=true",
+      "title": "Sign in to Microsoft Azure",
+      "login_wall": true,
+      "observation": "Opened https://portal.azure.com/ → landed on https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?… (“Sign in to Microsoft Azure”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: ....",
+      "shot": "microsoft-teams-mxaqivcp-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:17:19.690Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Terms of Use and Privacy Policy URLs declared in the Teams app manifest when publishing.…”: S7 is a forum post where a user asks questions about manifest requirements (mentioning Privacy Policy URL and Terms of Use URL), but S7 does not assert or verify this as an established requirement.",
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

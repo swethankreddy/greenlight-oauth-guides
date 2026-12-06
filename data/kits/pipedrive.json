@@ -1,0 +1,74 @@
+{
+  "portal_fields": [
+    {
+      "field": "App type",
+      "value": "Private App",
+      "note": "App type selection is permanent and cannot be switched in Developer Hub once created."
+    },
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Callback URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "A functional OAuth callback redirect URI must be provided."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "base",
+      "purpose": "Basic authorization and identification for the connection.",
+      "justification": "Provides the essential base permissions required to connect the user's Pipedrive account with the integration.",
+      "in_guide": true
+    },
+    {
+      "scope": "deals:full",
+      "purpose": "Read and act on CRM deal records.",
+      "justification": "Allows the agent to view and modify deal data to assist users with managing pipeline workflows.",
+      "in_guide": true
+    },
+    {
+      "scope": "mail:full",
+      "purpose": "Read and manage CRM email activities.",
+      "justification": "Required for the agent to access and process email interactions tied to CRM records.",
+      "in_guide": true
+    },
+    {
+      "scope": "activities:full",
+      "purpose": "Read and manage CRM activities and scheduled tasks.",
+      "justification": "Enables the agent to retrieve and update scheduled activities and tasks within the CRM.",
+      "in_guide": true
+    },
+    {
+      "scope": "contacts:read",
+      "purpose": "Read contact information.",
+      "justification": "Allows the agent to view contact records to associate deals, activities, and communication accurately.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "PIPEDRIVE_CLIENT_ID",
+      "note": "Generated upon saving app configuration in Developer Hub."
+    },
+    {
+      "name": "PIPEDRIVE_CLIENT_SECRET",
+      "note": "Generated upon saving app configuration in Developer Hub."
+    }
+  ],
+  "caveats": [
+    "The headline tier scopes include both read and full variants for deals, mail, and activities; full scopes were retained to satisfy the stated tier requirement to 'read and act on CRM data', omitting the redundant narrower read scopes."
+  ],
+  "slug": "pipedrive",
+  "generated_at": "2026-12-05T19:20:21.214Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:30:50.804Z"
+}

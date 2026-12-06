@@ -1,0 +1,166 @@
+Installing via OAuth authorization code flow | Slack Developer Docs
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+- guide
+Skip to main content
+Copy as markdown
+On this page
+Slack apps are installed with a v2 OAuth 2.0 flow. Your app can act with its own identity instead of acting on behalf of users, without requesting excessive permissions that could cause installations to be rejected.
+OAuth 2.0 refers to the 2.0 version of the OAuth spec , and this is our second version of OAuth 2.0. For the rest of this guide, we'll just refer to it as "OAuth".
+## How it works: a high-level overview ​
+OAuth allows a user in any Slack workspace to install your app. At the end of the OAuth flow, your app gains an access token. Your app's access token allows your app to open doors to the Slack platform. During the OAuth flow, you specify which scopes your app needs. Those scopes determine exactly which doors your app can open.
+Implementing an OAuth flow can feel hard because there are a lot of steps, but your app really only has to worry about three steps to make OAuth work: requesting scopes, waiting for a user to give their approval, and exchanging a temporary authorization code for an access token. Redirecting a user to Slack can be done with a single link. For example:
+[Add to Slack](https://slack.com/oauth/v2/authorize?scope=incoming-webhook&client_id=33336676.569200954261)
+Replace the client_id with your app's client ID, and add the scopes you'd like. Bot scopes should be added as scope=<bot_scope> , and user scopes should be added as user_scope=<user_scope> .
+For example, if your app only has one bot scope and it is incoming-webhook , the redirect would look like that shown above. If your app has a user scope, it might look like this instead:
+https://slack.com/oauth/v2/authorize?user_scope=search%3Aread&client_id=33336676.569200954261
+If your app has both a bot and a user scope, it might look like this:
+https://slack.com/oauth/v2/authorize?scope=incoming-webhook&user_scope=search%3Aread&client_id=33336676.569200954261
+## Obtaining access tokens with OAuth ​
+Your app obtains an access token in three steps:
+- Requesting scopes .
+- Waiting for a user to approve your requested scopes .
+- Exchanging a temporary authorization code for an access token .
+Why is there a third exchanging step in OAuth at all? Why doesn't Slack send your app an access token directly after the user okays your app? The reason is two-factor authentication . You have to prove both that you have the right temporary authorization code, and that you have your app's client secret.
+## 1. Request scopes ​
+While developing your app, you'll determine a minimum list of scopes that your app requires to work. When a user installs your app in their workspace, you'll request those scopes.
+To request scopes, redirect Slack users to https://slack.com/oauth/v2/authorize . If you're developing a GovSlack app for use by public sector customers, redirect users to https://slack-gov.com/oauth/v2/authorize .
+A scope conflict occurs when attempting to combine Sign in with Slack (SIWS) user scopes with non-Sign in with Slack scopes in the same OAuth flow
+Each set of scopes must be requested in a separate OAuth flow.
+Include both your app's client ID, which is found in the App Management page, and a comma-separated list of scopes, such as: scope=incoming-webhook,commands . The full redirect URL will look something like this:
+https://slack.com/oauth/v2/authorize?scope=incoming-webhook,commands&client_id=3336676.569200954261
+The scope list requests scopes for your app's bot user. If you have specific need for a user token (for example, so that you can act on behalf of a user), provide a user_scope parameter with requested user scopes instead of, or in addition to, the scope parameter.
+Also note that each installation can result in additive scopes. For example, if a user installs your app in a workspace where you request channels:history and then installs your app again where you request channels:read , both channels:history and channels:read will be assigned to the token. There is no way to remove scopes from an existing token without revoking it entirely.
+When requesting scopes, you also need to tell Slack where to send your temporary authorization code afterward. Include a redirect_uri parameter in the URL above. The redirect_uri is where Slack will send the user back to, along with the temporary authorization code, once the user okays your app. The redirect_uri must use HTTPS. Alternatively, you can configure a Redirect URL in the App Management page under OAuth & Permissions . A Redirect URL must also use HTTPS.
+When there are multiple Redirect URL values configured, the redirect_url parameter must be sent in both the Authorize and Access steps described below, and the parameter value must be the same for both steps — otherwise, you will encounter a bad_redirect_uri error:
+- Authorize : You direct the user to the corresponding /oauth/v2/authorize path (this can be done with a link or button, for example). Send the redirect_uri in this step.
+- Redirect : Slack redirects the user to what was specified as the redirect_uri in the previous step, and adds a verification code to that URL.
+- Access : Your server retrieves the verification code from the previous step and sends it to the oauth.v2.access API endpoint to exchange that code for an access token.  If you sent a redirect_uri field in the first step, you must send that same field with the same value in this step.
+If there are multiple Redirect URL values configured, but no redirect_uri parameter is sent, the OAuth flow will use the first Redirect URL listed on the App Management page. You can use the redirect_uri parameter in your oauth/v2/authorize redirect as mentioned above and configure a Redirect URL in the App Management page. Your redirect_uri must match or be a subdirectory of a Redirect URL configured under App Management . A Redirect URL can not contain an anchor ( # ).
+REDIRECT_URL: https://example.com/path
+GOOD redirect_uri: https://example.com/path
+GOOD: https://example.com/path/subdir/other
+BAD: http://example.com/bar
+BAD: http://example.com/
+BAD: http://example.com:8080/path
+BAD: http://oauth.example.com:8080/path
+BAD: http://example.org
+## The team parameter ​
+The optional team parameter tells Slack which workspace you'd like the user to authorize against. Treat team as a hint rather than a guarantee. Slack honors it when it can, and falls back to another workspace when it can't.
+If you omit team entirely, Slack selects a compatible organization or workspace from the user's existing sessions, or asks them to sign in if they have none. Either way, the user can switch install targets from the authorization screen before approving.
+Passing an organization ID ( E0123456789 ) requests an org-level installation rather than a single-workspace one. When the app is already installed on individual workspaces in that org, upgrading to an org-level installation may require an Org Owner or Org Admin: other members are either directed to a workspace where they can install the app, or shown an error asking them to contact an admin.
+How the team parameter is treated for an app not publicly distributed depends on whether it can be installed at the org-level:
+Situation Result Your app does not support org-wide installation. Your app can only be installed on the workspace that owns it. Slack asks the user to sign in to that workspace if they aren't already, so team can't send the installation anywhere else. Your app is created inside an Enterprise org that supports org-wide installation. Your app can be installed on any workspace in the same org, and team can select among them. See the immediate table below for more info, noting that any fallback stays inside that org.
+How the team parameter is treated for an app that can be installed on more than one workspace depends on the user's current session:
+Situation Result The user is already signed in to the workspace you named. They're taken straight there, and they authorize against that workspace. The user is signed in to Slack, but not to the workspace you named. team is dropped without an error, and the user authorizes against a workspace they already have a session on. Your app isn't told that this happened, so confirm the result in the oauth.v2.access response, as described below. The user isn't signed in anywhere. They're asked to sign in, and team is carried through that step. If they sign in to the workspace you named, team is honored. If they sign in to a different one, the behavior then follows the The user is signed in to Slack, but not to the workspace you named situation described above.
+Both of the last two situations can end with the team parameter being dropped, so don't assume the value you sent is where the app ended up. The oauth.v2.access response is the source of truth:
+- For individual workspace installations, use the team.id field to see the workspace the app was installed on. The team property will be null for org-level installations where "is_enterprise_install": true .
+- For org-level installations, use the enterprise.id and is_enterprise_install fields.
+## Optional scopes ​
+Optional scopes allow you to mark certain permissions as optional during app configuration, giving users more control over what data your app can access while reducing installation abandonment.
+You can designate scopes as optional in two ways: via the app settings or the app manifest.
+-
+App settings : In the app settings, uncheck the checkbox next to any scope you want to mark as optional.
+-
+App manifest : Add optional scopes to the bot_optional or user_optional fields within the oauth_config.scopes object. Optional scopes must also be listed in the corresponding bot or user fields.
+- JSON
+- YAML "oauth_config" : {
+"scopes" : {
+"bot" : [
+"commands" ,
+"chat:write" ,
+"chat:write.public" ,
+"metadata.message:read" ,
+"links:read" ,
+"assistant:write" ,
+"im:history" ,
+"reactions:write"
+] ,
+"bot_optional" : [
+"chat:write"
+] ,
+"user" : [
+"channels:history" ,
+"reactions:read" ,
+"reactions:write"
+] ,
+"user_optional" : [
+"reactions:write"
+]
+} ,
+"redirect_urls" : [
+"https://example.com/slack/auth"
+] ,
+"token_management_enabled" : true
+} ,
+oauth_config :
+scopes :
+bot :
+- commands
+- chat : write
+- chat : write.public
+- metadata.message : read
+- links : read
+- assistant : write
+- im : history
+- reactions : write
+bot_optional :
+- chat : write
+user :
+- channels : history
+- reactions : read
+- reactions : write
+user_optional :
+- reactions : write
+redirect_urls :
+- https : //example.com/slack/auth
+token_management_enabled : true
+## 2. Wait for a user to approve your requested scopes ​
+Good news! Your app doesn't really have to do anything .
+Prepare for the return of a user by listening for HTTP requests at whatever Redirect URL you specified.
+Optional scopes give end users visibility and control over what data an app can access from their account. During installation, users are presented with the optional scopes the admin has pre-approved and can choose which ones to grant. Apps should respect users' scope selections and handle the absence of ungranted scopes gracefully. Refer to the Handling optional scopes in your app section below for guidance.
+## 3. Exchange a temporary authorization code for an access token ​
+If all goes well, a user goes through the Slack app installation and okays your app with all the scopes it requests. Then, Slack redirects the user back to your specified Redirect URL.
+Parse the HTTP request that lands at your Redirect URL for a code field. That's your temporary authorization code, which expires after ten minutes. Check the state parameter if you sent one along with your initial user redirect. If it doesn't match what you sent, consider the authorization a forgery.
+Now, you just need to exchange the code for an access token. You'll do this by calling the oauth.v2.access method as follows:
+curl -F code=1234 -F client_id=3336676.569200954261 -F client_secret=ABCDEFGH https://slack.com/api/oauth.v2.access
+Once you complete your access call, Slack sends you an HTTP request response containing an access token. It looks something like this:
+{
+"ok" : true ,
+"access_token" : "[example token redacted]" ,
+"token_type" : "bot" ,
+"scope" : "commands,incoming-webhook" ,
+"bot_user_id" : "U0KRQLJ9H" ,
+"app_id" : "A0KRD7HC3" ,
+"team" : {
+"name" : "Slack Pickleball Team" ,
+"id" : "T9TK3CUKW"
+} ,
+"enterprise" : {
+"name" : "slack-pickleball" ,
+"id" : "E12345678"
+} ,
+"authed_user" : {
+"id" : "U1234" ,
+"scope" : "chat:write" ,
+"access_token" : "xoxp-1234" ,
+"token_type" : "user"
+}
+}
+If you requested scopes for a user token, you'll find them with a user access token under the authed_user property.
+One more suggestion: show the user a nice message once they are redirected and you successfully gain an access token — or, if there's been an error, report that error to the user. The reason the user is redirected back to your app at the end of OAuth is for transparency purposes: the user deserves to know the end of the story, whether your app was installed successfully or not.
+## Handling optional scopes in your app ​
+Apps must demonstrate usage of all scopes (both required and optional) and handle the absence of optional scopes gracefully. When a user doesn't grant an optional scope, your app should still function for features that don't require it.
+- Graceful degradation : Handle missing_scope API errors when optional scopes aren't granted.
+- Token scope storage : Store the granted scopes from the oauth.v2.access response to proactively show or hide features based on what the user has authorized.
+- Feature gating : Check token scopes before displaying functionality that requires optional permissions.
+## The user-centric flow: the oauth.v2.user.access method ​
+In addition to the standard workspace installation flow, Slack provides a dedicated flow for obtaining user-specific access tokens. To initiate a user-specific flow, 

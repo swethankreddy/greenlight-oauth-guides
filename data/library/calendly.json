@@ -1,0 +1,344 @@
+{
+  "app_name": "Calendly",
+  "company": "Calendly LLC",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Calendly provides instant self-serve OAuth app registration with mandatory PKCE and no mandatory app review or domain verification for production access.",
+  "tiers": [
+    {
+      "text": "Personal access tokens for single-account automation and internal local scripts.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "use_case": "Internal single-account tools and reporting",
+      "scopes": "default",
+      "access": "self-serve"
+    },
+    {
+      "text": "OAuth 2.1 apps accessing scheduling, events, user profiles, and webhooks across multiple external Calendly accounts.",
+      "ev": [
+        "S1",
+        "S2",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Read and manage scheduling, events, and invitees on behalf of external users",
+      "scopes": "default, users:read, events:read, event_types:read, webhook_subscriptions:write",
+      "access": "self-serve"
+    }
+  ],
+  "headline_tier": "Read and manage scheduling, events, and invitees on behalf of external users",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Production OAuth apps are available immediately upon creation in the developer dashboard with no verification or review delay.",
+    "ev": [
+      "S1"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to Calendly, open Profile -> Developer, and create a new OAuth app configured for Production or Sandbox.",
+  "steps": [
+    {
+      "text": "Sign in to Calendly and open Developer tools via the Profile menu or visit developer.calendly.com.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Access developer portal",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'Create OAuth app', supply an app name, enter your exact redirect URI (https only for Production; http://localhost allowed for Sandbox), select the environment type, and choose required scopes.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Register OAuth application",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Immediately copy and securely persist the Client ID, Client Secret, and Webhook signing key before closing the completion view, as they cannot be viewed again.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Save client credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Implement OAuth 2.1 code authorization using RFC 7636 PKCE with code_challenge and code_challenge_method=S256.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Implement PKCE authorization redirect",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Implement token exchange POST endpoint with authorization_code, code_verifier, and Basic Auth client credentials, plus handling 2-hour access token expiration and refresh token rotation.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Exchange code and handle token refreshes",
+      "owner": "agent",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Calendly account to access developer tools.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid HTTPS redirect URI for Production apps (http://localhost is only permitted in Sandbox).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "PKCE with SHA-256 (S256 method) code verifier and challenge for all OAuth authorization requests.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Credentials visibility is strictly one-time: Client Secret, Webhook signing key, and Client ID cannot be retrieved again from Developer tools after leaving the screen.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire after 2 hours (7200 seconds), while refresh tokens remain valid until used.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Rate limit on token requests allows only 8 OAuth tokens per user within a 1-minute window.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Exactly one redirect URI can be entered per OAuth app configuration.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate RFC 7636 code verifiers and S256 code challenges",
+    "Construct authorization URLs targeting auth.calendly.com/oauth/authorize",
+    "Execute token exchange POST requests and handle 2-hour expiration token refreshes",
+    "Call Calendly REST API v2 and connect to Calendly MCP endpoints"
+  ],
+  "you_must": [
+    "Log in to Calendly and open Developer tools",
+    "Register the application and specify redirect URIs and scopes",
+    "Copy and securely store the Client ID, Client Secret, and Webhook signing key upon creation"
+  ],
+  "blockers": [
+    {
+      "text": "Omitting PKCE code_challenge in the authorization request causes Calendly to immediately fail the request.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Generate a cryptographic code_verifier and pass its SHA-256 digest as code_challenge with code_challenge_method=S256."
+    },
+    {
+      "text": "Losing the Client Secret or Webhook signing key after creation.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Credentials cannot be viewed again; delete the app or create a new one to generate fresh credentials."
+    }
+  ],
+  "open_questions": [
+    "Does Calendly enforce any unverified user cap or mandatory review process for public integration directory / marketplace listing, and what are those specific requirements?"
+  ],
+  "slug": "calendly",
+  "input": "Calendly",
+  "generated_at": "2026-12-05T19:45:54.611Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.calendly.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+      "title": "Creating an OAuth app | Calendly | Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4368,
+      "accessed_at": "2026-12-05T19:45:43.092Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.calendly.com/docs/authentication/overview",
+      "title": "Authentication | Calendly | Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2078,
+      "accessed_at": "2026-12-05T19:45:43.092Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/get-oauth-authorize",
+      "title": "Get Authorization Code | Calendly | Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2375,
+      "accessed_at": "2026-12-05T19:45:43.092Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.calendly.com/docs/getting-started/overview",
+      "title": "Build with Calendly | Calendly | Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1772,
+      "accessed_at": "2026-12-05T19:45:43.092Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.unified.to/skills/available",
+      "title": "Available Agent Skills - Unified.to",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.klavis.ai/docs/knowledge-base/oauth_app/calendly",
+      "title": "Setting Up Calendly OAuth App - Klavis AI",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token",
+      "title": "Get Access Token | Calendly | Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3518,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://oauth-launch-navigator.vercel.app/plan/calendly",
+      "title": "Calendly OAuth launch plan | Scopewise",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5248,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://supergood.ai/api-report-card/calendly",
+      "title": "Calendly API: Grade C | The API Report Card",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 9691,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://composio.dev/auth/calendly",
+      "title": "How to connect Calendly to Composio with your own OAuth app | Composio",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3732,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://www.servicenow.com/docs/r/integrate-applications/integration-hub/setup-calendly.html?contentId=U2MzS0~gbdjAwog_wMKS4w",
+      "title": "Docs | ServiceNow",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 52,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://bollardai.com/404.html",
+      "title": "Bollard AI — paused",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 165,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.servicenow.com/docs/r/it-asset-management/saas-license-management/integrate-with-calendly.html?contentId=fnFDJ1~SVsivFc19Tacdvg",
+      "title": "Docs | ServiceNow",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 52,
+      "accessed_at": "2026-12-05T19:45:43.093Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.calendly.com",
+      "final_url": "https://developer.calendly.com/docs/getting-started/overview",
+      "title": "Build with Calendly | Calendly | Developer Documentation",
+      "login_wall": false,
+      "observation": "Opened https://developer.calendly.com/ → landed on https://developer.calendly.com/docs/getting-started/overview (“Build with Calendly | Calendly | Developer Documentation”). No sign-in wall; page content was readable. Headings: Build with Calendly | Build with Calendly | Integrate with the Calendly API | Add scheduling to your AI apps | Embed Calendly in your product | Trigger workflows on Calendly events. Buttons/links: Search\n/ | Ask AI | CursorConnect Cursor to these docs | Yes | No | API Guides | Cookie Settings | Cookie settings.",
+      "shot": "calendly-mxato7yx-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:45:27.900Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Production OAuth apps are available immediately upon creation in the developer dashboard w…”: S1 explains how to create a Production app, but does not state or confirm that apps are available immediately with no verification or review delay."
+    ]
+  }
+}

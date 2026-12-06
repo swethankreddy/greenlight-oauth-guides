@@ -1,0 +1,45 @@
+{
+  "portal_fields": [
+    {
+      "field": "OAuth for Standard accounts",
+      "value": "Enabled",
+      "note": "Toggle on in Connect settings"
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Ensure production callback URIs strictly use HTTPS"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "read_write",
+      "purpose": "Read and perform actions on user Stripe account data",
+      "justification": "This scope allows the application to read account data and perform authorized operations on behalf of connected standard accounts. Connect OAuth explicitly requires read_write for standard account connections. It ensures the platform can execute actions as requested by the user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "STRIPE_CLIENT_ID",
+      "note": "Starts with ca_"
+    },
+    {
+      "name": "STRIPE_SECRET_KEY",
+      "note": "API Secret Key or Restricted API Key with Connect OAuth write permissions"
+    }
+  ],
+  "caveats": [
+    "Connect OAuth for standard accounts is marked uncertain regarding immediate usability without review, though marketplace listing is not required for direct OAuth."
+  ],
+  "slug": "stripe",
+  "generated_at": "2026-12-05T19:20:34.358Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:26:08.159Z"
+}

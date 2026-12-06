@@ -1,0 +1,64 @@
+{
+  "portal_fields": [
+    {
+      "field": "App Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Description",
+      "value": "AI agent integration for automated content management and publishing.",
+      "note": ""
+    },
+    {
+      "field": "Website URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must match the authorization request redirect_uri exactly; minor differences like trailing slashes will fail."
+    },
+    {
+      "field": "Type",
+      "value": "Web",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "posts",
+      "purpose": "View, create, or edit posts and site content",
+      "justification": "Allows the AI agent to draft, edit, and publish posts directly on the user's connected WordPress site. This access is necessary to fulfill user requests for content creation and updates.",
+      "in_guide": true
+    },
+    {
+      "scope": "media",
+      "purpose": "Manage media files on the site",
+      "justification": "Enables the agent to upload and attach media assets required for post creation and site management. It is only used when users request media processing alongside their content.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "WORDPRESS_CLIENT_ID",
+      "note": "Client ID generated in the Applications Manager dashboard"
+    },
+    {
+      "name": "WORDPRESS_CLIENT_SECRET",
+      "note": "Client Secret generated in the Applications Manager dashboard"
+    }
+  ],
+  "caveats": [],
+  "slug": "wordpress",
+  "generated_at": "2026-12-05T19:20:44.011Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:26:56.225Z"
+}

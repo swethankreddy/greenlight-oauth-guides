@@ -1,0 +1,495 @@
+{
+  "app_name": "Strava",
+  "company": "Strava, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 5,
+  "band": "review required",
+  "one_liner": "Initial integration is self-serve up to 10 athletes with a required paid subscription, but production scale requires discretionary human review that strictly bans AI inference or model training with Strava data.",
+  "tiers": [
+    {
+      "text": "Single Player Mode allows testing on the developer's account only (capacity 1 athlete) with 200 requests per 15 min and 2,000 requests per day.",
+      "ev": [
+        "S2",
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Development & personal testing (1 athlete)",
+      "scopes": "read, read_all, profile:read_all, profile:write, activity:read, activity:read_all, activity:write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Self-serve Standard upgrade directly from the API Settings Dashboard to serve up to 10 athletes without formal review, raising rate limits to 400 requests per 15 min and 4,000 requests per day.",
+      "ev": [
+        "S2",
+        "S4",
+        "S5",
+        "S7",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Small private beta or testing group (up to 10 athletes)",
+      "scopes": "read, read_all, profile:read_all, profile:write, activity:read, activity:read_all, activity:write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Standard Tier production scaling beyond 10 athletes (up to 9,999 athletes) requires submitting an application review for capacity approval.",
+      "ev": [
+        "S2",
+        "S4",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Production AI agent reading/writing user activity data for general users",
+      "scopes": "read, read_all, profile:read_all, profile:write, activity:read, activity:read_all, activity:write",
+      "access": "review required"
+    },
+    {
+      "text": "Extended Access Tier for 10,000+ athletes or specialized endpoints like Segments Explore, requiring formal partner vetting and agreement.",
+      "ev": [
+        "S4",
+        "S5",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Large-scale commercial deployment (10,000+ athletes) & restricted endpoints",
+      "scopes": "Segments Explore / Partner APIs",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Production AI agent reading/writing user activity data for general users",
+  "hands_on_min": 120,
+  "hands_on_max": 300,
+  "wait_min_days": 2,
+  "wait_max_days": 60,
+  "wait_basis": {
+    "text": "Developer experiences show reviews can take as little as 2 days with full compliance, but Strava guarantees no review SLA and developers frequently experience multi-month delays or radio silence.",
+    "ev": [
+      "S5",
+      "S6",
+      "S10"
+    ],
+    "unsure": true
+  },
+  "next_step": "Purchase a Strava subscription on your developer account, then navigate to https://www.strava.com/settings/api to register your application.",
+  "steps": [
+    {
+      "text": "Subscribe to a paid Strava membership on your developer account, which is a mandatory prerequisite for creating and maintaining an API application.",
+      "ev": [
+        "S2",
+        "S4",
+        "S5",
+        "S7",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Purchase Strava subscription",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to https://www.strava.com/settings/api and fill out the application details (name, category, website, description, and Authorization Callback Domain like localhost).",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Register API application",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Configure OAuth 2.0 authorization redirects and code exchange flows in your agent backend using client_id and client_secret.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth 2.0 flow",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Implement and verify required webhooks for activity updates and athlete deauthorization/revocation handling per Strava terms.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Implement Webhooks and Deauthorization",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Navigate to the API Settings Dashboard and click the self-upgrade option to increase capacity from 1 athlete to 10 athletes without review.",
+      "ev": [
+        "S2",
+        "S4",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Self-upgrade to 10 athletes",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Audit branding assets (Connect with Strava button, Powered by Strava attribution) and ensure privacy policy specifically outlines Strava data handling, retention, and deletion.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Conduct policy and brand audit",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Submit application review from your API dashboard once you reach near 10 connected athletes to request increased capacity up to 9,999 athletes.",
+      "ev": [
+        "S2",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Submit app for capacity review",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Wait for Strava Developer Support to manually review and approve your quota increase.",
+      "ev": [
+        "S5",
+        "S6",
+        "S10"
+      ],
+      "unsure": true,
+      "title": "Wait for capacity approval",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Active Strava paid subscription on the developer account.",
+      "ev": [
+        "S2",
+        "S4",
+        "S5",
+        "S7",
+        "S8",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public website and Authorization Callback Domain.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Webhook endpoint implemented to receive activity updates and deauthorizations.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Compliance with Strava API Agreement, API Policy, and strict Brand Guidelines.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Airtight privacy policy covering Strava data collection, retention, and deletion.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Strava's API policy prohibits using API data in AI applications, including prompts, embeddings, RAG, and model training, putting LLM-based agent use cases at high risk of review rejection.",
+      "ev": [
+        "S5",
+        "S6",
+        "S9",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Apps routing Strava data through third-party intermediary platforms are strictly prohibited.",
+      "ev": [
+        "S4",
+        "S8",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "New apps are capped at 1 athlete (single-player mode) by default and must be explicitly upgraded in dashboard to support up to 10 athletes.",
+      "ev": [
+        "S2",
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Rate limits are per application across all athletes: 200 req/15min (2,000/day) default, raising to 400 req/15min (4,000/day) at the 10-athlete tier.",
+      "ev": [
+        "S2",
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Club endpoints (Club Activities, Members, Admins) have been removed, and Explore Segments is restricted to approved Extended Access.",
+      "ev": [
+        "S4",
+        "S5",
+        "S7",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Users can selectively uncheck requested OAuth scopes during the consent flow; applications must verify granted scopes upon callback.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate OAuth 2.0 authorization URLs and token exchange requests.",
+    "Handle refresh token exchange for 6-hour expiring access tokens.",
+    "Draft code for webhook signature validation and payload ingestion.",
+    "Structure queries to Strava V3 REST endpoints."
+  ],
+  "you_must": [
+    "Purchase a paid Strava subscription on your personal developer account.",
+    "Register the application and manage credentials in the Strava API settings page.",
+    "Publish a compliant Privacy Policy and implement strict Strava Brand Guidelines.",
+    "Submit the app review form to request capacity beyond 10 athletes and justify your non-violating data usage."
+  ],
+  "blockers": [
+    {
+      "text": "AI restriction policies: Feeding athlete data to external LLMs or AI inference models is prohibited under Section 5.3 of Strava's API policy and generally results in rejection.",
+      "ev": [
+        "S5",
+        "S6",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Firewall Strava data entirely away from AI pipelines, or rely solely on non-AI heuristic algorithms or Strava's first-party MCP connector."
+    },
+    {
+      "text": "No active Strava subscription: Creating or maintaining a Standard API app requires an active paid membership.",
+      "ev": [
+        "S2",
+        "S4",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Subscribe to Strava on your developer account before registering or modifying the API application."
+    },
+    {
+      "text": "10 athlete hard cap: The app will fail to authenticate an 11th athlete without completing and passing manual app review.",
+      "ev": [
+        "S2",
+        "S4",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Submit your app for review once approaching 10 active athletes with compliant branding, webhooks, and privacy policies."
+    }
+  ],
+  "open_questions": [
+    "Whether Strava will introduce an explicit exception or partnership tier allowing per-athlete AI inference without model training, which currently remains unclarified in developer forums."
+  ],
+  "slug": "strava",
+  "input": "Strava",
+  "generated_at": "2026-12-05T18:25:27.261Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.strava.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.strava.com/docs/authentication/",
+      "title": "Strava Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.strava.com/docs/getting-started/",
+      "title": "Strava Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8260,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.strava.com/",
+      "title": "Strava Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1983,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://sahha.ai/blog/strava-api-changes-2026/",
+      "title": "Strava API 2026: Paid Access, Athlete Caps, Intermediary Ban | Sahha",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://tryterra.co/blog/strava-api-changes-2026",
+      "title": "Strava API Changes in 2026: Can Developers Still Get Access? | Terra",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7331,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://communityhub.strava.com/developers-api-7/ama-got-my-rate-limit-increase-approved-in-2-days-here-s-what-i-did-13514",
+      "title": "[AMA] Got my rate limit increase approved in 2 days, here's what I did | Community",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5472,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://appsforstrava.com/blog/strava-developer-program-changes-2026",
+      "title": "Strava API Pricing in 2026: The Subscription Requirement and Other Changes | Apps for Strava",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 11605,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://forum.intervals.icu/t/strava-api-update-new-terms-subs-required-for-api-access/130240",
+      "title": "Strava API Update - New Terms & Subs required for API Access - External Projects - Intervals.icu Forum",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://communityhub.strava.com/developers-api-7/ai-inference-with-strava-data-is-it-prohibited-under-the-new-api-agreement-13256",
+      "title": "AI inference with Strava data — is it prohibited under the new API Agreement? | Community",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8736,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://communityhub.strava.com/insider-journal-9/an-update-to-our-developer-program-13428",
+      "title": "An Update To Our Developer Program | Community",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5470,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.strava.com/docs/api-agreement/",
+      "title": "https://developers.strava.com/docs/api-agreement/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.strava.com/docs/api-policy/",
+      "title": "https://developers.strava.com/docs/api-policy/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.reddit.com/r/Strava/comments/1tuuu3m/does_stravas_new_api_policy_allow_userfacing/",
+      "title": "Reddit",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 8,
+      "accessed_at": "2026-12-05T18:25:06.693Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.strava.com",
+      "final_url": "https://developers.strava.com/",
+      "title": "Strava Developers",
+      "login_wall": false,
+      "observation": "Opened https://developers.strava.com/ → landed on https://developers.strava.com/ (“Strava Developers”). No sign-in wall; page content was readable. Headings: The Strava API | Strava Apps | Agreement & Brand Guidelines | Strava Engineering | Developer Community. Buttons/links: Show more | Essential  9 | Amazon2 | Cookiebot1 | Strava3 | stravawww.strava.com3 | Functional  4 | Strava4.",
+      "shot": "strava-mxaqsjpt-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:24:51.330Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://www.strava.com/settings/api",
+      "final_url": "https://www.strava.com/login",
+      "title": "Log In | Strava",
+      "login_wall": true,
+      "observation": "Opened https://www.strava.com/settings/api → landed on https://www.strava.com/login (“Log In | Strava”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log In | Log In. Buttons/links: Show more | Essential  15 | Cookiebot1 | Google1 | LinkedIn3 | Strava10 | Functional  11 | Amazon1.",
+      "shot": "strava-mxaqsqrj-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:25:00.259Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

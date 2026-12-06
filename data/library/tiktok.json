@@ -1,0 +1,303 @@
+{
+  "app_name": "TikTok",
+  "company": "ByteDance",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "TikTok requires an app review and audit before external users can connect and publish posts publicly.",
+  "tiers": [
+    {
+      "text": "Sandbox development environment supports testing up to 10 accounts across 5 sandboxes, but Direct Post is locked to private viewing (SELF_ONLY) and capped at 5 posting users per 24 hours.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "use_case": "Sandbox testing and development",
+      "scopes": "video.publish, video.upload",
+      "access": "self-serve"
+    },
+    {
+      "text": "Upload to user TikTok inbox as a draft (requiring the creator to finish in the TikTok app) via Content Posting API requires app review but no audit mentioned.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "use_case": "Draft video or photo upload to user inbox",
+      "scopes": "video.upload",
+      "access": "review required"
+    },
+    {
+      "text": "Direct Post allows publishing content directly to a creator feed, but requires app review and an API client audit to lift private viewing (SELF_ONLY) and user caps.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "use_case": "Direct posting videos and photos to creator accounts",
+      "scopes": "video.publish",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Direct posting videos and photos to creator accounts",
+  "hands_on_min": 180,
+  "hands_on_max": 360,
+  "wait_min_days": 3,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "TikTok app review FAQ states review may take several days to two weeks, with no official timeline guarantee.",
+    "ev": [
+      "S1"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign up for a developer account at developers.tiktok.com and set up your sandbox integration to record the demo video.",
+  "steps": [
+    {
+      "text": "Sign up for a TikTok Developer account and log in to the developer portal.",
+      "ev": [],
+      "unsure": true,
+      "title": "Create developer account",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Create an application and configure the Content Posting API product with required URLs, app name, and 1024x1024 icon.",
+      "ev": [
+        "S1",
+        "A1"
+      ],
+      "unsure": true,
+      "title": "Register app and configure product",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Configure sandbox testing with up to 10 test accounts to build your OAuth flow and posting integration.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "title": "Configure sandbox and integrate OAuth",
+      "owner": "agent",
+      "minutes": 90
+    },
+    {
+      "text": "Verify ownership of your upload and redirect URLs associated with the Content Posting API.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "title": "Verify domain ownership",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Record full end-to-end demo video (under 50 MB) inside the sandbox demonstrating your app UI, consent screen, and posting settings.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "title": "Record demo video",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Submit application for review with written product justification, scope breakdowns, demo video, and links to Privacy Policy and Terms of Service.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "title": "Submit app for review and client audit",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Wait for TikTok compliance review and client audit of the posting screen and code.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "title": "Wait for review decision",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A custom app name and a 1024x1024 px app icon under 5 MB.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "A functional website that is not just a landing or login page, featuring visible Privacy Policy and Terms of Service links.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Verified ownership of the URLs used by the app.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "At least one sandbox demo video (up to 5 videos, max 50 MB each) showing the full OAuth and posting flow.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Written explanation describing the usage of each product and requested scope.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Before passing the audit, Direct Post forces every post to private viewing (SELF_ONLY), caps usage to 5 users per 24 hours, and requires accounts to be private.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Apps intended for personal or private use, or apps still under development or testing, are rejected from production approval.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Upload mode (inbox drafts) does not mention requiring an audit, unlike Direct Post.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "API rate limits apply: 6 init requests per minute per user token, 30 status checks per minute, and 20 creator info queries per minute.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    }
+  ],
+  "agent_can": [
+    "Draft written explanations and justifications for requested scopes and products",
+    "Implement OAuth 2.0 exchange and Content Posting API endpoints (/v2/post/publish/video/init/)",
+    "Generate sandbox configuration payloads and setup code"
+  ],
+  "you_must": [
+    "Log in and register on the TikTok Developer Portal",
+    "Verify domain ownership on your server",
+    "Host live Privacy Policy and Terms of Service pages",
+    "Record screen captures/demo video showing the full posting UX flow",
+    "Submit the application and audit forms"
+  ],
+  "blockers": [
+    {
+      "text": "App rejected for being in development or for private/personal use.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "fix": "Ensure you submit a fully built product with an active, functional website that serves external users rather than an internal test script."
+    },
+    {
+      "text": "Posts permanently locked to private (SELF_ONLY) viewing.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "fix": "Submit your client and posting screen UX to TikTok for the Direct Post client audit."
+    }
+  ],
+  "open_questions": [
+    "Does TikTok require formal business verification (corporate registration documents or tax IDs) to access the Content Posting API in production?",
+    "Are read scopes (like video.list or analytics) governed under separate partner programs or standard App Review?"
+  ],
+  "slug": "tiktok",
+  "input": "TikTok",
+  "generated_at": "2026-12-05T18:24:55.068Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.tiktok.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://blog.lots.social/tiktok-content-posting-api",
+      "title": "TikTok Content Posting API: Access and Audit (2026)",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:24:40.013Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.tiktok.com/doc/login-kit-manage-user-access-tokens",
+      "title": "https://developers.tiktok.com/doc/login-kit-manage-user-access-tokens",
+      "ok": false,
+      "status": 503,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:24:40.013Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.tiktok.com/doc/login-kit-web",
+      "title": "https://developers.tiktok.com/doc/login-kit-web",
+      "ok": false,
+      "status": 503,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:24:40.013Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.tiktok.com/doc/overview",
+      "title": "https://developers.tiktok.com/doc/overview",
+      "ok": false,
+      "status": 503,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:24:40.013Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.tiktok.com",
+      "final_url": "https://developers.tiktok.com/",
+      "title": "TikTok for Developers",
+      "login_wall": false,
+      "observation": "Opened https://developers.tiktok.com/ → landed on https://developers.tiktok.com/ (“TikTok for Developers”). No sign-in wall; page content was readable. Headings: Games that grow at TikTok speed | Start Building Today | Mini Games | Mini Dramas | Login kit | Data Portability API. Buttons/links: Products | Get started | Mini Games | Mini Dramas | Login & Identity | Share to TikTok | Research & Insights | Content Display.",
+      "shot": "tiktok-mxaqrut2-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:24:19.097Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://developers.tiktok.com/develop/manage",
+      "final_url": "https://developers.tiktok.com/develop/manage",
+      "title": "TikTok for Developers",
+      "login_wall": false,
+      "observation": "Opened https://developers.tiktok.com/develop/manage → landed on https://developers.tiktok.com/develop/manage (“TikTok for Developers”). No sign-in wall; page content was readable. Buttons/links: Products | Get started | Login | Mini Game | Short Drama | Others | Contact Support.",
+      "shot": "tiktok-mxaqs1e6-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:24:27.484Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

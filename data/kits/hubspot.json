@@ -1,0 +1,111 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "HTTPS required; IP addresses unsupported, localhost permitted only for local dev."
+    },
+    {
+      "field": "Company domain",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "Requires DNS TXT record verification under Contact & Support."
+    },
+    {
+      "field": "Setup documentation URL",
+      "value": "https://{{YOUR_DOMAIN}}/docs/setup",
+      "note": "Must be publicly accessible and under 250 characters."
+    },
+    {
+      "field": "Terms of Service URL",
+      "value": "{{TERMS_URL}}",
+      "note": "Must be publicly accessible and under 250 characters."
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be publicly accessible and under 250 characters."
+    },
+    {
+      "field": "Support contact",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "http://localhost:{{PORT}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "crm.objects.contacts.read",
+      "purpose": "Read contact records to ground AI agent actions and context",
+      "justification": "Allows the AI agent to retrieve contact details required to assist the user. Access is restricted strictly to user-level permissions and used solely to fulfill user prompts.",
+      "in_guide": true
+    },
+    {
+      "scope": "crm.objects.contacts.write",
+      "purpose": "Create or update contacts per user requests",
+      "justification": "Enables the agent to update contact information based on direct user instruction. Writes are strictly scoped to the installing user's authorized actions.",
+      "in_guide": true
+    },
+    {
+      "scope": "automation",
+      "purpose": "Interact with workflows and automations as needed by agent tasks",
+      "justification": "Permits the agent to trigger or review relevant automations when directed by the user. Used only to support automated CRM processes requested by the user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How does your AI connector handle user permissions?",
+      "draft": "Our application enforces user-level permissions for all generative AI interactions, ensuring the agent only accesses and interacts with HubSpot data that the authenticated user is authorized to view and modify."
+    },
+    {
+      "question": "How do you meet the active installs requirement for Marketplace listing?",
+      "draft": "The application has been installed in at least 3 active, unique, unaffiliated HubSpot production accounts with successful OAuth API activity maintained over the past 30 days."
+    },
+    {
+      "question": "How do users install and configure the application?",
+      "draft": "Users with Super Admin or Marketplace Access permissions authorize the app via standard OAuth 2.0. Detailed instructions are provided in our public setup documentation."
+    }
+  ],
+  "demo_video_script": [
+    "Show OAuth authorization initiation by an authorized HubSpot user.",
+    "Display the OAuth consent screen with requested scopes and verify successful connection.",
+    "Show the AI agent interacting with HubSpot data while demonstrating user-level permission enforcement.",
+    "Demonstrate reading or updating CRM objects such as contacts via the agent interface."
+  ],
+  "privacy_checklist": [
+    "Publicly accessible Privacy Policy URL under 250 characters",
+    "Publicly accessible Terms of Service URL under 250 characters",
+    "Data handling terms aligned with HubSpot's Technology Partner Program Agreement",
+    "Disclosures regarding data access handling for AI tool connectors"
+  ],
+  "env": [
+    {
+      "name": "HUBSPOT_CLIENT_ID",
+      "note": "Client ID obtained from HubSpot developer app Auth settings"
+    },
+    {
+      "name": "HUBSPOT_CLIENT_SECRET",
+      "note": "Client Secret obtained from HubSpot developer app Auth settings"
+    },
+    {
+      "name": "HUBSPOT_REDIRECT_URI",
+      "note": "Configured HTTPS callback URI matching the app settings"
+    }
+  ],
+  "caveats": [
+    "The guide marks the review timeline as uncertain: manual review by the HubSpot Ecosystem Quality team is estimated at ~10 business days initially, potentially expanding to 30+ days if review feedback occurs.",
+    "Review step waiting time relies on an uncertain statement and should be monitored directly in the developer portal."
+  ],
+  "slug": "hubspot",
+  "generated_at": "2026-12-05T19:20:08.140Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:33:50.087Z"
+}

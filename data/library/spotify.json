@@ -1,0 +1,463 @@
+{
+  "app_name": "Spotify",
+  "company": "Spotify AB",
+  "supports_oauth": "yes",
+  "difficulty": 5,
+  "band": "partner-gated",
+  "one_liner": "Spotify restricts production access (Extended Quota Mode) to registered business entities with launched services having at least 250,000 monthly active users, strictly caps unreviewed apps to 5 allowlisted users, and bans ingesting Spotify content into AI models.",
+  "tiers": [
+    {
+      "text": "Development mode allows testing across standard user scopes (reading/modifying playlists, library, playback state, and listening history) but is strictly capped at up to 5 allowlisted users and requires the app owner to hold an active Spotify Premium subscription.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Development & Sandbox Testing",
+      "scopes": "playlist-read-private, playlist-modify-private, playlist-modify-public, user-library-read, user-library-modify, user-read-playback-state, user-modify-playback-state, user-read-currently-playing, user-read-recently-played, user-top-read, user-read-private, user-read-email",
+      "access": "self-serve"
+    },
+    {
+      "text": "Extended Quota Mode allows an unlimited number of real users to connect without an allowlist, but Spotify gates application eligibility behind strict partner requirements including an established business entity and a minimum of 250,000 MAUs.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Production Access for Real Users (Extended Quota Mode)",
+      "scopes": "Standard Web API user scopes (playlists, playback, library, user data)",
+      "access": "partner-gated"
+    },
+    {
+      "text": "Open Access / Platform partner scopes and specific deprecated or closed endpoints (such as related artists, recommendations, and audio analysis closed to new standard apps).",
+      "ev": [
+        "S2",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Platform Partner & Open Access Integrations",
+      "scopes": "user-soa-link, user-soa-unlink, soa-manage-entitlements, soa-manage-partner, soa-create-partner",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Production Access for Real Users (Extended Quota Mode)",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 42,
+  "wait_max_days": 70,
+  "wait_basis": {
+    "text": "Spotify documentation states that the review process for extended quota mode can take up to six weeks after submitting the 4-step questionnaire, and partner application review takes additional time.",
+    "ev": [
+      "S3"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the Spotify Developer Dashboard with an active Spotify Premium account and create an app to obtain development credentials and configure redirect URIs.",
+  "steps": [
+    {
+      "text": "Subscribe to Spotify Premium, as all Development Mode apps require the app owner to have an active Spotify Premium subscription.",
+      "ev": [
+        "S3",
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Ensure active Spotify Premium account",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to developer.spotify.com/dashboard, authenticate through the login wall, and accept developer terms.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Log in to Developer Dashboard",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Create an application in the Developer Dashboard, set the App Name, configure Redirect URIs, and retrieve the Client ID and Client Secret.",
+      "ev": [
+        "S1",
+        "S3",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Register OAuth App and get credentials",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Implement OAuth 2.0 Authorization Code flow (with PKCE for public clients, or server-side token refresh with client secret) requested with required scopes.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth flow and scopes",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Under App Settings > User Management, manually add up to 5 user names and Spotify email addresses to the development allowlist for sandbox testing.",
+      "ev": [
+        "S3",
+        "S5",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Add test users to allowlist",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Verify your organization meets Spotify's partner criteria: legally registered business entity, launched active service, minimum 250k MAUs, operating in key Spotify markets, and adherence to AI/content terms.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Verify business and MAU prerequisites",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Submit the Partner Application form using a company domain email address to request eligibility for extended quota.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Submit Partner Application form",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Once partner eligibility is granted, open Developer Dashboard > Settings > Quota extension Request tab, complete the 4-step questionnaire, and submit for app review.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Submit Quota Extension Request questionnaire",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Wait up to six weeks for Spotify's app review team to test the integration, audit policy compliance, and send decision feedback by email.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Wait for Spotify review and approval",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Active Spotify Premium subscription for the app owner account.",
+      "ev": [
+        "S3",
+        "S5",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Must be an established, legally registered business entity or organization (individuals not accepted for quota extension).",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Must operate an active, launched service maintaining a minimum of 250,000 Monthly Active Users (MAUs).",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Submission of partner application must come from a company email address.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public privacy policy clearly detailing user data access, processing, retention, and an easy mechanism for users to disconnect their Spotify account and delete data.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Service must be available in key Spotify markets and demonstrate commercial viability.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "In Development Mode, any authenticated user not explicitly added to the dashboard allowlist will receive an HTTP 403 status code error when calling API endpoints.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Spotify Developer Policy explicitly prohibits using the Spotify Platform or any Spotify Content to train a machine learning or AI model, or otherwise ingesting Spotify Content into an ML or AI model.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Apps providing voice assistants or voice-control functionality enabling a user to control Spotify with their voice are strictly prohibited under the Developer Policy.",
+      "ev": [
+        "S4",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Streaming of music sound recordings through the platform requires the end user to hold a Spotify Premium subscription.",
+      "ev": [
+        "S2",
+        "S4",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "In Development Mode, bulk/batch fetch endpoints (e.g. GET /tracks, GET /artists) and browse endpoints (new releases, categories) have been removed, playlist tracks endpoint was renamed to /items, and search limit max was cut to 10.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Developers are limited to one Development Mode Client ID initially (raised to 25 as of July 2026).",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate OAuth 2.0 authorization URLs with required user scopes.",
+    "Exchange authorization codes for access and refresh tokens.",
+    "Automate refresh token renewals before access tokens expire.",
+    "Format and execute API requests to read/modify playlists and manage user library via PUT/DELETE /me/library."
+  ],
+  "you_must": [
+    "Maintain an active Spotify Premium subscription on your developer account.",
+    "Log in through the Spotify account sign-in screen to access the Developer Dashboard.",
+    "Provide a legally registered business entity and prove 250,000 MAUs for Extended Quota Mode eligibility.",
+    "Apply using an official company email address and complete the 4-step extended quota questionnaire.",
+    "Ensure your agent does not ingest Spotify content into AI/ML models or offer prohibited voice-control interactions."
+  ],
+  "blockers": [
+    {
+      "text": "Having fewer than 250,000 monthly active users or not operating as an established legal entity blocks qualification for Extended Quota Mode, trapping the app at a 5-user cap.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Build and validate initial functionality within the 5-user development sandbox, or launch the core service across alternative channels until reaching the 250k MAU threshold before seeking Spotify quota expansion."
+    },
+    {
+      "text": "Spotify Developer Policy explicitly bans ingesting Spotify Content into a machine learning or AI model, as well as voice-controlled music interactions.",
+      "ev": [
+        "S4",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Architect your AI agent to trigger deterministic external tool calls via Spotify IDs/URIs without feeding Spotify catalog or listening content into LLM context prompts or training pipelines, and avoid voice assistant interfaces."
+    },
+    {
+      "text": "App owner loses Spotify Premium subscription, causing all Development Mode API calls to stop functioning.",
+      "ev": [
+        "S3",
+        "S5",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Ensure the developer account's Spotify Premium billing remains active and uninterrupted."
+    }
+  ],
+  "open_questions": [
+    "Does passing Spotify track metadata or playlist titles into a Large Language Model context prompt purely for function calling / action dispatch constitute prohibited 'ingesting Spotify Content into a machine learning or AI model' under Section III of the Developer Policy? Developers can seek clarification on the Spotify Developer Community forum or via partner review.",
+    "Are there alternative approval tracks for AI startups that cannot initially meet the 250,000 MAU threshold? Developers must query Spotify partner intake to see if exceptions exist."
+  ],
+  "slug": "spotify",
+  "input": "Spotify",
+  "generated_at": "2026-12-05T19:46:05.095Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.spotify.com/dashboard",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/authorization",
+      "title": "Authorization | Spotify for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6531,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/scopes",
+      "title": "Scopes | Spotify for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11793,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "title": "Quota modes | Spotify for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7741,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.spotify.com/policy",
+      "title": "Spotify Developer Policy | Spotify for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 12827,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security",
+      "title": "Update on Developer Access and Platform Security | Spotify for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3109,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://techcrunch.com/2026/02/06/spotify-changes-developer-mode-api-to-require-premium-accounts-limits-test-users/",
+      "title": "Spotify changes developer mode API to require premium accounts, limits test users | TechCrunch",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4505,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://cbg.com.cy/spotify-tightens-developer-api-access-requiring-premium-accounts-for-testing/",
+      "title": "Spotify Tightens Developer API Access, Requiring Premium Accounts for Testing - Cyprus Business Group (CBG)",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8360,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.activepieces.com/blog/spotify-web-api-free-access-modes-scopes-limits",
+      "title": "Spotify Web API Free? Access Modes, Scopes, Limits",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:45:44.840Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide",
+      "title": "February 2026 Web API Dev Mode Changes - Migration Guide | Spotify for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 12732,
+      "accessed_at": "2026-12-05T19:45:44.841Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://community.spotify.com/forum/en/discussion/6118309/request-for-quota-extension-and-clarification-on-spotify-app",
+      "title": "Request for Quota Extension and Clarification on Spotify App - Spotify Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5322,
+      "accessed_at": "2026-12-05T19:45:44.841Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.spotify.com/dashboard",
+      "title": "spotify-for-developers",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 30,
+      "accessed_at": "2026-12-05T19:45:44.841Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.reddit.com/r/selfhosted/comments/1fffbg0/yooooomiyour_spotify_quota_extension_request/",
+      "title": "Reddit",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 8,
+      "accessed_at": "2026-12-05T19:45:44.841Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.spotify.com/dashboard",
+      "final_url": "https://accounts.spotify.com/en/login?continue=https%3A%2F%2Faccounts.spotify.com%2Foauth2%2Fv2%2Fauth%3Fresponse_type%3Dnone%26client_id%3Dcfe923b2d660439caf2b557b21f31221%26scope%3Demail%2Bopenid%2Bprofile%2Buser-self-provisioning%2Bplaylist-modify-private%2Bplaylist-modify-public%2Bplaylist-read-collaborative%2Bplaylist-read-private%2Bugc-image-upload%2Buser-follow-modify%2Buser-follow-read%2Buser-library-modify%2Buser-library-read%2Buser-modify-playback-state%2Buser-read-currently-playing%2Buser-read-email%2Buser-read-playback-position%2Buser-read-playback-state%2Buser-read-private%2Buser-read-recently-played%2Buser-top-read%2Buser-personalized%26redirect_uri%3Dhttps%253A%252F%252Fdeveloper.spotify.com%252Floggedin%26state%3De5c4a391-1eff-4a8a-9977-4102e956b044&client_id=cfe923b2d660439caf2b557b21f31221&flow_ctx=c2fbaf77-5e30-4559-a565-927909a2852c%3A1796521518",
+      "title": "Spotify",
+      "login_wall": true,
+      "observation": "Opened https://developer.spotify.com/dashboard → landed on https://accounts.spotify.com/en/login?… (“Spotify”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Welcome back. Buttons/links: Continue.",
+      "shot": "spotify-mxato6xa-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:45:26.545Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://developer.spotify.com/dashboard/create",
+      "final_url": "https://accounts.spotify.com/en/login?continue=https%3A%2F%2Faccounts.spotify.com%2Foauth2%2Fv2%2Fauth%3Fresponse_type%3Dnone%26client_id%3Dcfe923b2d660439caf2b557b21f31221%26scope%3Demail%2Bopenid%2Bprofile%2Buser-self-provisioning%2Bplaylist-modify-private%2Bplaylist-modify-public%2Bplaylist-read-collaborative%2Bplaylist-read-private%2Bugc-image-upload%2Buser-follow-modify%2Buser-follow-read%2Buser-library-modify%2Buser-library-read%2Buser-modify-playback-state%2Buser-read-currently-playing%2Buser-read-email%2Buser-read-playback-position%2Buser-read-playback-state%2Buser-read-private%2Buser-read-recently-played%2Buser-top-read%2Buser-personalized%26redirect_uri%3Dhttps%253A%252F%252Fdeveloper.spotify.com%252Floggedin%26state%3D4e279578-252b-4703-b956-d3365049c43e&client_id=cfe923b2d660439caf2b557b21f31221&flow_ctx=44bfb761-be80-444b-8346-d2cca0e7e7d4%3A1796521527",
+      "title": "Spotify",
+      "login_wall": true,
+      "observation": "Opened https://developer.spotify.com/dashboard/create → landed on https://accounts.spotify.com/en/login?… (“Spotify”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Welcome back. Buttons/links: Continue.",
+      "shot": "spotify-mxatod60-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:45:34.634Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

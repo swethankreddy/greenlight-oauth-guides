@@ -1,0 +1,102 @@
+{
+  "notion-S1": {
+    "url": "https://developers.notion.com/guides/authorization/overview",
+    "title": "Notion API authorization"
+  },
+  "notion-S4": {
+    "url": "https://developers.notion.com/reference/create-a-token",
+    "title": "Create a token - Notion Docs"
+  },
+  "notion-S7": {
+    "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+    "title": "Create a Notion OAuth integration for selected workspaces"
+  },
+  "slack-S1": {
+    "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+    "title": "Installing via OAuth authorization code flow | Slack Developer Docs"
+  },
+  "slack-S2": {
+    "url": "https://docs.slack.dev/reference/scopes/",
+    "title": "Scopes | Slack Developer Docs"
+  },
+  "slack-S3": {
+    "url": "https://docs.slack.dev/authentication/sign-in-with-slack/",
+    "title": "Using Sign in with Slack | Slack Developer Docs"
+  },
+  "slack-S8": {
+    "url": "https://docs.slack.dev/app-management/distribution/",
+    "title": "App lifecycle & distribution | Slack Developer Docs"
+  },
+  "gmail-S1": {
+    "url": "https://developers.google.com/workspace/guides/auth-overview?hl=en",
+    "title": "Learn about authentication and authorization &nbsp;|&nbsp; Google Workspace &nbsp;|&nbsp; Google for Developers"
+  },
+  "gmail-S2": {
+    "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "title": "Choose Gmail API scopes &nbsp;|&nbsp; Google for Developers"
+  },
+  "gmail-S3": {
+    "url": "https://developers.google.com/identity/protocols/oauth2",
+    "title": "Using OAuth 2.0 to Access Google APIs &nbsp;|&nbsp; Authorization &nbsp;|&nbsp; Google for Developers"
+  },
+  "gmail-S4": {
+    "url": "https://support.google.com/cloud/answer/13463073",
+    "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help"
+  },
+  "gmail-S5": {
+    "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+    "title": "Configure the OAuth consent screen and choose scopes &nbsp;|&nbsp; Google Workspace &nbsp;|&nbsp; Google for Developers"
+  },
+  "gmail-S7": {
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification?hl=en",
+    "title": "Restricted scope verification &nbsp;|&nbsp; App verification to use Google Authorization APIs &nbsp;|&nbsp; Google for Developers"
+  },
+  "linkedin-S1": {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "title": "Authenticating with OAuth 2.0 Overview - LinkedIn | Microsoft Learn"
+  },
+  "linkedin-S2": {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+    "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn"
+  },
+  "linkedin-S3": {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "title": "LinkedIn 2-Legged OAuth Flow - LinkedIn | Microsoft Learn"
+  },
+  "linkedin-S5": {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "title": "Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn"
+  },
+  "linkedin-S6": {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/overview?view=li-lms-2026-11",
+    "title": "LinkedIn Marketing API - Overview - LinkedIn | Microsoft Learn"
+  },
+  "linkedin-S7": {
+    "url": "https://developer.linkedin.com/",
+    "title": "LinkedIn Developer Solutions"
+  },
+  "linkedin-S9": {
+    "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
+    "title": "Quickstart on Development Tier - LinkedIn | Microsoft Learn"
+  },
+  "shopify-S1": {
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
+    "title": "https://shopify.dev/docs/apps/build/authentication-authorization"
+  },
+  "shopify-S2": {
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+    "title": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps"
+  },
+  "shopify-S3": {
+    "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+    "title": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review"
+  },
+  "shopify-S4": {
+    "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
+    "title": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements"
+  },
+  "shopify-S6": {
+    "url": "https://www.shopify.com/partners",
+    "title": "Build. Earn. Grow. – Become a Shopify Partner Today - Shopify"
+  }
+}

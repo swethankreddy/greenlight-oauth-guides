@@ -1,0 +1,110 @@
+{
+  "portal_fields": [
+    {
+      "field": "Application Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Between 2 and 80 characters. Must not contain 'Linear' or URLs ('http://' / 'https://')."
+    },
+    {
+      "field": "Developer Name",
+      "value": "{{DEVELOPER_NAME}}",
+      "note": "Must be between 2 and 80 characters."
+    },
+    {
+      "field": "Developer URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Description",
+      "value": "{{APP_DESCRIPTION}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must be between 1 and 32 valid absolute HTTPS or HTTP redirect URIs."
+    },
+    {
+      "field": "Public",
+      "value": "ON",
+      "note": "Toggle ON. If left private, external workspaces cannot authorize the app."
+    },
+    {
+      "field": "Webhook Delivery URL",
+      "value": "https://{{YOUR_DOMAIN}}/webhooks/linear",
+      "note": "Must be an HTTPS endpoint URL that is not localhost, private-network, or linear.app."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "read",
+      "purpose": "Read workspace resources required for agent operations.",
+      "justification": "The agent requires read access to inspect workspace context, issues, and session events necessary to perform delegated actions. Without read access, the agent cannot access tasks it has been assigned.",
+      "in_guide": true
+    },
+    {
+      "scope": "write",
+      "purpose": "Update issues, comments, and related data.",
+      "justification": "Write access allows the agent to update task states, add comments, and respond to mentions as an app delegate. This is required for the agent to complete work within the workspace.",
+      "in_guide": true
+    },
+    {
+      "scope": "app:assignable",
+      "purpose": "Allow the agent to be assigned as a delegate on issues.",
+      "justification": "This scope enables workspace members to assign tasks directly to the agent as a native delegate without consuming a billable user seat. It is essential for native task assignment.",
+      "in_guide": true
+    },
+    {
+      "scope": "app:mentionable",
+      "purpose": "Allow users to mention the agent in issues and comments.",
+      "justification": "This scope permits workspace members to mention the agent directly in discussions to trigger agent actions or solicit updates. It enables direct interaction within issue threads.",
+      "in_guide": true
+    },
+    {
+      "scope": "customer:read",
+      "purpose": "Read customer details relevant to assigned issues.",
+      "justification": "The agent reads customer data to provide relevant context when processing support or customer-linked issues. This access is necessary to evaluate issue background.",
+      "in_guide": true
+    },
+    {
+      "scope": "customer:write",
+      "purpose": "Create or update customer records linked to issues.",
+      "justification": "This permission allows the agent to update or link customer records as issues are processed and resolved. It ensures customer context remains synchronized.",
+      "in_guide": true
+    },
+    {
+      "scope": "initiative:read",
+      "purpose": "Read initiative details associated with workspace tasks.",
+      "justification": "The agent reads initiative metadata to properly organize, map, and contextualize assigned tasks within broader workspace goals.",
+      "in_guide": true
+    },
+    {
+      "scope": "initiative:write",
+      "purpose": "Update initiative relationships or statuses.",
+      "justification": "This scope allows the agent to update initiative-level linkages and progress as delegated issues are completed.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "LINEAR_CLIENT_ID",
+      "note": "Client ID generated in Linear API settings after creating the application."
+    },
+    {
+      "name": "LINEAR_CLIENT_SECRET",
+      "note": "Client Secret generated in Linear API settings."
+    }
+  ],
+  "caveats": [],
+  "slug": "linear",
+  "generated_at": "2026-12-05T19:20:13.599Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:21:08.122Z"
+}

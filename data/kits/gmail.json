@@ -1,0 +1,91 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "User support email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "Developer contact email",
+      "value": "{{DEVELOPER_CONTACT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "Homepage URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Publicly accessible home page hosted on the authorized domain explaining application features."
+    },
+    {
+      "field": "Privacy policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be hosted on the same domain as the home page."
+    },
+    {
+      "field": "Authorized redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth2/callback",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth2/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/gmail.readonly",
+      "purpose": "Read and summarize user emails.",
+      "justification": "The application requires read access to incoming user emails to generate summaries for the user. It only reads messages necessary to fulfill the user's summarization requests. Data is not shared or used for unauthorized purposes.",
+      "in_guide": true
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/gmail.modify",
+      "purpose": "Act on user emails by modifying labels, status, or organization.",
+      "justification": "This scope allows the AI agent to take user-instructed actions on specific email messages, such as updating labels or archiving processed threads. Actions are triggered strictly by explicit user workflows.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Why does your application need the requested scopes instead of a narrower scope?",
+      "draft": "Our application provides email reading, summarization, and task management. We specifically request https://www.googleapis.com/auth/gmail.readonly to inspect and summarize message content and https://www.googleapis.com/auth/gmail.modify to apply user-requested message actions, avoiding full-mailbox administrative access."
+    },
+    {
+      "question": "How does your application access, use, and store Google user data?",
+      "draft": "User email data is accessed via server-side API requests strictly to summarize email content and execute specified actions. Data is processed in accordance with Google API Services User Data Policy, adhering to Limited Use requirements, and is not used for external profiling or unpermitted purposes."
+    }
+  ],
+  "demo_video_script": [
+    "Show the OAuth grant flow beginning in English, clearly highlighting the client ID visible in the browser address bar.",
+    "Show the user consenting to the requested scopes (gmail.readonly and gmail.modify).",
+    "Demonstrate reading and summarizing an email message inside the application using gmail.readonly.",
+    "Demonstrate taking an action on an email (e.g., modifying labels or status) using gmail.modify."
+  ],
+  "privacy_checklist": [
+    "Hosted on the same domain as the application home page.",
+    "Disclose how Google user data is accessed, used, stored, or shared.",
+    "Explicitly adhere to the Google API Services User Data Policy, including Limited Use requirements."
+  ],
+  "env": [
+    {
+      "name": "GMAIL_CLIENT_ID",
+      "note": "OAuth 2.0 Web application client ID"
+    },
+    {
+      "name": "GMAIL_CLIENT_SECRET",
+      "note": "OAuth 2.0 Web application client secret"
+    }
+  ],
+  "caveats": [
+    "The broad scope https://mail.google.com/ was excluded because the guide notes requesting broader scopes than needed is a blocker; narrower scopes https://www.googleapis.com/auth/gmail.readonly and https://www.googleapis.com/auth/gmail.modify were used instead.",
+    "Verification wait times of several weeks (or 2 to 8 weeks) rely on uncertain statements in the guide.",
+    "Specific details regarding the Trust & Safety review steps and CASA Tier 2 security assessment lab requirements rely on uncertain statements in the guide."
+  ],
+  "slug": "gmail",
+  "generated_at": "2026-12-05T19:18:05.221Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T16:13:41.516Z"
+}

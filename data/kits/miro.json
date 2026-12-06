@@ -1,0 +1,64 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Access token expiration",
+      "value": "Expiring access tokens",
+      "note": "The choice between expiring and non-expiring access tokens is set at app creation time and cannot be changed later."
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Handling OAuth responses over HTTPS (or localhost for dev)."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "http://localhost:{{PORT}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "boards:read",
+      "purpose": "Read Miro boards and items on behalf of users",
+      "justification": "This scope allows the application to read Miro boards and item contents on behalf of the user. It is required to fetch board context and display board data within the integration.",
+      "in_guide": true
+    },
+    {
+      "scope": "boards:write",
+      "purpose": "Modify Miro boards and items on behalf of users",
+      "justification": "This scope enables the application to modify board items and update board content directly on behalf of the user. It is necessary for synchronizing edits and creating new items on the board.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "MIRO_CLIENT_ID",
+      "note": "Retrieved from App Credentials"
+    },
+    {
+      "name": "MIRO_CLIENT_SECRET",
+      "note": "Retrieved from App Credentials"
+    },
+    {
+      "name": "MIRO_REDIRECT_URI",
+      "note": "Configured redirect URI"
+    }
+  ],
+  "caveats": [
+    "Core board read/write access (boards:read, boards:write) being self-serve without Miro approval is marked [uncertain]; verify whether external authorization requires review.",
+    "Direct sharing of the app install link with zero wait time or manual approval is marked [uncertain].",
+    "The requirement that redirect URIs must handle responses over HTTPS (or localhost for dev) is marked [uncertain].",
+    "Enterprise Miro workspace policies may restrict unlisted apps until Marketplace review is completed, which is marked [uncertain]."
+  ],
+  "slug": "miro",
+  "generated_at": "2026-12-05T19:20:16.581Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:22:05.265Z"
+}

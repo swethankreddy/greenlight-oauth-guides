@@ -1,0 +1,362 @@
+{
+  "app_name": "monday.com",
+  "company": "monday.com Ltd.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve, review only for listing",
+  "one_liner": "Full self-serve OAuth 2.1 integration with PKCE to read and update board data, with formal security review required only for listing in the public App Marketplace.",
+  "tiers": [
+    {
+      "text": "Self-serve OAuth 2.1 API access for external agents reading and writing user boards, updates, and workspace resources without formal app review.",
+      "ev": [
+        "S1",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": true,
+      "use_case": "Read and act on workspace data (boards, items, updates)",
+      "scopes": "boards:read, boards:write, workspaces:read, workspaces:write, updates:read, updates:write, me:read, users:read",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public Marketplace Listing requiring seven-category review, security evaluation with Burp scans, domain ownership checks, and token encryption disclosures.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Public Marketplace Distribution",
+      "scopes": "All requested production scopes",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and act on workspace data (boards, items, updates)",
+  "hands_on_min": 20,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "No approval or waiting period is required to generate OAuth 2.1 credentials and authorize external accounts; review is only required if listing publicly in the App Marketplace.",
+    "ev": [
+      "S1",
+      "S6",
+      "S8"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to monday.com, open the Developer Center via your avatar or developer URL, and click Create App.",
+  "steps": [
+    {
+      "text": "Log in to your monday.com account, navigate to the Developer Center, and click Create app to generate your app entry.",
+      "ev": [
+        "S1",
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Create Developer App",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Retrieve your client_id and client_secret from the app settings to configure your backend authorization client.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Copy App Credentials",
+      "owner": "agent",
+      "minutes": 2
+    },
+    {
+      "text": "Open OAuth & Permissions in the Developer Center, select required scopes (such as boards:read and boards:write), and register your HTTPS redirect URI.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Configure Scopes and Redirect URLs",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Promote the app draft version to live in the developer console to activate authorization capabilities.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": true,
+      "title": "Promote Version to Live",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Implement OAuth 2.1 authorization with PKCE (code_challenge and code_verifier) directing users to https://auth.monday.com/oauth2/authorize or their specific account subdomain.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth 2.1 Flow with PKCE",
+      "owner": "agent",
+      "minutes": 20
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Registered monday.com account with access to the Developer Center.",
+      "ev": [
+        "S4",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Secure HTTPS redirect URIs (plain HTTP is restricted to localhost during development).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "PKCE support (code_challenge and code_challenge_method) required for all new OAuth 2.1 applications.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If submitting for marketplace review: verified domain hosting monday-app-association.json, matching support email, TLS 1.2+, HSTS, Burp scan clearance, and documented 10-day data deletion compliance.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "All new apps use OAuth 2.1 by default with short-lived access tokens and refresh tokens; starting with API version 2027-04, the API accepts only OAuth 2.1 tokens.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Adding new scopes later requires creating a new app version, and existing users must re-authorize the new permissions.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Users belonging to multiple accounts need account routing; apps must either build authorization on the account subdomain or pass the subdomain query parameter.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Apps built primarily using no-code platforms or AI-generated 'vibe code' are ineligible for marketplace approval.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Format OAuth 2.1 authorization URLs with required PKCE parameters and account slug parameters",
+    "Generate code_verifier and code_challenge values",
+    "Draft configuration payloads for scopes like boards:read, boards:write, and workspaces:read",
+    "Manage token exchange and refresh flows"
+  ],
+  "you_must": [
+    "Log in to the monday.com account and create the app in the Developer Center",
+    "Accept developer agreements and terms of service",
+    "Configure redirect URLs and promote app versions to live in the Developer Center UI"
+  ],
+  "blockers": [
+    {
+      "text": "Using HTTP redirect URIs outside of localhost causes authorization failures under OAuth 2.1 rules.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Use an HTTPS URL with a valid certificate for all remote development and production redirect endpoints."
+    },
+    {
+      "text": "Failing to implement PKCE prevents token issuance on new apps enforced under OAuth 2.1.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "fix": "Generate a cryptographic code_verifier and code_challenge (S256) and pass code_challenge and code_challenge_method in the authorize request."
+    }
+  ],
+  "open_questions": [
+    "Does monday.com enforce an undocumented cap on the number of external tenants/users that can authorize an unlisted, unreviewed OAuth 2.1 app?",
+    "Does the 'Promote to live' requirement apply strictly to embedded features and apps framework versions, or is it mandatory before initiating standalone external OAuth 2.1 exchanges?"
+  ],
+  "slug": "monday",
+  "input": "monday.com",
+  "generated_at": "2026-12-05T18:21:44.530Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.monday.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.monday.com/apps/docs/oauth",
+      "title": "OAuth and Permissions",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5073,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.monday.com/apps/docs/app-review-checklist",
+      "title": "App review checklist",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1873,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.monday.com/apps/docs/privacy-and-security",
+      "title": "Privacy and security",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5275,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.monday.com/",
+      "title": "monday.com Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4529,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.monday.com/apps/docs/create-an-app",
+      "title": "Create an app",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3404,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.monday.com/apps/docs/submit-your-app",
+      "title": "Submit your app to the marketplace",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4095,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://composio.dev/auth/monday",
+      "title": "How to connect Monday to Composio with your own OAuth app | Composio",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4652,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://nango.dev/docs/api-integrations/monday/how-to-register-your-own-monday-oauth-app",
+      "title": "How to register your own Monday OAuth app - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://support.monday.com/hc/en-us/articles/360007913040-How-to-copy-boards-and-dashboards-between-accounts",
+      "title": "How to copy boards and dashboards between accounts – Support",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8753,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.qrcodechimp.com/monday-com-and-qrcodechimp-integration/",
+      "title": "Monday.com and QRCodeChimp Integration: Set Up Leads with Zapier",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.monday.com/apps/docs/migrating-to-oauth-21",
+      "title": "https://developer.monday.com/apps/docs/migrating-to-oauth-21",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developer.monday.com/apps/reference/authentication",
+      "title": "https://developer.monday.com/apps/reference/authentication",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developer.monday.com/apps/docs/submit-your-app-to-the-marketplace",
+      "title": "https://developer.monday.com/apps/docs/submit-your-app-to-the-marketplace",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:21:28.347Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.monday.com",
+      "final_url": "https://developer.monday.com/",
+      "title": "monday.com Developer Documentation",
+      "login_wall": false,
+      "observation": "Opened https://developer.monday.com/ → landed on https://developer.monday.com/ (“monday.com Developer Documentation”). No sign-in wall; page content was readable. Headings: Build on monday, the AI work platform | Turn agents into teammates | Connect agents to the platform | Bring any agent in | Chat, assign, and @mention | Use them anywhere you work. Buttons/links: monday.com Developer Documentation | SearchCTRL-K | ▶\nRun | Coverage | Security | Versioning | × | ×.",
+      "shot": "monday-mxaqntfn-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:21:13.519Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 2,
+    "notes": [
+      "Downgraded: “No approval or waiting period is required to generate OAuth 2.1 credentials and authorize …”: None of the cited sources explicitly state that no approval or waiting period is required to generate OAuth 2.1 credentials and authorize external accounts without marketplace review.",
+      "Downgraded: “Self-serve OAuth 2.1 API access for external agents reading and writing user boards, updat…”: None of the cited sources mention external agents obtaining self-serve OAuth 2.1 access without formal app review."
+    ]
+  }
+}

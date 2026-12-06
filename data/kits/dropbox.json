@@ -1,0 +1,138 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Cannot contain 'Dropbox', 'DBX', 'DB', or 'DfB', and cannot begin with 'drop'. Cannot be changed after production approval without contacting developer support."
+    },
+    {
+      "field": "Access type",
+      "value": "Scoped access",
+      "note": ""
+    },
+    {
+      "field": "Content access level",
+      "value": "App folder",
+      "note": "Cannot switch between App folder and Full Dropbox later without deleting and recreating the app. Full Dropbox requires justification over App folder."
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    },
+    {
+      "field": "Publisher name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Configured on the Branding tab."
+    },
+    {
+      "field": "Description",
+      "value": "{{YOUR_APP_NAME}} enables AI agent automation for reading and modifying files.",
+      "note": "Configured on the Branding tab."
+    },
+    {
+      "field": "Website URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Configured on the Branding tab."
+    },
+    {
+      "field": "Privacy policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Configured on the Branding tab."
+    },
+    {
+      "field": "App icon (64x64)",
+      "value": "{{LOGO_URL}}",
+      "note": "Must provide a 64x64 icon that does not mimic Dropbox's logo."
+    },
+    {
+      "field": "App icon (256x256)",
+      "value": "{{LOGO_URL}}",
+      "note": "Must provide a 256x256 icon that does not mimic Dropbox's logo."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "account_info.read",
+      "purpose": "Read basic user account information for authentication",
+      "justification": "Used to identify the connected Dropbox user account and authenticate requests within the application. This ensures actions are performed on behalf of the correct verified user. No administrative account settings are read or modified.",
+      "in_guide": true
+    },
+    {
+      "scope": "files.metadata.read",
+      "purpose": "Read file and folder metadata",
+      "justification": "Allows the AI agent to list and inspect file and directory metadata to identify files requiring processing. It only inspects properties such as names, sizes, and modification timestamps. It does not download file contents.",
+      "in_guide": true
+    },
+    {
+      "scope": "files.metadata.write",
+      "purpose": "Update file and folder metadata",
+      "justification": "Enables the agent to update folder organization, file naming, and metadata tags during file management operations. It ensures file changes made by the AI agent are properly reflected in the user's workspace. It modifies only user-authorized file attributes.",
+      "in_guide": true
+    },
+    {
+      "scope": "files.content.read",
+      "purpose": "Read file contents for AI analysis",
+      "justification": "Required for the AI agent to read the contents of user-selected files to process, analyze, and extract relevant information. The agent accesses only the specific files necessary to execute the user's requested workflows. Content is processed solely to fulfill user commands.",
+      "in_guide": true
+    },
+    {
+      "scope": "files.content.write",
+      "purpose": "Write and update file contents",
+      "justification": "Enables the AI agent to save modified files, generate new documents, and write updates back to the user's connected storage. Content writes only occur in direct response to user instructions. No unrequested file modifications or deletions are performed.",
+      "in_guide": true
+    },
+    {
+      "scope": "sharing.read",
+      "purpose": "Inspect file and folder sharing status",
+      "justification": "Allows the agent to view shared folder and file metadata to handle collaborative spaces and permissions correctly. This prevents file processing errors across shared directories. No sharing configuration changes are made with this scope.",
+      "in_guide": true
+    },
+    {
+      "scope": "sharing.write",
+      "purpose": "Manage sharing settings and create shared links",
+      "justification": "Required when the agent is directed to create shared links or adjust collaboration settings for processed files. It applies sharing changes exclusively based on explicit user direction. It does not alter permissions on unrelated files.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How does your app use API scopes?",
+      "draft": "Our application utilizes account_info.read to verify and display the connected account profile. It uses files.metadata.read/write and files.content.read/write so the AI agent can inspect, read, and write user-authorized files to fulfill requested file management and automation tasks. The sharing.read and sharing.write scopes are used exclusively to check shared states and generate links when requested by the user."
+    },
+    {
+      "question": "Why does your application require production status or early review?",
+      "draft": "We request production status to support our production users beyond the initial 50-user development limit. If currently below 50 linked users, we request early review to prevent service interruption and avoid the automatic linking freeze that occurs at 50 users."
+    },
+    {
+      "question": "Why is Full Dropbox access required instead of an App folder (if applicable)?",
+      "draft": "If Full Dropbox is requested, it is because our AI agent requires reading and modifying pre-existing files across multiple directories selected by the user rather than operating exclusively in an isolated sandbox folder. If our functionality only requires a dedicated folder, we select and restrict our app to App folder access."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Public privacy policy URL configured on the Branding tab of the Developer Console",
+    "Clear disclosure of publisher name, app description, and website URL"
+  ],
+  "env": [
+    {
+      "name": "DROPBOX_APP_KEY",
+      "note": "Retrieved from the Settings tab in the Developer Console"
+    },
+    {
+      "name": "DROPBOX_APP_SECRET",
+      "note": "Retrieved from the Settings tab in the Developer Console"
+    }
+  ],
+  "caveats": [
+    "The 2-week freeze window and review turnaround taking several business days to 2 weeks rest on an uncertain statement in the guide; monitor user counts closely before approaching 50 users.",
+    "The guide notes uncertainty around whether production review occurs strictly after linking 50 users or via early review exceptions; submit an early review request if you cannot risk the 2-week freeze trap."
+  ],
+  "slug": "dropbox",
+  "generated_at": "2026-12-05T19:19:58.529Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:37:22.040Z"
+}

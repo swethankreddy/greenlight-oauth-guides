@@ -1,0 +1,70 @@
+{
+  "portal_fields": [
+    {
+      "field": "Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Callback URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Setting a Callback URL that does not match the URL prefix used during authorization will cause failures."
+    },
+    {
+      "field": "This is a private consumer",
+      "value": "Unselected",
+      "note": "Ensure this is unselected for multi-tenant external user authorization."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "account (read/email)",
+      "purpose": "Identify the user and retrieve their email address for account connection.",
+      "justification": "Allows the integration to authenticate users and associate their Bitbucket account with their application profile. Required to verify user identity and display account information.",
+      "in_guide": true
+    },
+    {
+      "scope": "repository (read/write)",
+      "purpose": "Read and modify repository files and automation assets.",
+      "justification": "Enables the agent to inspect source code and commit automated changes directly to repositories. Required for core automated development operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "pullrequest (read/write)",
+      "purpose": "Create, review, and update pull requests.",
+      "justification": "Required for the agent to open automated pull requests, submit comments, and review code proposals. Needed to manage the pull request lifecycle.",
+      "in_guide": true
+    },
+    {
+      "scope": "webhook (read/write)",
+      "purpose": "Register and manage webhooks for repository events.",
+      "justification": "Enables the application to subscribe to repository and pull request triggers in real time. Required to run automated agent workflows on push or pull request updates.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "BITBUCKET_CLIENT_ID",
+      "note": "The generated Key from the OAuth consumer registration."
+    },
+    {
+      "name": "BITBUCKET_CLIENT_SECRET",
+      "note": "The generated Secret from the OAuth consumer registration."
+    }
+  ],
+  "caveats": [
+    "The guide states as uncertain that Bitbucket Cloud does not require an approval or review process for standalone OAuth 2.0 consumers, with credentials activating immediately upon saving.",
+    "The self-serve access level for standard API access scopes (account, repository, pullrequest, webhook) is marked as uncertain in the guide.",
+    "The statement that selecting 'This is a private consumer' prevents external workspaces from authorizing the integration is marked as uncertain."
+  ],
+  "slug": "bitbucket",
+  "generated_at": "2026-12-05T19:19:40.175Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:22:56.786Z"
+}

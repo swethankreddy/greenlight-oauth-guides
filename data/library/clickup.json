@@ -1,0 +1,338 @@
+{
+  "app_name": "ClickUp",
+  "company": "ClickUp",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "ClickUp OAuth 2.0 is entirely self-serve with instant client ID/secret generation and no review gate for external users.",
+  "tiers": [
+    {
+      "text": "Full access to resources permitted by the user's workspace role and authorized workspaces. No granular OAuth scopes are requested; permissions mirror the user's account.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on workspace tasks, lists, custom fields, and resources",
+      "scopes": "No granular scopes parameter required; workspace authorization mirrors user role",
+      "access": "self-serve"
+    },
+    {
+      "text": "Listing in ClickUp partner directory or formal partnership programs requires an application and manual review.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Directory listing and Solution Partner status",
+      "scopes": "N/A (Business partnership)",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Read and act on workspace tasks, lists, custom fields, and resources",
+  "hands_on_min": 10,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Creating an OAuth app provides a client_id and client_secret immediately without any mandatory verification or review process before serving users.",
+    "ev": [
+      "S1",
+      "S2"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to ClickUp as a Workspace owner or admin, navigate to Settings > ClickUp API (or Apps), and create a new OAuth app.",
+  "steps": [
+    {
+      "text": "Log in to your ClickUp Workspace where you hold Owner or Admin permissions.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Log in to ClickUp",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Navigate to Workspace Avatar > Settings > ClickUp API (or Apps) to access OAuth settings.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Navigate to API settings",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Click Create new app (or Create under OAuth apps), enter the App Name and Redirect URL(s), and submit.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Create OAuth App",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy the generated client_id and client_secret into your AI agent's environment configuration.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Store credentials",
+      "owner": "agent",
+      "minutes": 2
+    },
+    {
+      "text": "Direct users to https://app.clickup.com/api?client_id={client_id}&redirect_uri={redirect_uri} to authorize their workspace.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Initiate authorization flow",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Exchange authorization code for an access token via POST https://api.clickup.com/api/v2/oauth/token.",
+      "ev": [
+        "S1",
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Exchange code for token",
+      "owner": "agent",
+      "minutes": 5
+    }
+  ],
+  "requirements": [
+    {
+      "text": "You must be a Workspace Owner or Admin to register OAuth apps.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid Redirect URL must be specified during app creation (production requires HTTPS).",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Access tokens currently do not expire, though official documentation warns this is subject to change.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Authorization header conventions may vary: official docs state 'Authorization: {personal_token}' or 'Authorization: Bearer {access_token}', while third parties note raw token usage in some endpoints.",
+      "ev": [
+        "S1",
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "In the API paths and parameters, 'team_id' refers to the Workspace ID, not an internal user sub-group.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Rate limits apply per token (documented at 100 to 900 requests per minute). Responses return 429 when throttled.",
+      "ev": [
+        "S5",
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft configuration for client_id and redirect_uri in your application environment",
+    "Construct the OAuth authorization redirect URL",
+    "Implement the authorization code exchange request at POST https://api.clickup.com/api/v2/oauth/token",
+    "Query authorized workspace details and execute authenticated API calls"
+  ],
+  "you_must": [
+    "Sign in to ClickUp with Owner or Admin credentials to create the app",
+    "Enter the app name and redirect URL in ClickUp settings",
+    "Copy the client secret securely into your agent's secret storage"
+  ],
+  "blockers": [
+    {
+      "text": "Creating an OAuth app fails or option is absent if you are a normal Member or limited member instead of a Workspace Owner or Admin.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Ask a Workspace Owner or Admin to grant admin status or register the app on your behalf."
+    }
+  ],
+  "open_questions": [
+    "Whether ClickUp plans to enforce token expiry or refresh tokens in the near future (docs state non-expiry is subject to change)."
+  ],
+  "slug": "clickup",
+  "input": "ClickUp",
+  "generated_at": "2026-12-05T18:20:50.098Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://app.clickup.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.clickup.com/docs/authentication",
+      "title": "Authentication",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3450,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API",
+      "title": "Create your own app with the ClickUp API – ClickUp Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5477,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://github.com/api-evangelist/clickup",
+      "title": "GitHub - api-evangelist/clickup: clickup — independent third-party profile of a public API surface, by API Evangelist. Work with tasks using the ClickUp API. · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.clickup.com/reference/setcustomfieldvalue",
+      "title": "Set Custom Field Value",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1559,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.stitchflow.com/user-management/clickup/api",
+      "title": "ClickUp User Management API Guide | Stitchflow",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://clickup.com/partners/channel",
+      "title": "ClickUp™ Partners",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1326,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://help.clickup.com/hc/en-us/articles/6311968068759-Become-ClickUp-Verified",
+      "title": "Become ClickUp Verified – ClickUp Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5128,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://apis.apievangelist.com/store/clickup-authorization-api/",
+      "title": "Clickup Authorization Api - API Evangelist APIs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7574,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://peter.solymos.org/clickrup/reference/cu-ratelimit.html",
+      "title": "ClickUp API rate limit — cu-ratelimit • clickrup",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 797,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://app.clickup.com/",
+      "title": "ClickUp",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 396,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://partner-program-directory.partnerfleet.io/partners/clickup-partner-program",
+      "title": "https://partner-program-directory.partnerfleet.io/partners/clickup-partner-program",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://stackoverflow.com/questions/70517207/create-task-in-clickup-using-oauth2-api",
+      "title": "https://stackoverflow.com/questions/70517207/create-task-in-clickup-using-oauth2-api",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:36.330Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://app.clickup.com",
+      "final_url": "https://app.clickup.com/login",
+      "title": "Login",
+      "login_wall": true,
+      "observation": "Opened https://app.clickup.com/ → landed on https://app.clickup.com/login (“Login”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Continue with SSO | Log In.",
+      "shot": "clickup-mxaqmwde-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:20:27.568Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "portal_fields": [
+    {
+      "field": "Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirects",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": ""
+    },
+    {
+      "field": "Terms of Service URL",
+      "value": "{{TERMS_URL}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "bot",
+      "purpose": "Provisions and authorizes the bot user to join servers and interact with users.",
+      "justification": "This scope is required to install the bot user into the server so it can receive events and respond to server members. Without it, the application cannot participate in server activities or deliver conversational AI agent responses.",
+      "in_guide": true
+    },
+    {
+      "scope": "applications.commands",
+      "purpose": "Registers and handles slash commands in servers.",
+      "justification": "This scope enables the bot to publish and process slash commands within servers. It allows users to directly invoke AI agent actions and interact using standardized command interfaces.",
+      "in_guide": true
+    },
+    {
+      "scope": "MESSAGE_CONTENT",
+      "purpose": "Enables reading server message content for processing AI responses.",
+      "justification": "Our AI agent requires message content to interpret user requests, questions, and context in chat channels. This content is used solely to generate contextual conversational responses within the server.",
+      "in_guide": true
+    },
+    {
+      "scope": "GUILD_MEMBERS",
+      "purpose": "Enables reading server member lists and events.",
+      "justification": "The agent requires access to guild member information to accurately attribute commands, address users, and maintain server context. This data is necessary to provide customized member-level interactions.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Why does your application require the MESSAGE_CONTENT privileged intent?",
+      "draft": "The AI bot requires the MESSAGE_CONTENT intent to read and analyze messages sent by users in server channels where it is invoked. This access is necessary to extract user input and context to generate relevant responses. Message content is processed in real time and is not used for unsolicited messaging."
+    },
+    {
+      "question": "Why does your application require the GUILD_MEMBERS privileged intent?",
+      "draft": "The application requires the GUILD_MEMBERS intent to verify member context and identities within the server. This allows the AI agent to accurately resolve member mentions, assign role-based interaction logic, and tailor responses based on server membership."
+    },
+    {
+      "question": "How does your application comply with user consent and data policies?",
+      "draft": "The application complies with the Discord Developer Policy by maintaining transparent consent for all interactions and avoiding unsolicited direct messages. The team owner undergoes Stripe identity verification, and users interact directly through public server commands."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Provide published Privacy Policy and Terms of Service URLs in Developer Portal application settings",
+    "Disclose data practices and detailed justification for privileged gateway intents (MESSAGE_CONTENT, GUILD_MEMBERS)",
+    "Ensure transparent consent for account changes and avoid unsolicited DMs in compliance with Discord Developer Policy"
+  ],
+  "env": [
+    {
+      "name": "DISCORD_CLIENT_ID",
+      "note": "OAuth2 Client ID from the developer portal"
+    },
+    {
+      "name": "DISCORD_CLIENT_SECRET",
+      "note": "OAuth2 Client Secret from the developer portal"
+    },
+    {
+      "name": "DISCORD_BOT_TOKEN",
+      "note": "Bot user token from the Bot tab"
+    }
+  ],
+  "caveats": [
+    "Published Privacy Policy and Terms of Service URLs in the portal settings are marked uncertain in the guide.",
+    "Review turnaround times (typically 5 business days extending to several weeks) are based on uncertain community documentation.",
+    "The guide notes uncertainty on whether unapproved privileged intents trigger Gateway close code 4014, and whether user OAuth tokens are strictly prohibited from reading channel/DM messages."
+  ],
+  "slug": "discord",
+  "generated_at": "2026-12-05T19:19:50.074Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:36:12.216Z"
+}

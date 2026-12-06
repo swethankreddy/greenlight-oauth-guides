@@ -1,0 +1,69 @@
+{
+  "portal_fields": [
+    {
+      "field": "Supported account types",
+      "value": "Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)",
+      "note": "Set to multitenant and personal accounts."
+    },
+    {
+      "field": "Redirect URI",
+      "value": "{{REDIRECT_URI}}",
+      "note": ""
+    },
+    {
+      "field": "Publisher domain",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "Must be a verified domain associated with your Entra tenant, cannot be *.onmicrosoft.com, and must match the domain used in the Partner Center account."
+    },
+    {
+      "field": "MPN ID / Partner One ID",
+      "value": "{{PARTNER_ONE_ID}}",
+      "note": "Requires a verified Microsoft AI Cloud Partner Program (CPP) Partner global account (PGA) Partner One ID."
+    }
+  ],
+  "redirect_uris": [
+    "{{REDIRECT_URI}}"
+  ],
+  "scopes": [
+    {
+      "scope": "Files.ReadWrite",
+      "purpose": "Read and write user OneDrive files on their behalf",
+      "justification": "This permission is necessary for the agent to access and modify the specific OneDrive files authorized by the user. It allows reading existing content and writing back updates as requested by the user. It operates strictly within the delegated context of the signed-in user.",
+      "in_guide": true
+    },
+    {
+      "scope": "offline_access",
+      "purpose": "Maintain persistent access to user files without requiring repeated logins",
+      "justification": "This permission allows the agent to refresh access tokens and maintain connectivity to the user's OneDrive files. It ensures authorized background operations can proceed without prompting the user to sign in repeatedly. Access can be revoked by the user at any time.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Agreement to the Microsoft Identity Platform for Developers Terms of Use"
+  ],
+  "env": [
+    {
+      "name": "ONEDRIVE_CLIENT_ID",
+      "note": "Application (client) ID from the Entra admin center app registration"
+    },
+    {
+      "name": "ONEDRIVE_CLIENT_SECRET",
+      "note": "Client secret generated under Certificates & secrets"
+    },
+    {
+      "name": "ONEDRIVE_REDIRECT_URI",
+      "note": "Configured OAuth redirect URI"
+    }
+  ],
+  "caveats": [
+    "The headline tier lists Files.Read, Files.ReadWrite, Files.Read.All, Files.ReadWrite.All, and offline_access; broader scopes (Files.Read.All, Files.ReadWrite.All) were omitted to enforce the minimum necessary permissions for reading and writing user files.",
+    "Publisher verification wait times (several business days) and Partner Center business verification steps are marked [uncertain] in the guide; double-check current Microsoft AI Cloud Partner Program timelines.",
+    "While the headline tier is self-serve and does not mandate a formal Microsoft app review submission, unverified publishers are blocked by default from enterprise tenant user consent, requiring publisher verification via Partner Center."
+  ],
+  "slug": "onedrive",
+  "generated_at": "2026-12-05T19:20:19.687Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:17:45.263Z"
+}

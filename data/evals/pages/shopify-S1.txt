@@ -1,0 +1,125 @@
+---
+title: About app authentication
+description: >-
+  How Shopify apps authenticate to call the GraphQL Admin API on behalf of
+  merchants, the tokens involved, and how to get set up.
+source_url:
+  html: 'https://shopify.dev/docs/apps/build/authentication-authorization'
+  md: 'https://shopify.dev/docs/apps/build/authentication-authorization.md'
+---
+
+# About app authentication
+
+Shopify apps call the [GraphQL Admin API](https://shopify.dev/docs/api/admin-graphql) to read and write store data on behalf of merchants. Before your app can make those calls, it needs to authenticate: prove which app is calling, which merchant approved it, and what the app is allowed to do.
+
+This section covers how that authentication works for apps calling the GraphQL Admin API, and points you to the setup path for the kind of app you're building. Other Shopify APIs issue their own token types and use their own headers, so if you're authenticating requests to the Storefront API or the Customer Account API, see [Shopify API authentication](https://shopify.dev/docs/api/usage/authentication) instead. You don't implement OAuth by hand for most apps. [Shopify CLI](https://shopify.dev/docs/apps/build/cli-for-apps) and the [Shopify app templates](https://shopify.dev/docs/api/libraries-and-templates#app-templates) handle the token flow for you.
+
+***
+
+## What you can do
+
+* Call the GraphQL Admin API as an installed app, limited to the access scopes a merchant approved.
+* Call the GraphQL Admin API directly from your app's frontend with [Direct API access](https://shopify.dev/docs/api/app-home#direct-api-access), where App Bridge authenticates each request.
+* Run background jobs and scheduled tasks, and subscribe to webhooks, using an offline access token that persists across sessions.
+* Attribute actions to a specific staff member and enforce per-user permissions using online access tokens.
+* Give a subsystem limited, scoped access to Shopify APIs without sharing your app's full credentials, using [delegate access tokens](https://shopify.dev/docs/apps/build/authentication-authorization/delegate-api-access).
+
+***
+
+## How it works
+
+For any app with a backend of its own, authentication follows the same three steps:
+
+1. Your app gets an [access token](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens) for the store it's calling.
+2. Your app sends the token in the `X-Shopify-Access-Token` header on every GraphQL Admin API request.
+3. Shopify returns the data the token's [access scopes](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes) allow, or an error if the request doesn't meet an [access requirement](#access-requirements).
+
+What differs is how your app gets that token:
+
+* Most apps get one after a merchant installs the app and approves its scopes.
+* After installation and scope approval, an app can request tokens for later server-side work with client credentials (including a [signed client assertion](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#authenticate-with-a-client-assertion)) without another merchant session or approval step. This works for stores in your organization, and for any store that has installed an app with public distribution that uses a client assertion.
+
+Extension-only apps have no backend and never hold a token. Shopify authenticates their requests through [Direct API access](https://shopify.dev/docs/api/app-home#direct-api-access).
+
+[Choosing an approach](#choosing-an-approach) maps each option to its setup guide.
+
+***
+
+## Access requirements
+
+Every GraphQL Admin API request is checked against a few different requirements. Most apps only need the first two:
+
+* **A valid access token**: Your app holds a token for the store it's calling and sends it in the `X-Shopify-Access-Token` header.
+* **The access scope the field requires**: Each field and mutation names the scope that grants it, and your app's token carries the scopes the merchant approved. Refer to [access scopes](https://shopify.dev/docs/api/usage/access-scopes).
+* **For a small number of scopes, Shopify's approval**: Shopify grants some access scopes to individual apps rather than to every app that declares them. [Access scopes](https://shopify.dev/docs/api/usage/access-scopes#requesting-specific-permissions) lists which ones and how to request each.
+* **An online access token's staff permissions**: Apps get [offline access tokens](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#offline-access-tokens) by default, but if your app requests an [online access token](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#online-access-tokens) instead, it's narrowed to what the staff member who authorized it can do, so a request can be refused even when your app holds the scope.
+* **Approval to use protected customer data**: Fields that return a customer's personal data need a separate approval if your app is public. A custom app has that access automatically, though an admin-created custom app's access to name, address, phone, and email fields varies by plan. Refer to [protected customer data](https://shopify.dev/docs/apps/launch/protected-customer-data).
+
+***
+
+## Key terminology
+
+These terms come up across Shopify's authentication flows and throughout the rest of this section.
+
+### Authentication and authorization
+
+Authentication proves which identity is making a request. Authorization determines what that identity is allowed to do. On each API request, the access token does both: it identifies your app, and its [access scopes](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes) determine what it can access.
+
+Some flows authenticate a user first. For example, embedded apps validate an [ID token](https://shopify.dev/docs/apps/build/authentication-authorization/id-tokens), then exchange it for an access token.
+
+### Access token
+
+The credential your code sends on each GraphQL Admin API request, in the `X-Shopify-Access-Token` header. **Online** or **offline** describes a token's lifetime: online tokens last as long as a staff member's session, while offline tokens persist across sessions. See [access tokens](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens).
+
+### ID token
+
+A short-lived JWT that proves a request comes from an authenticated Shopify user. [App Bridge](https://shopify.dev/docs/api/app-home) issues one to the frontend of an app running inside the Shopify admin, and your app usually exchanges it for an access token rather than sending it to an API. App Bridge 2.0 and older documentation call the same credential a session token. See [ID tokens](https://shopify.dev/docs/apps/build/authentication-authorization/id-tokens), or [Set up session tokens with App Bridge 2.0](https://shopify.dev/docs/apps/build/authentication-authorization/legacy/app-bridge-2-setup) if that's the version your app uses.
+
+### Grant
+
+The OAuth flow your app uses to get an access token. Shopify supports three, and which one applies depends on where your app runs and whose stores it acts on:
+
+* **[Token exchange](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#token-exchange-grant)**, for apps that run inside the Shopify admin. Your app exchanges an ID token for an access token without redirecting the merchant.
+* **[Authorization code grant](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#authorization-code-grant)**, for apps that run outside the Shopify admin. The merchant is redirected to Shopify to approve access, then back to your app with a code that your app exchanges for an access token.
+* **[Client credentials grant](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#client-credentials-grant)**, for server-side work without a merchant session. Apps can authenticate with a client secret for stores in their organization, or with a client assertion signed with their private key. Public-distribution apps using a client assertion can request tokens for any store that has installed them.
+
+[Choosing an approach](#choosing-an-approach) maps each grant to its setup guide.
+
+### Shopify managed installation
+
+The installation method where Shopify installs your app and updates its access scopes without calling your app. You declare the scopes your app needs in its `shopify.app.toml` configuration file and push it to Shopify, which then handles the merchant's approval. Apps built with Shopify CLI use managed installation by default, which is why they don't implement the authorization code grant.
+
+### Client ID and client secret
+
+The credentials that identify your app, issued when you create it. The client ID is public. The client secret isn't: it proves a request comes from your app, so keep it server-side and never ship it in client code. Don't confuse them with the client credentials grant, which is one of the flows that uses them. See [manage your app credentials](https://shopify.dev/docs/apps/build/authentication-authorization/manage-credentials).
+
+### Access scopes
+
+A named unit of access that a merchant grants your app, such as `read_products` or `write_orders`. The scopes on an access token determine what that token can read and write. Any scope that writes a resource also grants read access to it, so request the write scope only when your app needs both. Scopes are one of several [access requirements](#access-requirements) a request has to meet. See [manage access scopes](https://shopify.dev/docs/apps/build/authentication-authorization/manage-access-scopes).
+
+***
+
+## Choosing an approach
+
+Most apps are embedded, meaning they run inside the Shopify admin, and building one with Shopify CLI is the recommended path. Apps that aren't embedded might run outside the Shopify admin, or act only on stores in your own organization.
+
+How your app gets an [access token](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens) depends on where it runs and whose stores it acts on, and an app with no backend of its own doesn't get one at all:
+
+| If your app | How it authenticates | Set it up |
+| - | - | - |
+| Runs in the Shopify admin and is built with Shopify CLI | [Token exchange](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#token-exchange-grant) | [Authentication for apps built with Shopify CLI](https://shopify.dev/docs/apps/build/authentication-authorization/cli-app-authentication) |
+| Runs in the Shopify admin but doesn't use a Shopify app template | [Token exchange](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#token-exchange-grant) | [Authenticate an embedded app without a template](https://shopify.dev/docs/apps/build/authentication-authorization/implement-token-exchange) |
+| Runs outside the Shopify admin | [Authorization code grant](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#authorization-code-grant) | [Authenticate a standalone or API-only app](https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps) |
+| Is a server-side integration that acts on your own stores | [Client credentials grant](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#client-credentials-grant) | [Authenticate an app for stores in your organization](https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant) |
+| Needs to act on stores that have installed it, without a merchant session, such as for background jobs | [Client credentials grant with a client assertion](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens#authenticate-with-a-client-assertion) | [Get application-only access tokens for installed stores](https://shopify.dev/docs/apps/build/authentication-authorization/application-only-access-tokens) |
+| Is extension-only, with no backend of its own | [Direct API access](https://shopify.dev/docs/api/app-home#direct-api-access), so there's no token to get | [Build an extension-only app](https://shopify.dev/docs/apps/build/app-extensions/build-extension-only-app) |
+
+The client credentials grant works only for stores in your organization, unless your app has public distribution and authenticates with a client assertion. Every other option works on any merchant's stores, including your clients'. For information about getting your app onto stores outside your own organization, see [About app distribution](https://shopify.dev/docs/apps/launch/distribution).
+
+Whichever token route you use, your app sends the token it ends up with in the same header, and the GraphQL Admin API calls it makes with that token are the same.
+
+If you're building without a template, Shopify's [official libraries](https://shopify.dev/docs/api/libraries-and-templates#official-api-libraries) can handle token exchange, request verification, and GraphQL Admin API calls for you.
+
+**Info:** The table above doesn't cover apps created directly in the Shopify admin. Shopify generates an access token for these apps when the merchant installs them. You can no longer create these apps, but if you maintain one, see [Maintain admin-created custom apps](https://shopify.dev/docs/apps/build/authentication-authorization/legacy/admin-custom-apps).
+
+***

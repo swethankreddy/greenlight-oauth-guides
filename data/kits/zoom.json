@@ -1,0 +1,100 @@
+{
+  "portal_fields": [
+    {
+      "field": "App Type",
+      "value": "General app",
+      "note": ""
+    },
+    {
+      "field": "App Management",
+      "value": "User-managed",
+      "note": "Choose User-managed or Admin-managed based on whether individual users or workspace admins will install your agent."
+    },
+    {
+      "field": "OAuth redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Requires domain verification via DNS TXT record, HTML file upload, or meta tag."
+    },
+    {
+      "field": "OAuth allow lists",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be live, accessible, and domain ownership verified."
+    },
+    {
+      "field": "Terms of Use URL",
+      "value": "{{TERMS_URL}}",
+      "note": "Must be live, accessible, and domain ownership verified."
+    },
+    {
+      "field": "Test Account Credentials",
+      "value": "Username: {{TEST_ACCOUNT_USERNAME}}, Password: {{TEST_ACCOUNT_PASSWORD}}",
+      "note": "Must be working test account credentials populated with placeholder data."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "user:read:user",
+      "purpose": "Reads the authenticated user's profile details to identify and authenticate their Zoom account within the AI agent.",
+      "justification": "Our AI agent requires read-only access to basic user profile data to associate the connected Zoom account with the appropriate user profile in our system. This minimal scope is used solely to verify account identity during integration setup and does not modify any user settings.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Scope Justification",
+      "draft": "We request user:read:user strictly to read basic profile information to link external Zoom accounts to our application. Minimal privileges are maintained by limiting access exclusively to read-only user identification data required to power the AI agent."
+    },
+    {
+      "question": "Technical Design and Security Evidence",
+      "draft": "Our application architecture secures OAuth tokens and Zoom data through strict controls, including secure token storage, refresh token cycling, and defenses aligned with OWASP security practices. Data handling protocols ensure strict retention and isolation rules are enforced across all services."
+    },
+    {
+      "question": "Reviewer Access and Test Account Instructions",
+      "draft": "Please use the provided functional test account credentials (populated with placeholder data) to log in and authorize the application through the standard OAuth flow to verify end-to-end integration."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Must be live, accessible, and hosted on a verified domain",
+    "Must cover data handling, security controls, and retention practices matching the Technical Design Evidence"
+  ],
+  "env": [
+    {
+      "name": "ZOOM_CLIENT_ID",
+      "note": "Use production client ID for submission"
+    },
+    {
+      "name": "ZOOM_CLIENT_SECRET",
+      "note": "Production client secret"
+    },
+    {
+      "name": "ZOOM_DEV_CLIENT_ID",
+      "note": "Development client ID for internal testing"
+    },
+    {
+      "name": "ZOOM_DEV_CLIENT_SECRET",
+      "note": "Development client secret for internal testing"
+    },
+    {
+      "name": "ZOOM_REDIRECT_URI",
+      "note": "Must match registered OAuth redirect URL"
+    }
+  ],
+  "caveats": [
+    "The guide states that review turnaround begins around 3 to 4 business days per iteration [uncertain], but multiple review cycles are common.",
+    "The guide mentions 'meeting/recording scopes' and broad 'General API scopes (e.g., user:read, meeting scopes)' generally, but lists 'user:read:user' explicitly for the external production tier; broader meeting and recording scopes were omitted to prevent scope rejections due to unjustified privileges.",
+    "No demo video script is included because the guide does not explicitly state that a demo video is required for Marketplace review."
+  ],
+  "slug": "zoom",
+  "generated_at": "2026-12-05T19:46:39.548Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:46:02.618Z"
+}

@@ -1,0 +1,372 @@
+{
+  "app_name": "Jira",
+  "company": "Atlassian",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Atlassian OAuth 2.0 (3LO) apps are self-serve and instantly distributable to external users by toggling Sharing in the developer console without review.",
+  "tiers": [
+    {
+      "text": "Full Jira issue management, user profile access, and offline refresh token capabilities via OAuth 2.0 (3LO) can be activated instantly without review.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Read and write Jira issues, users, and projects",
+      "scopes": "read:jira-work, write:jira-work, read:jira-user, manage:jira-project, offline_access",
+      "access": "self-serve"
+    },
+    {
+      "text": "Listing the app publicly on the Atlassian Marketplace requires an official app review and security check.",
+      "ev": [
+        "S3",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Public listing on Atlassian Marketplace",
+      "scopes": "Any Jira scopes",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and write Jira issues, users, and projects",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "No review is required to distribute an OAuth 2.0 (3LO) app to external users; enabling Sharing in the console takes effect immediately.",
+    "ev": [
+      "S5",
+      "S8"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to https://developer.atlassian.com/console/myapps/ and click Create > OAuth 2.0 integration.",
+  "steps": [
+    {
+      "text": "Sign in to the Atlassian Developer Console using your Atlassian account.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Log in to Developer Console",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Select Create > OAuth 2.0 integration, enter an app name, agree to developer terms, and pick your grant type.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Create OAuth 2.0 Integration",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Navigate to Authorization, select Configure next to OAuth 2.0 (3LO), and enter your app's callback URL.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Configure Redirect Callback URL",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Go to Permissions, add the Jira platform REST API, and select the required classic scopes (such as read:jira-work, write:jira-work, and offline_access).",
+      "ev": [
+        "S1",
+        "S2",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Add Jira API Permissions & Scopes",
+      "owner": "agent",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to Distribution, set controls to Sharing, provide a Privacy Policy URL and vendor name, and save to allow external users to authenticate.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Enable Distribution (Sharing)",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Retrieve your Client ID and Client Secret from Settings and implement the OAuth 2.0 authorization code flow.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Copy Credentials and Implement Flow",
+      "owner": "agent",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid Privacy Policy URL is required when enabling distribution/sharing in the developer console.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid callback redirect URI matching the redirect_uri parameter used in authorization calls.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An active Atlassian developer account.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Apps must not collect API tokens or instruct users to create individual 3LO apps; developers must build a single, distributable 3LO app.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "User permissions control API execution: requested scopes do not override the Jira permissions of the authenticating user.",
+      "ev": [
+        "S2",
+        "S5",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "By default, apps are in developer mode and only work for the app creator until distribution sharing is turned on.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Atlassian recommends staying under 50 scopes per application and utilizing classic scopes wherever possible.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Offline token refresh requires requesting the offline_access scope during authorization.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Construct the OAuth 2.0 authorization URL with all required query parameters (client_id, scope, redirect_uri, state, response_type, prompt).",
+    "Exchange the authorization code for an access token and refresh token via POST request.",
+    "Formulate Jira REST API calls matching the granted classic scopes."
+  ],
+  "you_must": [
+    "Sign in to the Atlassian developer portal with your Atlassian account credentials.",
+    "Provide a public Privacy Policy URL to enable sharing/distribution.",
+    "Agree to the Atlassian Developer Terms in the console when creating the app."
+  ],
+  "blockers": [
+    {
+      "text": "External users see an error and cannot authorize while the app remains in developer mode.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Open the app in the developer console, navigate to Distribution, select Sharing, provide your privacy policy URL, and save."
+    },
+    {
+      "text": "API calls fail with forbidden errors despite having correct scopes if the user lacks Jira site permissions.",
+      "ev": [
+        "S2",
+        "S6",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Ensure the authenticating user has the required project, browse, or administration permissions inside Jira."
+    }
+  ],
+  "open_questions": [
+    "Whether Atlassian enforces specific domain verification checks on the privacy policy URL during off-Marketplace sharing setup."
+  ],
+  "slug": "jira",
+  "input": "Jira",
+  "generated_at": "2026-12-05T18:20:49.905Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.atlassian.com/console/myapps/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "title": "OAuth 2.0 (3LO) apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/",
+      "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/",
+      "title": "App approval guidelines",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6421,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+      "title": "OAuth 2.0 (3LO) apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://nango.dev/docs/api-integrations/jira/how-to-register-your-own-jira-api-oauth-app",
+      "title": "How to register your own Jira OAuth app - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.atlassian.com/platform/framework/agc/guides/manage-3lo-apps/",
+      "title": "OAuth 2.0 (3LO) apps on AGC",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.atlassian.com/cloud/jira/software/scopes-for-oauth-2-3LO-and-forge-apps/",
+      "title": "Jira Software scopes for OAuth 2.0 (3LO) and Forge apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6521,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://community.developer.atlassian.com/t/do-i-really-need-to-list-my-oauth-2-0-3lo-app-on-marketplace-to-share-with-other-people/69937",
+      "title": "Do I really need to list my OAuth 2.0 (3LO) app on Marketplace to share with other people? - General - The Atlassian Developer Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3885,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://community.developer.atlassian.com/t/oauth-2-0-3lo-public-distribution-how-to-get-approval-to-make-private-app-public/36168",
+      "title": "OAuth 2.0 (3LO) public distribution - How to get approval to make private app public? - General Discussion - The Atlassian Developer Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2956,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://nhimg.org/how-to-audit-jira-and-confluence-app-links-and-oauth",
+      "title": "Audit Jira and Confluence App Links and OAuth",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/security-for-jira-cloud-apps/",
+      "title": "https://developer.atlassian.com/cloud/jira/platform/security-for-jira-cloud-apps/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developer.atlassian.com/platform/marketplace/create-your-app-listing-on-the-atlassian-marketplace/",
+      "title": "https://developer.atlassian.com/platform/marketplace/create-your-app-listing-on-the-atlassian-marketplace/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developer.atlassian.com/console/myapps/",
+      "title": "Developer console",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 17,
+      "accessed_at": "2026-12-05T18:20:32.891Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.atlassian.com/console/myapps/",
+      "final_url": "https://id.atlassian.com/login?continue=https%3A%2F%2Fdeveloper.atlassian.com%2Fconsole%2Fmyapps%2F",
+      "title": "Log in to continue - Log in with Atlassian account",
+      "login_wall": true,
+      "observation": "Opened https://developer.atlassian.com/console/myapps/ → landed on https://id.atlassian.com/login?… (“Log in to continue - Log in with Atlassian account”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Log in to continue. Buttons/links: Continue | Passkey | Google | Microsoft | Apple | Slack.",
+      "shot": "jira-mxaqmtkp-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:20:24.350Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

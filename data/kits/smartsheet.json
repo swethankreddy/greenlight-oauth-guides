@@ -1,0 +1,89 @@
+{
+  "portal_fields": [
+    {
+      "field": "App Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "App Description",
+      "value": "Integration enabling users to read and act on sheet data.",
+      "note": ""
+    },
+    {
+      "field": "App URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "App Contact/Support",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "App Redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must be HTTPS"
+    },
+    {
+      "field": "Publish App",
+      "value": "Unchecked",
+      "note": "Leave unchecked unless a public profile page is desired."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "READ_SHEETS",
+      "purpose": "Read sheet data, attachments, and discussions on behalf of the user.",
+      "justification": "Required to retrieve and inspect sheet contents, discussions, and attachments to display and process information for the user. Without this scope, the application cannot view existing sheet data. It operates only within the user's explicit permissions.",
+      "in_guide": true
+    },
+    {
+      "scope": "WRITE_SHEETS",
+      "purpose": "Modify existing sheet data, attachments, and discussions.",
+      "justification": "Required to update rows, cells, discussions, and attachments within existing sheets based on user commands. Without this scope, updates cannot be written back to the user's sheets. Changes are constrained by the consenting user's access rights.",
+      "in_guide": true
+    },
+    {
+      "scope": "CREATE_SHEETS",
+      "purpose": "Create new sheets on behalf of the user.",
+      "justification": "Required when the user requests generating new sheets for workflows or data export. Without this scope, the integration cannot create new sheet resources. Operations remain bounded by the user's role.",
+      "in_guide": true
+    },
+    {
+      "scope": "DELETE_SHEETS",
+      "purpose": "Delete sheets when directed by the user.",
+      "justification": "Required to allow removal of sheets created or managed as part of the user's automated tasks. Without this scope, the application cannot delete obsolete sheets. It only executes deletes authorized by the user's permissions.",
+      "in_guide": true
+    },
+    {
+      "scope": "SHARE_SHEETS",
+      "purpose": "Share sheets with other users.",
+      "justification": "Required to manage sheet sharing settings and grant access to collaborators on behalf of the user. Without this scope, the integration cannot share sheets with teammates. Access levels adhere strictly to the user's runtime permissions.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "SMARTSHEET_CLIENT_ID",
+      "note": "App Client ID generated upon saving the app registration"
+    },
+    {
+      "name": "SMARTSHEET_CLIENT_SECRET",
+      "note": "App Secret generated upon saving the app registration"
+    }
+  ],
+  "caveats": [
+    "Government accounts may require Smartsheet Gov base URL endpoints rather than standard commercial endpoints; this is marked uncertain in the guide and should be double-checked if supporting Gov accounts."
+  ],
+  "slug": "smartsheet",
+  "generated_at": "2026-12-05T19:20:30.253Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:31:42.556Z"
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "gmail",
+  "walked_at": "2026-12-06T09:30:00.000Z",
+  "account": "throwaway test account",
+  "attempts": [
+    {
+      "url": "https://console.cloud.google.com/apis/credentials/consent",
+      "final_url": "https://console.cloud.google.com/auth/audience",
+      "title": "Google Auth Platform – Audience",
+      "login_wall": false,
+      "observation": "Signed in to Google Cloud. The old OAuth consent screen URL redirects to \"Google Auth Platform\" (Overview, Branding, Audience, Clients, Data access, Verification centre, Settings). Setup is a 4-step wizard (App information, Audience, Contact information, Finish with agreement to the Google API Services User Data Policy). With user type External the app starts in Testing; Publish app stays disabled until Branding is complete.",
+      "text": "Google Auth Platform\nOverview\nBranding\nAudience\nClients\nData access\nVerification centre\nSettings\nAudience\nInternal\nOnly available to users within your organisation. You will not need to submit your app for verification.\nExternal\nAvailable to any test user with a Google Account. Your app will start in testing mode and will only be available to users that you add to the list of test users. Once your app is ready to push to production, you may need to verify your app.\nI agree to the Google API services user data policy.\nPublishing status\nTesting\nPublish app\nTo publish your app, you must complete your configuration on the Branding page.\nOAuth user cap\nWhile publishing status is set to 'Testing,' only test users are able to access the app. Allowed user cap prior to app verification is 100, and is counted over the entire lifetime of the app.\n0 users (0 test, 0 other) / 100 user cap",
+      "shot": "walk-gmail-1",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://console.cloud.google.com/auth/branding",
+      "final_url": "https://console.cloud.google.com/auth/branding",
+      "title": "Google Auth Platform – Branding",
+      "login_wall": false,
+      "observation": "Branding page: app name, support email, logo, app domain links and authorised domains. It states that uploading a logo requires verification unless the app is internal or in Testing.",
+      "text": "Branding\nApp information\nThis shows in the consent screen, and helps end users know who you are and contact you\nApp logo\nAfter you upload a logo, you will need to submit your app for verification unless the app is configured for internal use only or has a publishing status of 'Testing'.\nUpload an image, not larger than 1 MB on the consent screen that will help users recognise your app. Allowed image formats are JPG, PNG and BMP. Logos should be square and 120px by 120px for the best results.\nApp domain\nApplication home page\nApplication privacy policy link\nApplication Terms of Service link\nAuthorised domains\nWhen a domain is used on the consent screen or in an OAuth client's configuration, it must be pre-registered here.",
+      "shot": "walk-gmail-2",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://console.cloud.google.com/auth/scopes",
+      "final_url": "https://console.cloud.google.com/auth/scopes",
+      "title": "Google Auth Platform – Data access",
+      "login_wall": false,
+      "observation": "Data access: pasted https://www.googleapis.com/auth/gmail.readonly and https://www.googleapis.com/auth/gmail.send through \"Manually add scopes\" and saved. Google listed gmail.send under \"Your sensitive scopes\" and gmail.readonly under \"Your restricted scopes\". While the app was in Testing, the Verification centre still said verification is not required.",
+      "text": "Data access\nOnly scopes for enabled APIs are listed below. To add a missing scope to this screen, find and enable the API in the Google API Library or use the Pasted Scopes text box below.\nYour non-sensitive scopes\nNo rows to display\nYour sensitive scopes\nSensitive scopes are scopes that request access to private user data.\n.../auth/gmail.send  Send email on your behalf\nYour restricted scopes\nRestricted scopes are scopes that request access to highly sensitive user data.\nGmail scopes\n.../auth/gmail.readonly  View your email messages and settings\nData access changes saved\nVerification centre\nVerification is not required since your app is configured with a testing publishing status.",
+      "shot": "walk-gmail-3",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    },
+    {
+      "url": "https://console.cloud.google.com/auth/clients/create",
+      "final_url": "https://console.cloud.google.com/auth/clients/create",
+      "title": "Create OAuth client ID",
+      "login_wall": false,
+      "observation": "Create OAuth client (Web application), with the Gmail scopes saved: the redirect URI http://example.com/callback was rejected because a sensitive scope is in use; http://localhost:3000/callback was accepted without an error. The form also has a \"Use this client for an AI-powered agent\" checkbox. The client was not created.",
+      "text": "Application type: Web application, Android, Chrome extension, iOS, TVs and Limited Input devices, Desktop app\nAuthorised JavaScript origins\nAuthorised redirect URIs\nhttp://example.com/callback\nInvalid Redirect: You are using a sensitive scope. URI must use https:// as the scheme.\nhttp://localhost:3000/callback (no error)\nUse this client for an AI-powered agent\nNote: It may take five minutes to a few hours for settings to take effect",
+      "shot": "walk-gmail-4",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z"
+    }
+  ]
+}

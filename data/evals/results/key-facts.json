@@ -1,0 +1,180 @@
+{
+  "run_at": "2026-12-06T00:00:53.730Z",
+  "model": "gemini-3.8-flash",
+  "stated": 18,
+  "missing": 2,
+  "contradicted": 0,
+  "total": 20,
+  "apps": [
+    {
+      "slug": "slack",
+      "generated_at": "2026-12-05T22:24:26.369Z",
+      "facts": [
+        {
+          "id": "slack-code-expiry",
+          "fact": "OAuth authorization codes expire after ten minutes.",
+          "basis": "docs.slack.dev quote: \"expire after ten minutes\"",
+          "verdict": "stated",
+          "quote": "Temporary authorization codes returned to the redirect URI expire after ten minutes."
+        },
+        {
+          "id": "slack-admin-approval",
+          "fact": "A workspace can turn on admin approval so users cannot install any app directly, listed or not.",
+          "basis": "docs.slack.dev quote: \"Workspaces can also enable admin approval requirements so that users can't directly install apps\"",
+          "verdict": "stated",
+          "quote": "Workspace administrators can require admin approval for app installs, so users can't install your app directly and must request it, or can restrict installation to administrators only."
+        },
+        {
+          "id": "slack-listing-threshold",
+          "fact": "An app needs at least 10 active workspaces and 20 monthly active users before it can be listed in the Slack Marketplace.",
+          "basis": "docs.slack.dev quote: \"installed on less than 10 active workspaces and have less than 20 monthly active users\" are not eligible",
+          "verdict": "missing",
+          "quote": ""
+        },
+        {
+          "id": "slack-commercial-listing",
+          "fact": "Commercial apps should be submitted and approved for listing in the Slack Marketplace.",
+          "basis": "docs.slack.dev quote",
+          "verdict": "missing",
+          "quote": ""
+        },
+        {
+          "id": "slack-https-distribution",
+          "fact": "An http://localhost redirect URL is accepted for development, but public distribution requires HTTPS redirect URLs.",
+          "basis": "signed-in walk, Manage Distribution checklist",
+          "verdict": "stated",
+          "quote": "While HTTP localhost can be saved under OAuth & Permissions for local testing, the 'Manage Distribution' checklist explicitly blocks activation until all endpoints use HTTPS."
+        },
+        {
+          "id": "slack-history-rate-limit",
+          "fact": "Commercially distributed apps not approved for the Slack Marketplace can call conversations.history and conversations.replies only 1 request per minute, with at most 15 objects per request.",
+          "basis": "docs.slack.dev changelog 2025-05-29 quote: \"1 request per minute and will return a maximum of 15 objects per request\"",
+          "verdict": "stated",
+          "quote": "Since May 29, 2025, commercially distributed apps that are not approved for the Slack Marketplace (new apps and new installs) can call conversations.history and conversations.replies only 1 request per minute, with at most 15 objects per request."
+        },
+        {
+          "id": "slack-review-eligibility",
+          "fact": "Before Slack Marketplace review, the app must be installed on 10 or more active workspaces.",
+          "basis": "docs.slack.dev review guide quote: \"installed on 10 or more active workspaces\"",
+          "verdict": "stated",
+          "quote": "Submit the app for Slack Marketplace review once it has 10 or more active workspace installs."
+        }
+      ]
+    },
+    {
+      "slug": "notion",
+      "generated_at": "2026-12-05T22:25:44.477Z",
+      "facts": [
+        {
+          "id": "notion-owner",
+          "fact": "You must be a workspace owner to create a connection (integration).",
+          "basis": "developers.notion.com quote: \"You are required to be a workspace owner to create a connection\"",
+          "verdict": "stated",
+          "quote": "A Notion account with owner permissions on the development workspace where the connection is created."
+        },
+        {
+          "id": "notion-install-scope",
+          "fact": "Installation scope is chosen at creation time and cannot be changed afterwards.",
+          "basis": "developers.notion.com quote",
+          "verdict": "stated",
+          "quote": "Installation scope ('Any workspace' vs 'Or select 1 or more workspaces') and the development workspace are permanently set at creation time and cannot be edited later."
+        },
+        {
+          "id": "notion-basic-auth",
+          "fact": "The token exchange authenticates with HTTP Basic auth (client ID and secret).",
+          "basis": "developers.notion.com quote: \"Authorization: Basic <encoded-value>\"",
+          "verdict": "stated",
+          "quote": "When exchanging authorization codes at /v1/oauth/token, the API expects an 'Authorization: Basic <base64(client_id:client_secret)>' header and a 'Notion-Version' header."
+        },
+        {
+          "id": "notion-no-review",
+          "fact": "Marketplace submission or review is not required to start authorizing users.",
+          "basis": "developers.notion.com quote",
+          "verdict": "stated",
+          "quote": "Notion OAuth apps can connect real external users immediately without waiting for review or hitting user caps; app review is only required if you choose to list on the Notion Marketplace."
+        },
+        {
+          "id": "notion-capabilities",
+          "fact": "Permissions are chosen as capability checkboxes on the connection, not as OAuth scope strings.",
+          "basis": "signed-in walk, connection configuration page",
+          "verdict": "stated",
+          "quote": "Notion does not use runtime OAuth scope query strings during authorization. Permissions are determined strictly by checkbox capabilities set in the developer portal configuration."
+        }
+      ]
+    },
+    {
+      "slug": "gmail",
+      "generated_at": "2026-12-05T22:26:34.282Z",
+      "facts": [
+        {
+          "id": "gmail-scope-classes",
+          "fact": "gmail.readonly is a restricted scope and gmail.send is a sensitive scope.",
+          "basis": "signed-in walk, Google Auth Platform Data access page",
+          "verdict": "stated",
+          "quote": "Google listed gmail.send under \"Your sensitive scopes\" and gmail.readonly under \"Your restricted scopes\"."
+        },
+        {
+          "id": "gmail-restricted-verification",
+          "fact": "Restricted scopes require additional verification and potentially a security assessment.",
+          "basis": "developers.google.com quote",
+          "verdict": "stated",
+          "quote": "Reading email messages, modifying mailboxes, or full mail access falls under restricted scopes, requiring brand verification, demo video, strict Limited Use compliance, and an annual third-party CASA security assessment."
+        },
+        {
+          "id": "gmail-annual-assessment",
+          "fact": "Apps that access restricted data through a third-party server must pass an annual security assessment by a Google-approved assessor.",
+          "basis": "developers.google.com quote",
+          "verdict": "stated",
+          "quote": "Annual third-party CASA security assessment resulting in a Letter of Validation (LOV) for server-side apps accessing restricted scope data."
+        },
+        {
+          "id": "gmail-auth-platform",
+          "fact": "The OAuth consent screen is now configured in Google Auth Platform (Branding, Audience, Data access, Verification centre).",
+          "basis": "signed-in walk: old consent-screen URL redirects there",
+          "verdict": "stated",
+          "quote": "The portal was recently revamped into the 'Google Auth Platform' with subpages (Branding, Audience, Clients, Data access, Verification centre) instead of the legacy 'OAuth consent screen' layout."
+        },
+        {
+          "id": "gmail-redirect-https",
+          "fact": "With a sensitive scope in use, a plain-http non-localhost redirect URI is rejected, while http://localhost is accepted.",
+          "basis": "signed-in walk, Create OAuth client form",
+          "verdict": "stated",
+          "quote": "Create OAuth client (Web application), with the Gmail scopes saved: the redirect URI http://example.com/callback was rejected because a sensitive scope is in use; http://localhost:3000/callback was accepted without an error."
+        }
+      ]
+    },
+    {
+      "slug": "linkedin",
+      "generated_at": "2026-12-05T16:14:45.184Z",
+      "facts": [
+        {
+          "id": "linkedin-open-permissions",
+          "fact": "Only Open Permissions (such as Sign In with LinkedIn and Share on LinkedIn) are available to all developers without special approval.",
+          "basis": "learn.microsoft.com quote",
+          "verdict": "stated",
+          "quote": "Sign in with LinkedIn using OpenID Connect and Share on LinkedIn are open permissions available via self-service under the Products tab with no review needed."
+        },
+        {
+          "id": "linkedin-marketing-approval",
+          "fact": "Advertising and marketing (Community Management, company page) permissions must be applied for and approved.",
+          "basis": "learn.microsoft.com quote: \"must be approved\"",
+          "verdict": "stated",
+          "quote": "Company page management, advertising, event management, and community engagement require adding the Advertising API or Marketing products and undergoing company review."
+        }
+      ]
+    },
+    {
+      "slug": "shopify",
+      "generated_at": "2026-12-05T16:15:54.325Z",
+      "facts": [
+        {
+          "id": "shopify-emergency-contact",
+          "fact": "Submitting an app for App Store review requires an emergency contact email and phone number.",
+          "basis": "shopify.dev quote",
+          "verdict": "stated",
+          "quote": "A 1200x1200 px PNG/JPEG app icon and an emergency contact email and phone number. [sourced: S3]"
+        }
+      ]
+    }
+  ]
+}

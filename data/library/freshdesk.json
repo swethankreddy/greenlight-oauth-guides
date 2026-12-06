@@ -1,0 +1,359 @@
+{
+  "app_name": "Freshdesk (Freshworks)",
+  "company": "Freshworks",
+  "supports_oauth": "yes",
+  "difficulty": 2,
+  "band": "self-serve",
+  "one_liner": "Creating an OAuth app or custom app for API access is self-serve, but marketplace listing requires full code, QA, content, and security review.",
+  "tiers": [
+    {
+      "text": "Build a custom app or configure OAuth credentials directly within an account to act on Freshworks data without marketplace review.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Private/Internal agent connecting directly to account APIs via OAuth",
+      "scopes": "Resource scopes (e.g. freshsales.deals.create or Freshdesk equivalent scopes)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Submit a public Freshworks app or AI Actions app to the Freshworks Marketplace to allow multi-tenant discovery and distribution.",
+      "ev": [
+        "S4",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Public Marketplace listing for general customer installation",
+      "scopes": "Full product extension and API resource scopes",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Private/Internal agent connecting directly to account APIs via OAuth",
+  "hands_on_min": 30,
+  "hands_on_max": 90,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "OAuth credentials and Custom apps do not undergo review and can be tested and used immediately; review is only required if listing publicly on the Freshworks Marketplace.",
+    "ev": [
+      "S4",
+      "S6"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the Freshworks Developer Portal and navigate to Developer Settings to create OAuth Credentials.",
+  "steps": [
+    {
+      "text": "Sign up or log in to the Freshworks Developer Portal (https://developers.freshworks.com/).",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Log in to Developer Portal",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Go to Developer Settings > OAuth Credentials and select Create OAuth Credentials.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Create OAuth credentials",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Configure app name, description, redirect URI (e.g., http://localhost:10001/auth/callback for testing, or your agent production callback), and required scopes.",
+      "ev": [
+        "S2",
+        "S6",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure client and redirect URI",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Retrieve your client_id and client_secret to store them securely in your backend.",
+      "ev": [
+        "S2",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Save Client ID and Secret",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Implement the OAuth 2.0 authorization code flow against https://<org-domain>/org/oauth/v2/authorize and exchange code at https://<org-domain>/org/oauth/v2/token.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Implement Authorization Code Flow",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Implement token refresh handling: access tokens expire in 30 minutes, while refresh tokens have a lifetime of 365 days.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Handle Token Expiry and Refresh",
+      "owner": "agent",
+      "minutes": 25
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Valid redirect URLs for OAuth callbacks.",
+      "ev": [
+        "S2",
+        "S8",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An active subscription to a Freshworks product (like Freshdesk) is required if building Custom apps; public developer account only needs developer registration.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "For public marketplace listings: 400x400 px icon, 2-5 screenshots, demo video/specs, privacy policy, and English documentation.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "External apps are deprecated as of November 12, 2026, meaning public integrations should migrate toward native Freshworks apps or Custom app implementations.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire quickly (lifetime of 30 minutes), requiring continuous refresh logic using refresh tokens which last 365 days.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Freshworks authorization endpoints are tenant-specific and use the organization URL (https://<org-domain>/org/oauth/v2/...).",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Custom apps address specific customer requirements and are available immediately upon submission without review.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the OAuth configuration files (oauth_config.json) and request templates",
+    "Implement the Authorization Code flow and handle the 30-minute token refresh loop",
+    "Prepare HTTP API requests against Freshworks REST endpoints using bearer tokens"
+  ],
+  "you_must": [
+    "Authenticate to the Freshworks Developer Portal and your Freshdesk product account",
+    "Create the OAuth credential registration to generate the client_id and client_secret",
+    "Submit public marketplace reviews if opting for listing"
+  ],
+  "blockers": [
+    {
+      "text": "Missing organization URL when building the authorization URL.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": true,
+      "fix": "Ensure your user or setup flow captures their Freshworks organization domain name before redirecting to the authorize endpoint."
+    },
+    {
+      "text": "Access token expires after 30 minutes causing API calls to return 401 Unauthorized.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Use the refresh token to request a new access token before making subsequent API calls."
+    }
+  ],
+  "open_questions": [
+    "Exact scope nomenclature for Freshdesk tickets and contacts (docs demonstrate freshsales.deals.* scopes, so check the developer console scope list for Freshdesk specifics)."
+  ],
+  "slug": "freshdesk",
+  "input": "Freshdesk",
+  "generated_at": "2026-12-05T18:19:42.360Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.freshworks.com/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.freshworks.com/",
+      "title": "Freshworks Developer Platform",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3835,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.freshworks.com/docs/tutorials/intermediate/asana-github-oauth-app/authorization/",
+      "title": "Freshworks Developer Docs | Authorization with OAuth 2.0",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3735,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v3.0/lead/oauth-implementation-in-apps/",
+      "title": "Freshworks Developer Docs | OAuth implementation in apps",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2320,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v3.0/service_device/app-submission-process/",
+      "title": "Freshworks Developer Docs | App submission process",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7857,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v3.0/chat_user/whats-new/",
+      "title": "Freshworks Developer Docs | What's new?",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://saasly.in/blog/mastering-oauth-in-freshworks-a-developers-guide-to-secure-authentication",
+      "title": "Mastering OAuth in Freshworks: A Developer’s Guide to Secure Authentication",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6622,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v3.0/support_ticket/app-development-guidelines/content-guidelines/",
+      "title": "Freshworks Developer Docs | Content guidelines",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v3.0/phone/oauth-implementation-in-apps/oauth-in-external-apps/",
+      "title": "Freshworks Developer Docs | Implement OAuth authorization flow in external apps (that access Freshworks resources)",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7159,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developers-dev.freshworks.com/docs/app-sdk/v2.3/freshdesk/advanced-tools/oauth/",
+      "title": "Freshworks Developer Docs | OAuth",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4876,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developers.freshworks.com/docs/tutorials/intermediate/octocat-service-app/learn-oauth-2/",
+      "title": "Freshworks Developer Docs | Learn OAuth 2.0",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3765,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v3.0/freshdesk/oauth-implementation-in-apps/oauth-in-freshworks-apps/",
+      "title": "https://developers.freshworks.com/docs/app-sdk/v3.0/freshdesk/oauth-implementation-in-apps/oauth-in-freshworks-apps/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v3.0/freshdesk/oauth-implementation-in-apps/app-user-journey-install-and-use-an-oauth-app/",
+      "title": "https://developers.freshworks.com/docs/app-sdk/v3.0/freshdesk/oauth-implementation-in-apps/app-user-journey-install-and-use-an-oauth-app/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developers.freshworks.com/docs/app-sdk/v2.3/freshdesk/app-review-guidelines/",
+      "title": "https://developers.freshworks.com/docs/app-sdk/v2.3/freshdesk/app-review-guidelines/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:32.365Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.freshworks.com/",
+      "final_url": "https://developers.freshworks.com/",
+      "title": "Freshworks Developer Platform",
+      "login_wall": true,
+      "observation": "Opened https://developers.freshworks.com/ → landed on https://developers.freshworks.com/ (“Freshworks Developer Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Build Freshworks Apps faster with AI | Choose Your Path, Get Running in Minutes | Agent Skills | Developer MCP Server | Freddy AI Copilot for Developers | Everything You Need to Build, Ship & Scale. Buttons/links: Docs | Resources | With AI\n(Fastest) | DIY / Pro Code | Data Storage | OAuth | Crayons Design Library | Read more.",
+      "shot": "freshdesk-mxaqlic6-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:19:23.189Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Missing organization URL when building the authorization URL.…”: S8 explains that the organization URL is part of the authorization URL, but does not mention 'Missing organization URL when building the authorization URL' as an error or standalone statement."
+    ]
+  }
+}

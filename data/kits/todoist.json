@@ -1,0 +1,51 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Service URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "OAuth redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "HTTPS endpoint"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "data:read_write",
+      "purpose": "Read and write tasks, projects, sections, comments, and labels",
+      "justification": "This scope is required to read existing tasks and projects and update or create them as requested by the user. Without this access, the integration cannot synchronize or manage the user's Todoist workspace. Access is restricted to user-directed actions.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "TODOIST_CLIENT_ID",
+      "note": "Client ID provisioned by the Todoist App Management Console"
+    },
+    {
+      "name": "TODOIST_CLIENT_SECRET",
+      "note": "Client Secret provisioned by the Todoist App Management Console"
+    }
+  ],
+  "caveats": [
+    "The guide marks as uncertain whether Todoist requires OAuth scopes to be comma-separated rather than standard space-separated strings; verify scope formatting during authorization request implementation.",
+    "The guide lists 'data:read_write, task:add' for the headline tier but states that read and write tasks, projects, sections, comments, and labels can be achieved via 'data:read_write or task:add'. The narrower task:add scope only adds tasks and cannot read or manage projects, so data:read_write is used."
+  ],
+  "slug": "todoist",
+  "generated_at": "2026-12-05T19:20:36.054Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:27:47.939Z"
+}

@@ -1,0 +1,365 @@
+{
+  "app_name": "Zoho CRM",
+  "company": "Zoho Corporation",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Completely self-serve OAuth app registration via Zoho API Console with immediate multi-user access and no review required for direct integrations.",
+  "tiers": [
+    {
+      "text": "Core CRM API access (leads, contacts, deals, modules, settings, COQL) via direct OAuth 2.0 flow is self-serve with no app review required.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Standard CRM operations (Read, Write, and Manage CRM Records)",
+      "scopes": "ZohoCRM.modules.ALL, ZohoCRM.modules.READ, ZohoCRM.settings.ALL, ZohoCRM.coql.READ",
+      "access": "self-serve"
+    },
+    {
+      "text": "Listing a public extension or integration in the Zoho Marketplace requires submitting for technical and quality review.",
+      "ev": [
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Public Marketplace Listing",
+      "scopes": "ZohoCRM.modules.ALL, ZohoCRM.settings.ALL",
+      "access": "review required"
+    },
+    {
+      "text": "Partner store and billing APIs require specific Partner program permissions and scopes.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Partner Store and Licensing Management",
+      "scopes": "ZohoPayments.transactions.READ, ZohoPayments.subscriptions.READ",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Standard CRM operations (Read, Write, and Manage CRM Records)",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Direct server-based OAuth client registration creates usable client credentials immediately with no manual approval or verification waiting period.",
+    "ev": [
+      "S2",
+      "S4"
+    ],
+    "unsure": false
+  },
+  "next_step": "Sign in to the Zoho Developer Console (https://api-console.zoho.com/) and create a 'Server-based Applications' client.",
+  "steps": [
+    {
+      "text": "Navigate to https://api-console.zoho.com/ and sign in using your Zoho credentials.",
+      "ev": [
+        "S2",
+        "A1"
+      ],
+      "unsure": false,
+      "title": "Log in to Zoho API Console",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Select 'Server-based Applications' as the client type and click 'CREATE NOW'.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Select Client Type",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Fill in Client Name (alphanumeric, underscores, and ampersands only), Homepage URL, and authorized Redirect URIs, then click Create.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Register Application Details",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy the generated Client ID and Client Secret from the Client Secret tab.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Retrieve OAuth Credentials",
+      "owner": "agent",
+      "minutes": 2
+    },
+    {
+      "text": "Implement the OAuth 2.0 authorization code flow directing users to accounts.zoho.com/oauth/v2/auth with required scopes and access_type=offline to receive refresh tokens.",
+      "ev": [
+        "S3",
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Implement Authorization Code Flow",
+      "owner": "agent",
+      "minutes": 20
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid Zoho account to access the developer console.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid Client Name without special characters except '_' and '&'.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid Homepage URL in format https://www.yourdomain.com and Redirect URI in format https://www.yourdomain.com/callback.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Access tokens expire after 1 hour (3600 seconds) and must be refreshed using a refresh token.",
+      "ev": [
+        "S1",
+        "S4",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "To obtain a refresh token, authorization requests must specify access_type=offline.",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "There is a maximum limit of 20 active refresh tokens per user; older refresh tokens are automatically deleted when the limit is exceeded.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Zoho accounts and APIs operate across distinct regional data centers (e.g., .com, .eu, .in, .com.au); integrations must direct calls to the appropriate DC.",
+      "ev": [
+        "S6",
+        "S7",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The authorization grant code returned upon user consent expires in 60 seconds.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Format OAuth authorization URLs with required CRM scopes and parameters.",
+    "Exchange the short-lived authorization code for access and refresh tokens.",
+    "Handle automatic access token refreshes when the 1-hour expiry elapses.",
+    "Construct API requests with the required Authorization Bearer header."
+  ],
+  "you_must": [
+    "Sign in to the Zoho Developer / API Console.",
+    "Create the Server-based application registration and set up redirect callback URLs.",
+    "Store the Client Secret securely in backend configuration."
+  ],
+  "blockers": [
+    {
+      "text": "Client name contains invalid special characters causing registration failure.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Remove all special characters from the client name except underscore ('_') and ampersand ('&')."
+    },
+    {
+      "text": "Missing access_type=offline parameter during authorization yields only an access token without a refresh token.",
+      "ev": [
+        "S3",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Append access_type=offline to the authorization request URL."
+    },
+    {
+      "text": "Authorization code expires before being exchanged.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Exchange authorization codes for access and refresh tokens within 60 seconds of callback receipt."
+    }
+  ],
+  "open_questions": [
+    "Does Zoho enforce any unverified user limits or domain-matching checks on standalone Server-based client IDs before marketplace publication? (Check Zoho API console client settings tab directly)."
+  ],
+  "slug": "zoho-crm",
+  "input": "Zoho CRM",
+  "generated_at": "2026-12-05T18:18:47.222Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://api-console.zoho.com/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html",
+      "title": "OAuth 2.0 Authentication | Zoho CRM API | V8",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2816,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/register-client.html",
+      "title": "Register Client with Zoho | Zoho CRM API | V8",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3055,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/scopes.html",
+      "title": "Scopes | Zoho CRM API | V8",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3995,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://www.zoho.com/developer/oauth/introduction.html",
+      "title": "Introduction | OAuth 2.0 - Zoho",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3568,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://help.zoho.com/portal/en/kb/recruit/automation/approval-process/articles/approval-process",
+      "title": "Approval Process | Zoho Recruit",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://accounts.zoho.com/signin?servicename=AaaServer&context=&serviceurl=https%3A%2F%2Fapi-console.zoho.com%2F",
+      "title": "Zoho Accounts",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11578,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.zoho.com/directory/api/v2/oauth/",
+      "title": "OAuth | Zoho Directory | API Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9699,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.zoho.com/developer/help/marketplace/faqs.html",
+      "title": "FAQ| Online Help - Zoho Developer",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4742,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.zoho.com/developer/help/marketplace/publish-extension.html",
+      "title": "Publishing your Extension | Online Help - Zoho Marketplace",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2441,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.zoho.com/store/partner/help/partner-api.html",
+      "title": "Partner API Document",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9766,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://help.zoho.com/portal/en/kb/marketplace/developers/extension-submission-and-review-process/articles/publishing-your-extension",
+      "title": "https://help.zoho.com/portal/en/kb/marketplace/developers/extension-submission-and-review-process/articles/publishing-your-extension",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://help.zoho.com/portal/en/kb/marketplace/partner-console/app-management/articles/submit-an-application-for-review",
+      "title": "https://help.zoho.com/portal/en/kb/marketplace/partner-console/app-management/articles/submit-an-application-for-review",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:18:36.735Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://api-console.zoho.com/",
+      "final_url": "https://accounts.zoho.com/signin?servicename=AaaServer&context=&serviceurl=https%3A%2F%2Fapi-console.zoho.com%2F",
+      "title": "Zoho Accounts",
+      "login_wall": true,
+      "observation": "Opened https://api-console.zoho.com/ → landed on https://accounts.zoho.com/signin?… (“Zoho Accounts”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Waiting for approval | Verify | Next | Continue | Verify | Next | Verify | Send OTP.",
+      "shot": "zoho-crm-mxaqk5j9-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:18:19.474Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

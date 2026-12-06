@@ -1,0 +1,367 @@
+{
+  "app_name": "Stripe",
+  "company": "Stripe, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Connecting an agent to standard user accounts via Stripe Connect OAuth is self-serve with zero review wait time once your Stripe account is active.",
+  "tiers": [
+    {
+      "text": "Stripe Connect OAuth with read_write scope allows reading and performing actions on behalf of connected standard accounts without app store review.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on user Stripe account data (Connect OAuth)",
+      "scopes": "read_write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Stripe Connect extensions historically allowed read_only scope, but for new read-only access Stripe directs developers to build Stripe Apps.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "use_case": "Read-only access via legacy extension",
+      "scopes": "read_only",
+      "access": "unclear"
+    },
+    {
+      "text": "Public apps distributed via the Stripe App Marketplace require passing an official Stripe app review and waiting for approval.",
+      "ev": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "Stripe App Marketplace listing and Dashboard UI extensions",
+      "scopes": "stripe_apps (granular permissions in manifest)",
+      "access": "review required"
+    },
+    {
+      "text": "Specialized embedded financial products like Treasury or Issuing are separate platform programs under Stripe Connect.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": true,
+      "use_case": "Embedded banking and card issuance (Treasury / Issuing)",
+      "scopes": "treasury, issuing",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Read and act on user Stripe account data (Connect OAuth)",
+  "hands_on_min": 30,
+  "hands_on_max": 60,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Connect OAuth for standard accounts is immediately usable upon enabling it in your Stripe dashboard settings and retrieving credentials; no marketplace review is required unless publishing to the Stripe App Marketplace.",
+    "ev": [
+      "S2",
+      "S6"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign in to the Stripe Dashboard, navigate to Connect settings, and enable OAuth onboarding for standard accounts.",
+  "steps": [
+    {
+      "text": "Log in to your Stripe dashboard using your administrator account.",
+      "ev": [
+        "A1",
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Log in to Stripe Dashboard",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Navigate to Settings -> Connect -> OAuth settings and toggle on 'OAuth for Standard accounts' (or onboarding accounts with OAuth).",
+      "ev": [
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Enable Connect OAuth",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Configure your application redirect URIs in Connect settings. Ensure production callback URIs strictly use HTTPS.",
+      "ev": [
+        "S2",
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Set redirect URIs",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy the platform client_id (starts with ca_) and your API Secret Key or Restricted API Key with Connect OAuth write permissions.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Obtain Client ID and API Keys",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Implement the authorization redirect to https://connect.stripe.com/oauth/authorize with response_type=code, client_id, and scope=read_write.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Build authorization URL",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Implement the backend code exchange calling https://connect.stripe.com/oauth/token using your secret key to obtain the connected account ID (stripe_user_id).",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Implement token exchange",
+      "owner": "agent",
+      "minutes": 20
+    }
+  ],
+  "requirements": [
+    {
+      "text": "An activated Stripe developer account in good standing.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Live redirect URIs must use secure HTTPS connections (HTTP allowed only for testing/sandboxes).",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A business not operating on the Stripe Prohibited and Restricted Businesses list.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Since June 2021, platforms using OAuth with read_write scope cannot connect to Standard accounts that are already controlled by another platform.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Platforms must explicitly request scope=read_write; omitting scope or requesting read_only results in an error directing you to use read_write or build a Stripe App.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "When making calls using a Restricted API Key (RAK) to exchange or deauthorize tokens, the RAK must be explicitly granted Write permission for the Connect OAuth resource.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If publishing a Stripe App to the Marketplace instead of using direct Connect OAuth, review takes approximately 4 business days and public OAuth install links do not work until published.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate OAuth redirect authorization URLs with state and prefilled parameters.",
+    "Implement the backend code exchange against https://connect.stripe.com/oauth/token.",
+    "Handle webhook processing for account.application.deauthorized events."
+  ],
+  "you_must": [
+    "Sign in to the Stripe Dashboard past the authentication wall.",
+    "Enable OAuth onboarding in Connect platform settings.",
+    "Register authorized HTTPS redirect URIs in dashboard settings.",
+    "Ensure your account is active and complies with Stripe terms of service."
+  ],
+  "blockers": [
+    {
+      "text": "Target user's Stripe account is already controlled by another Connect platform, blocking read_write OAuth connections.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Instruct the user that platform-controlled accounts cannot connect via read_write OAuth, or use a Stripe App integration instead."
+    },
+    {
+      "text": "Using a restricted API key that lacks write permission on the Connect OAuth resource causes invalid_client errors during token exchange.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Grant Write permissions for Connect OAuth to the restricted key in the Stripe Dashboard API keys section, or use your account secret key."
+    }
+  ],
+  "open_questions": [
+    "Does Stripe enforce an unverified user connection limit on raw Connect OAuth before requiring platform verification details?"
+  ],
+  "slug": "stripe",
+  "input": "Stripe",
+  "generated_at": "2026-12-05T18:26:08.159Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://dashboard.stripe.com/settings/connect",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "title": "OAuth 2.0 | Stripe Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9620,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.stripe.com/connect/oauth-reference",
+      "title": "Connect OAuth reference | Stripe Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.stripe.com/connect/standard-accounts",
+      "title": "Using Standard connected accounts | Stripe Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9242,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.stripe.com/stripe-apps/publish-app",
+      "title": "How to publish an app to the Stripe App Marketplace | Stripe Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.stripe.com/stripe-apps/review-requirements",
+      "title": "Stripe Apps quality requirements | Stripe Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8202,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.stripe.com/connect/oauth-standard-accounts?locale=en-GB",
+      "title": "Using OAuth with Standard accounts | Stripe Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8179,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://nango.dev/docs/api-integrations/stripe/how-to-register-your-own-stripe-api-oauth-app",
+      "title": "Set up Stripe Connect with Nango - Nango Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.stripe.com/partners/apps",
+      "title": "Apps partners | Stripe Documentation",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3081,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://composio.dev/auth/stripe",
+      "title": "How to connect Stripe to Composio with your own OAuth app or API key | Composio",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4024,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://github.com/galakurpi/stripe-prelaunch-security-checklist",
+      "title": "GitHub - galakurpi/stripe-prelaunch-security-checklist: A practical pre-launch security checklist for taking real money through Stripe (Node/React). The checks a reviewer actually runs before go-live. · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13062,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://dashboard.stripe.com/login?redirect=%2Fsettings%2Fconnect",
+      "title": "Stripe Login | Sign in to the Stripe Dashboard",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 325,
+      "accessed_at": "2026-12-05T18:25:51.808Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://dashboard.stripe.com/settings/connect",
+      "final_url": "https://dashboard.stripe.com/login?redirect=%2Fsettings%2Fconnect",
+      "title": "Stripe Login | Sign in to the Stripe Dashboard",
+      "login_wall": true,
+      "observation": "Opened https://dashboard.stripe.com/settings/connect → landed on https://dashboard.stripe.com/login?redirect=%2Fsettings%2Fconnect (“Stripe Login | Sign in to the Stripe Dashboard”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Sign in | Google | Passkey | SSO.",
+      "shot": "stripe-mxaqtln5-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:25:40.362Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 2,
+    "notes": [
+      "Downgraded: “Connect OAuth for standard accounts is immediately usable upon enabling it in your Stripe …”: Neither S2 nor S6 mentions marketplace review or states that no review is required unless publishing to the Stripe App Marketplace (in fact S7 even notes app review for standard connect).",
+      "Downgraded: “Log in to your Stripe dashboard using your administrator account.…”: A1 only shows a login page that was stopped at a sign-in wall, and S6 explains general OAuth steps without specifying logging in with an administrator account."
+    ]
+  }
+}

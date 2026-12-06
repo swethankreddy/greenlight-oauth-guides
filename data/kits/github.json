@@ -1,0 +1,52 @@
+{
+  "portal_fields": [
+    {
+      "field": "Application name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Homepage URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    },
+    {
+      "field": "Authorization callback URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Up to 10 allowed."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "repo",
+      "purpose": "Read and write access to public and private repositories, code, and issues",
+      "justification": "The application requires access to read and write code, commits, and issues within user repositories to perform requested automations. This scope is required to support both public and private repository interactions requested by the user.",
+      "in_guide": true,
+      "warning": "GitHub documentation strongly recommends considering GitHub Apps instead of OAuth Apps for fine-grained repository access and bot behavior, though OAuth Apps remain fully functional."
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "GITHUB_CLIENT_ID",
+      "note": "OAuth application Client ID from developer settings."
+    },
+    {
+      "name": "GITHUB_CLIENT_SECRET",
+      "note": "Generated OAuth application Client Secret."
+    }
+  ],
+  "caveats": [
+    "The guide marks direct OAuth authorization requiring no approval or review queue as [uncertain]; double-check if immediate credential use without verification applies to your setup.",
+    "The headline tier lists both 'repo' and narrower scopes ('public_repo', 'repo:status'). Because the headline tier includes private repository access ('Read and write repositories, code, and issues') and full read/write access to both public and private code, the broader 'repo' scope was selected; double-check if your use case can operate with only 'public_repo' and 'repo:status'."
+  ],
+  "slug": "github",
+  "generated_at": "2026-12-05T19:19:56.591Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:22:59.168Z"
+}

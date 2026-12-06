@@ -1,0 +1,99 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Supported account types",
+      "value": "Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant)",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    },
+    {
+      "field": "Publisher domain",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "Must match the domain verified on the CPP account or a DNS-verified custom domain in the tenant."
+    },
+    {
+      "field": "MPN ID / PartnerID",
+      "value": "{{PARTNER_ONE_ID}}",
+      "note": "Verified Partner Global Account (PGA) Partner One ID from Microsoft AI Cloud Partner Program (CPP)."
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": ""
+    },
+    {
+      "field": "Terms of Use URL",
+      "value": "{{TERMS_URL}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "ChatMessage.Send",
+      "purpose": "Send chat messages on behalf of the user in Teams.",
+      "justification": "This scope is required to enable the AI agent to post chat messages directly on behalf of the signed-in user in 1:1 and group chats. It is used strictly when the user initiates actions that produce outgoing chat messages. No unrelated Teams data is accessed.",
+      "in_guide": true
+    },
+    {
+      "scope": "TeamsActivity.Send",
+      "purpose": "Send activity feed notifications to users in Teams.",
+      "justification": "This scope allows the integration to send contextual activity feed notifications to the user for important updates. It ensures users receive real-time notifications directly within their Teams activity feed. Access is restricted to notification sending on behalf of the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "ChannelMessage.Send",
+      "purpose": "Send messages to Teams channels on behalf of the user.",
+      "justification": "This scope allows the application to post messages into specific Teams channels on behalf of the authorized user. It is necessary for automated agent communication and workflows within designated channel conversations. It does not access private chat history.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "What is the business justification for the requested Microsoft Graph delegated permissions?",
+      "draft": "Our application acts on behalf of signed-in users to interact with Microsoft Teams resources. The delegated permissions ChatMessage.Send, TeamsActivity.Send, and ChannelMessage.Send are required so the agent can send chat messages, activity feed notifications, and channel updates explicitly triggered by the user."
+    },
+    {
+      "question": "How does your organization verify its identity for multi-tenant consent?",
+      "draft": "We complete Publisher Verification by linking our verified Microsoft AI Cloud Partner Program (CPP) Partner Global Account (PGA) Partner One ID with our Entra ID application registration, configured with our verified publisher domain."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Terms of Use URL declared in the Teams app manifest when publishing.",
+    "Privacy Policy URL declared in the Teams app manifest when publishing."
+  ],
+  "env": [
+    {
+      "name": "MICROSOFT_TEAMS_CLIENT_ID",
+      "note": "Application (client) ID obtained from the Entra ID multi-tenant app registration."
+    },
+    {
+      "name": "MICROSOFT_TEAMS_CLIENT_SECRET",
+      "note": "Client secret generated under Certificates & secrets for confidential client flows."
+    },
+    {
+      "name": "MICROSOFT_TEAMS_REDIRECT_URI",
+      "note": "The registered redirect URI matching platform authentication settings."
+    }
+  ],
+  "caveats": [
+    "The requirement for Terms of Use and Privacy Policy URLs declared in the Teams app manifest is marked [uncertain] in the guide.",
+    "Partner verification timeline (several business days for Partner Global Account verification via CPP) is marked [uncertain] in the guide."
+  ],
+  "slug": "microsoft-teams",
+  "generated_at": "2026-12-05T19:20:19.685Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:17:42.914Z"
+}

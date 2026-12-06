@@ -1,0 +1,35 @@
+{
+  "name": "greenlight-oauth-guides",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev -p 5571",
+    "build": "next build",
+    "start": "next start -p 5571",
+    "typecheck": "tsc --noEmit",
+    "generate": "node scripts/generate.mjs",
+    "promote": "node scripts/promote.mjs",
+    "eval": "tsx --env-file=.env.local scripts/eval-checker.mts",
+    "eval:snapshot": "tsx scripts/eval-fetch.mts",
+    "eval:sources": "tsx scripts/eval-sources.mts",
+    "eval:facts": "tsx --env-file=.env.local scripts/eval-facts.mts",
+    "monitor": "tsx scripts/monitor.mts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@upstash/redis": "^1.41.1",
+    "next": "latest",
+    "playwright-core": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9"
+  }
+}

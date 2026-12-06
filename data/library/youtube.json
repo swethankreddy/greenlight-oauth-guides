@@ -1,0 +1,455 @@
+{
+  "app_name": "YouTube",
+  "company": "Google",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Creating OAuth credentials in Google Cloud is self-serve, but YouTube scopes are classified as sensitive or restricted and require formal OAuth app verification before serving more than 100 users.",
+  "tiers": [
+    {
+      "text": "Internal-only or test users (hard cap of 100 users) can authenticate without formal verification while developing.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Development & internal testing",
+      "scopes": "Any authorized YouTube scope",
+      "access": "self-serve"
+    },
+    {
+      "text": "Public access to read or manage YouTube channel data and videos requires Google OAuth app verification due to sensitive scopes.",
+      "ev": [
+        "S1",
+        "S3",
+        "S5",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on user YouTube channel data (upload, view, manage comments)",
+      "scopes": "https://www.googleapis.com/auth/youtube, https://www.googleapis.com/auth/youtube.readonly, https://www.googleapis.com/auth/youtube.upload, https://www.googleapis.com/auth/youtube.force-ssl",
+      "access": "review required"
+    },
+    {
+      "text": "YouTube partner features and content management audit require partner-specific access or Content Partner arrangements.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "use_case": "Partner assets and channel audit",
+      "scopes": "https://www.googleapis.com/auth/youtubepartner, https://www.googleapis.com/auth/youtubepartner-channel-audit",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Read and act on user YouTube channel data (upload, view, manage comments)",
+  "hands_on_min": 120,
+  "hands_on_max": 300,
+  "wait_min_days": 14,
+  "wait_max_days": 49,
+  "wait_basis": {
+    "text": "Official verification center notes 4-6 weeks for full review, and community reports indicate reviews often take 7+ weeks when sensitive scopes are requested.",
+    "ev": [
+      "S4",
+      "S9"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to Google Cloud Console, create a project, and enable the YouTube Data API v3.",
+  "steps": [
+    {
+      "text": "Sign in to Google Cloud Console with your Google account.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Sign in to Google Cloud Console",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Create or select a Google Cloud project and enable the YouTube Data API v3 from the API Library.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Enable YouTube Data API v3",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Configure the OAuth consent screen with user type External, app branding, home page URI, and privacy policy URI.",
+      "ev": [
+        "S2",
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth Consent Screen",
+      "owner": "you",
+      "minutes": 25
+    },
+    {
+      "text": "Verify ownership of your project's authorized domains in Google Search Console using the project owner/editor account.",
+      "ev": [
+        "S4",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Verify Domain in Search Console",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Create OAuth 2.0 Client IDs for your Web Application, setting authorized redirect URIs and origins.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Generate OAuth Credentials",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Add your test users (up to 100 accounts) to verify authorization code exchange and token refresh in staging.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Test Integration with Allowlisted Users",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Draft least-privilege scope justifications and prepare app demo materials adhering to Google and YouTube policies.",
+      "ev": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Prepare Justifications and Demo Materials",
+      "owner": "agent",
+      "minutes": 40
+    },
+    {
+      "text": "Submit the OAuth consent screen and selected sensitive scopes for Google App Verification.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Submit OAuth Verification",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Wait for Google Trust & Safety to review your branding, privacy policy, and scope justifications.",
+      "ev": [
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Wait for Google Review",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Submit YouTube Data API Services Audit and Quota Extension form if default quotas are insufficient.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Submit YouTube Quota Extension Form",
+      "owner": "you",
+      "minutes": 30
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Verified authorized domain ownership via Google Search Console matching the app homepage and privacy policy.",
+      "ev": [
+        "S4",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publicly accessible privacy policy hosted on the same domain as your application homepage disclosing Google user data access, usage, storage, and sharing.",
+      "ev": [
+        "S4",
+        "S6",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "App name must not contain the trademarked word 'YouTube' unless prior written approval is granted.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Demo account credentials or end-to-end video demonstrating OAuth consent and features for reviewers.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "All YouTube OAuth scopes are classified as sensitive; requesting them requires app verification before serving general users.",
+      "ev": [
+        "S3",
+        "S10"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Unverified external apps have a hard cap of 100 test users and display an unverified app warning screen to end users.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Google revokes all refresh tokens carrying YouTube scopes when a user changes their Google account password.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Offline access (access_type=offline) must be requested explicitly during authorization to obtain refresh tokens for server-side web apps.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Google enforces limits on the total number of refresh tokens issued per client-user combination.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the application privacy policy disclosures for Google user data access",
+    "Prepare scope justification documentation following principle of least privilege",
+    "Generate OAuth 2.0 authorization URLs with required parameters (scope, access_type=offline)",
+    "Implement the token exchange and token refresh logic using standard HTTP POST requests"
+  ],
+  "you_must": [
+    "Sign in to Google Cloud Console with your organization or developer account",
+    "Complete domain verification inside Google Search Console",
+    "Record and submit demo videos or provide valid demo test credentials for review",
+    "Fill out and sign the YouTube API Services Audit and Quota Extension form"
+  ],
+  "blockers": [
+    {
+      "text": "Unverified apps requesting sensitive scopes show a warning screen and block onboarding past the 100-user lifetime cap.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Complete Google OAuth App Verification from the Google Cloud Console before scaling to public production."
+    },
+    {
+      "text": "App name containing the term 'YouTube' without prior written approval triggers review rejections.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Change the API Client Name to a product-specific name that omits 'YouTube'."
+    },
+    {
+      "text": "Privacy policy hosted on a different domain or failing to link from the homepage results in verification failure.",
+      "ev": [
+        "S4",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Host your privacy policy on the same domain as your application homepage and ensure it is linked in the homepage footer."
+    }
+  ],
+  "open_questions": [
+    "Whether your specific YouTube automation workflow requires an annual CASA security assessment by a third-party assessor (can be checked in Google Cloud Console under Data Access / App Verification requirements).",
+    "The exact daily quota limit assigned upon initial creation vs quota granted via the YouTube Quota Extension review."
+  ],
+  "slug": "youtube",
+  "input": "YouTube",
+  "generated_at": "2026-12-05T19:08:54.463Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://console.cloud.google.com/apis/credentials",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/youtube/data/guides/authentication",
+      "title": "Implement authorization | YouTube Data API | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9170,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://support.google.com/cloud/answer/13463073",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3193,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "title": "Restricted scope verification | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://support.google.com/cloud/answer/13463073?hl=en",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3192,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://support.google.com/youtube/contact/yt_api_form?hl=en",
+      "title": "support.google.com",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "title": "OAuth app state overview | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6990,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.privacypolicyurl.com/how-to/google-oauth-app-verification-privacy-policy-how-to",
+      "title": "Google OAuth App Verification Privacy Policy Requirements: Same Domain as Your Homepage, Linked From the Consent Screen",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5240,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://security.googlecloudcommunity.com/cloud-security-foundation-7/oauth-app-verification-stuck-under-review-7-weeks-blocking-calendar-scope-for-production-users-8286",
+      "title": "OAuth app verification stuck \"under review\" 7+ weeks, blocking Calendar scope for production users | Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3004,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.getphyllo.com/post/youtube-oauth-scopes",
+      "title": "YouTube OAuth Scopes Explained for Creator Data",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-570055463:1796497716947370",
+      "title": "Google Cloud Platform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 248,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://www.reddit.com/r/SaaS/comments/1wbasx0/hit_the_final_boss_of_saas_google_restricted/",
+      "title": "Reddit",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 8,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.youtube.com/watch?v=e_hFSSsIfp4",
+      "title": "How to Pass Google CASA Assessment (Cloud App Security for SaaS + Gmail API) - YouTube",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 318,
+      "accessed_at": "2026-12-05T19:08:37.783Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-267871580:1796497693470153",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "youtube-mxaschyb-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:08:21.350Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://console.cloud.google.com/apis/credentials/oauthclient",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials/oauthclient&followup=https://console.cloud.google.com/apis/credentials/oauthclient&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1122860009:1796497702117873",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials/oauthclient → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "youtube-mxascodg-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:08:29.668Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

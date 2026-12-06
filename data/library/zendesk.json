@@ -1,0 +1,419 @@
+{
+  "app_name": "Zendesk",
+  "company": "Zendesk, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Multi-tenant OAuth requires registering a local client in a test account and submitting it for Zendesk review to convert into a global OAuth client.",
+  "tiers": [
+    {
+      "text": "Single-tenant internal app using a local OAuth client created in Admin Center; no external accounts can authenticate.",
+      "ev": [
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Internal agency/tool for a single Zendesk subdomain",
+      "scopes": "Configured via local client (e.g. tickets, users, read/write)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Multi-tenant public or integration app using a Global OAuth client; Zendesk Marketplace operations review is required to convert the local client to global and configure allowed scopes.",
+      "ev": [
+        "S2",
+        "S3",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "AI agent reading and acting on external customer Zendesk tickets across multiple subdomains",
+      "scopes": "Allowed scopes configured by Zendesk (e.g., tickets:read, tickets:write, users:read)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "AI agent reading and acting on external customer Zendesk tickets across multiple subdomains",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 7,
+  "wait_max_days": 21,
+  "wait_basis": {
+    "text": "Zendesk documents an expected turnaround time of 1 to 3 weeks for new app submissions.",
+    "ev": [
+      "S10"
+    ],
+    "unsure": false
+  },
+  "next_step": "Sign up for a developer/sponsored Zendesk account with a d3v- subdomain and configure your local OAuth client.",
+  "steps": [
+    {
+      "text": "Create a Zendesk developer/sponsored test account ensuring the subdomain uses the d3v- prefix.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Set up developer account",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "In Admin Center, navigate to Apps and integrations > APIs > OAuth Clients and create a local client with client kind Confidential, an Identifier prefixed with 'zdg-', and complete all optional fields (name, description, company, logo, redirect URLs).",
+      "ev": [
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Create local OAuth client",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Immediately copy the client secret and unique identifier; full secret access is hidden once saved, and local admin access is lost after conversion to global.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Save client credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Implement OAuth 2.0 authorization code grant with token expiration and refresh token handling in your AI agent backend.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth flow and refresh logic",
+      "owner": "agent",
+      "minutes": 60
+    },
+    {
+      "text": "Register your organization on the Zendesk Marketplace developer portal (apps.zendesk.com).",
+      "ev": [
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Register Marketplace organization",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Navigate to the Global OAuth section in the Marketplace portal and submit the Request New OAuth form detailing your d3v- subdomain, zdg- identifier, and requested least-privilege scopes.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Submit Global OAuth client request",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Wait for Zendesk Marketplace Operations review and approval (typically 1 to 3 weeks).",
+      "ev": [
+        "S2",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Marketplace operations review",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Once approved, claim the global client in the Marketplace portal using your identifier and the first 6 characters of your client secret, then associate it with your integration app.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Claim global client and associate app",
+      "owner": "you",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A sponsored development account with a subdomain prefixed by 'd3v-'.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "OAuth Unique Identifier must start with 'zdg-' and represent your product/business.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "All fields on the local OAuth client form must be completed, even those marked optional (e.g., description, logo, company).",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A public privacy policy URL if listing or submitting an app in the Marketplace.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Disclosure in the listing of what Zendesk data the app accesses and for what purpose.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Zendesk prohibits customers from sharing raw API tokens or regular local OAuth tokens with third-party multi-tenant apps; multi-tenant apps must use global OAuth.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Zendesk sets 'allowed scopes' on global clients; requesting any scope not configured during approval fails immediately with HTTP 400 invalid_scope.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Once converted to a global OAuth client, you lose direct editing access in your local Admin Center; scope modifications require contacting Zendesk Support.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Zendesk logins are tenant-specific: your app must know or collect the customer's specific subdomain to direct them to the correct authorization URL.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Global OAuth clients cannot be used across different product suites interchangeably; for Zendesk Sell, a separate Multi-User Application registration is required.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft OAuth 2.0 authorization code exchange and refresh token endpoints",
+    "Format API requests with least-privilege scopes (e.g., tickets:read, tickets:write)",
+    "Generate manifest and asset configurations required for Marketplace app submissions"
+  ],
+  "you_must": [
+    "Sign up for a Zendesk developer account and create the initial local client in Admin Center",
+    "Copy and securely store the client secret upon initial creation before it is masked",
+    "Log into apps.zendesk.com and submit the Global OAuth conversion request and legal disclosures"
+  ],
+  "blockers": [
+    {
+      "text": "Submitting a Global OAuth request from a non-d3v subdomain account.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Request a sponsored developer account that provisions a subdomain starting with 'd3v-' before creating the local client."
+    },
+    {
+      "text": "Using a local client identifier that does not begin with 'zdg-' or uses a generic placeholder name.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Re-create the local OAuth client with an identifier matching 'zdg-<your-app-or-company-name>'."
+    },
+    {
+      "text": "Requesting scopes during OAuth authorization that exceed the allowed scopes configured by Zendesk on your global client.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Contact Zendesk Support under Option 2 mentioning 'global oauth allowed scopes' along with your client ID to update permitted scopes."
+    }
+  ],
+  "open_questions": [
+    "Whether an integration app distributed via direct link without a public Marketplace directory listing still requires complete packaging in a ZIP file or just the Global OAuth client approval (verify in apps.zendesk.com portal documentation)."
+  ],
+  "slug": "zendesk",
+  "input": "Zendesk",
+  "generated_at": "2026-12-05T18:19:54.203Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.zendesk.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.zendesk.com/documentation/",
+      "title": "Documentation Home | Zendesk Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3909,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/set-up-a-global-oauth-client/",
+      "title": "Set up a global OAuth client | Zendesk Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7189,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.zendesk.com/documentation/marketplace/",
+      "title": "Zendesk Marketplace | Zendesk Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4370,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://hoop.dev/blog/zendesk-global-oauth-client",
+      "title": "Zendesk Global OAuth Client",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6356,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.guideflow.com/tutorial/how-to-create-an-oauth-client-in-zendesk",
+      "title": "How to create an OAuth client in Zendesk - Guideflow Tutorials",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2680,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://support.zendesk.com/hc/en-us/articles/4408845965210-Using-OAuth-authentication-with-your-application",
+      "title": "Using OAuth authentication with your application – Zendesk help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.eesel.ai/blog/zendesk-oauth-app-creation",
+      "title": "How to create a Zendesk OAuth app: A complete guide for 2026 | eesel AI",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.zendesk.com/documentation/apps/app-developer-guide/managing-global-oauth-clients-and-app-associations/",
+      "title": "Managing global OAuth clients and app associations | Zendesk Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2435,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://ejnlabs.com/technologies/zendesk-app-penetration-testing/",
+      "title": "Zendesk App Penetration Testing UK, From £2,250 | EJN Labs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.zendesk.com/documentation/marketplace/publishing-to-the-marketplace/submit-your-app/",
+      "title": "Submit your app | Zendesk Developer Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 11266,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developer.zendesk.com/documentation/ticketing/using-the-zendesk-api/oauth-clients/",
+      "title": "https://developer.zendesk.com/documentation/ticketing/using-the-zendesk-api/oauth-clients/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developer.zendesk.com/documentation/ticketing/using-the-zendesk-api/set-up-a-global-oauth-client/",
+      "title": "https://developer.zendesk.com/documentation/ticketing/using-the-zendesk-api/set-up-a-global-oauth-client/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://developer.zendesk.com/documentation/ticketing/using-the-zendesk-api/oauth-reference/",
+      "title": "https://developer.zendesk.com/documentation/ticketing/using-the-zendesk-api/oauth-reference/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:34.660Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.zendesk.com",
+      "final_url": "https://developer.zendesk.com/documentation/",
+      "title": "Documentation Home | Zendesk Developer Docs",
+      "login_wall": false,
+      "observation": "Opened https://developer.zendesk.com/ → landed on https://developer.zendesk.com/documentation/ (“Documentation Home | Zendesk Developer Docs”). No sign-in wall; page content was readable. Headings: DOCUMENTATION | CAPABILITIES | WEB, IOS, ANDROID AND UNITY SDKS | EXTENSIONS | Develop on the Zendesk Platform | Create a developer account. Buttons/links: Search\n/ | Web | Android | iOS | Unity | Create and manage tickets | Manage your Knowledge Base | Integrate your own call center solution.",
+      "shot": "zendesk-mxaqld60-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:19:16.252Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://apps.zendesk.com",
+      "final_url": "https://apps.zendesk.com/",
+      "title": "Zendesk Marketplace Portal",
+      "login_wall": false,
+      "observation": "Opened https://apps.zendesk.com/ → landed on https://apps.zendesk.com/ (“Zendesk Marketplace Portal”). No sign-in wall; page content was readable. Headings: Build and grow your brand on Zendesk. Buttons/links: Sign in | Create an account.",
+      "shot": "zendesk-mxaqljv0-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:19:24.716Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “A public privacy policy URL if listing or submitting an app in the Marketplace.…”: S10 states: 'If you have a privacy policy, enter the full URL here.' It does not require a privacy policy or say a public privacy policy is strictly required.",
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

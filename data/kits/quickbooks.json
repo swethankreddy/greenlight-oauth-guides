@@ -1,0 +1,66 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must match exactly"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "com.intuit.quickbooks.accounting",
+      "purpose": "Read and write accounting entities such as invoices, bills, customers, and journal entries",
+      "justification": "This scope is required to read and write core accounting records including invoices, bills, customers, and journal entries for the authorizing QuickBooks Online company. The application synchronizes these records with the user's agent workflow to automate accounting operations. Access is restricted to the specific realmId authorized by the user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "What is the functionality of your app and why does it need access to accounting data?",
+      "draft": "The application provides an agent-driven integration that reads and writes accounting entities such as invoices, bills, customers, and journal entries directly within QuickBooks Online. Access to accounting data is necessary to automate bookkeeping and record-keeping operations for the authorized company."
+    },
+    {
+      "question": "How is authorized QuickBooks company data accessed and retained?",
+      "draft": "Data is accessed via OAuth bearer tokens paired with the specific realmId returned during authorization. Access tokens are used within their 60-minute lifecycle and refreshed using rolling tokens. Data is retained and utilized strictly to execute operations for the authorized QuickBooks Online company."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Compliance with updated Intuit Developer Terms of Service and Intuit App Partner Program requirements."
+  ],
+  "env": [
+    {
+      "name": "QUICKBOOKS_CLIENT_ID",
+      "note": "Client ID retrieved from Keys & Credentials"
+    },
+    {
+      "name": "QUICKBOOKS_CLIENT_SECRET",
+      "note": "Client Secret retrieved from Keys & Credentials"
+    },
+    {
+      "name": "QUICKBOOKS_REDIRECT_URI",
+      "note": "Configured OAuth redirect URI matching portal registration"
+    },
+    {
+      "name": "QUICKBOOKS_REALM_ID",
+      "note": "Company ID returned during OAuth authorization, required on every API call"
+    }
+  ],
+  "caveats": [
+    "The requirement of a review process via the App Assessment Questionnaire to unblock production access is marked [uncertain] in the guide.",
+    "Token expiration timings (60-minute access token, 100-day rolling refresh token) and rate limits (500 requests/minute, 10 concurrent requests/realmId) are marked [uncertain] in the guide.",
+    "The inability to remove scopes once added to the portal is marked [uncertain] in the guide."
+  ],
+  "slug": "quickbooks",
+  "generated_at": "2026-12-05T19:20:23.293Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:25:41.416Z"
+}

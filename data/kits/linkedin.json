@@ -1,0 +1,78 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "LinkedIn Page",
+      "value": "{{LINKEDIN_PAGE_URL}}",
+      "note": "Must associate an active LinkedIn Company Page."
+    },
+    {
+      "field": "Privacy policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must describe data collection, storage, and handling."
+    },
+    {
+      "field": "App logo",
+      "value": "{{LOGO_URL}}",
+      "note": "Must be a square logo of at least 100x100 pixels."
+    },
+    {
+      "field": "API Terms of Use",
+      "value": "Accepted",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "profile",
+      "purpose": "Read basic profile information of the member",
+      "justification": "Allows the application to retrieve the authenticated user's basic profile details to personalize their account experience. Data is accessed via standard OpenID Connect endpoints solely to identify the user. Access is requested alongside sign-in.",
+      "in_guide": true
+    },
+    {
+      "scope": "email",
+      "purpose": "Read the member's email address",
+      "justification": "Enables the application to obtain the member's verified email address for account association and identity verification. The email is retrieved during login to connect their user profile securely.",
+      "in_guide": true
+    },
+    {
+      "scope": "openid",
+      "purpose": "Authenticate the member using OpenID Connect",
+      "justification": "Used to authenticate the member via OpenID Connect protocols and issue an ID token verifying user identity. This provides secure, federated login for the application.",
+      "in_guide": true
+    },
+    {
+      "scope": "w_member_social",
+      "purpose": "Post updates on behalf of the member",
+      "justification": "Permits the application to publish social updates directly to the member's LinkedIn feed on their behalf. Content is posted only at the direct instruction of the authenticated user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Details of user data collection, storage, and handling practices."
+  ],
+  "env": [
+    {
+      "name": "LINKEDIN_CLIENT_ID",
+      "note": "Client ID found under the Auth tab"
+    },
+    {
+      "name": "LINKEDIN_CLIENT_SECRET",
+      "note": "Client Secret found under the Auth tab"
+    }
+  ],
+  "caveats": [],
+  "slug": "linkedin",
+  "generated_at": "2026-12-05T19:20:12.163Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T16:14:45.184Z"
+}

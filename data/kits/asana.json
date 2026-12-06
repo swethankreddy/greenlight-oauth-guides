@@ -1,0 +1,103 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "App purpose",
+      "value": "AI agent integration to read and act on user tasks, projects, and workspaces.",
+      "note": ""
+    },
+    {
+      "field": "Redirect URL",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must be HTTPS for non-native web applications"
+    },
+    {
+      "field": "Distribution",
+      "value": "Any workspace",
+      "note": "allows external users from any Asana domain to authorize"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "urn:ietf:wg:oauth:2.0:oob"
+  ],
+  "scopes": [
+    {
+      "scope": "tasks:read",
+      "purpose": "Read user tasks",
+      "justification": "Allows the agent to view assigned and existing tasks to provide task context and summaries to the user. Without this scope, the agent cannot access task details requested by the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "tasks:write",
+      "purpose": "Create and update user tasks",
+      "justification": "Enables the agent to create new tasks and update existing task details on behalf of the user. This is necessary for executing user-requested task management actions.",
+      "in_guide": true
+    },
+    {
+      "scope": "tasks:delete",
+      "purpose": "Delete user tasks",
+      "justification": "Allows the agent to remove tasks when explicitly requested by the user. This ensures complete task lifecycle management.",
+      "in_guide": true
+    },
+    {
+      "scope": "projects:read",
+      "purpose": "Read project details and lists",
+      "justification": "Enables the agent to retrieve projects within workspaces so users can organize and associate tasks correctly. This is required to identify target projects for user operations.",
+      "in_guide": true
+    },
+    {
+      "scope": "projects:write",
+      "purpose": "Create and update projects",
+      "justification": "Allows the agent to create or modify projects when directed by the user. This supports organizing tasks into relevant project structures.",
+      "in_guide": true
+    },
+    {
+      "scope": "users:read",
+      "purpose": "Read user profile and workspace user information",
+      "justification": "Allows the agent to verify the authorized user and assign tasks to relevant team members within the workspace. This is necessary for properly assigning task ownership.",
+      "in_guide": true
+    },
+    {
+      "scope": "workspaces:read",
+      "purpose": "Read available workspaces",
+      "justification": "Allows the agent to list and identify accessible workspaces for the user. This is essential to ensure actions and tasks are created within the correct workspace.",
+      "in_guide": true
+    },
+    {
+      "scope": "attachments:write",
+      "purpose": "Upload task and project attachments",
+      "justification": "Permits the agent to attach relevant documents and context files to tasks or projects. This enables full integration when user workflows require attaching generated assets.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "ASANA_CLIENT_ID",
+      "note": "Obtained from the OAuth tab in Developer Console"
+    },
+    {
+      "name": "ASANA_CLIENT_SECRET",
+      "note": "Obtained from the OAuth tab in Developer Console"
+    },
+    {
+      "name": "ASANA_REDIRECT_URI",
+      "note": "The registered HTTPS redirect URL or urn:ietf:wg:oauth:2.0:oob"
+    }
+  ],
+  "caveats": [
+    "The guide offers granular scopes or legacy 'Full permissions'. The narrower granular scopes (tasks:read, tasks:write, tasks:delete, projects:read, projects:write, users:read, workspaces:read, attachments:write) were selected to adhere to minimum privilege.",
+    "Review answers and demo video scripts are omitted because access for the headline tier is self-serve when distribution is set to 'Any workspace'; review and demo videos are only required for public App Directory listing or native UI App Components."
+  ],
+  "slug": "asana",
+  "generated_at": "2026-12-05T19:19:43.964Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:20:02.057Z"
+}

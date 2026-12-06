@@ -1,0 +1,95 @@
+{
+  "portal_fields": [
+    {
+      "field": "App / Integration Key Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must be re-entered in production after Go-Live promotion."
+    },
+    {
+      "field": "Integration Classification",
+      "value": "Public Integration",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "signature",
+      "purpose": "Read and send documents on external users' DocuSign accounts",
+      "justification": "Required to execute core e-signature capabilities on behalf of connecting users, allowing the agent to read and send documents on their accounts via the DocuSign API.",
+      "in_guide": true
+    },
+    {
+      "scope": "extended",
+      "purpose": "Obtain refresh tokens with a renewed 30-day lifetime",
+      "justification": "Required to maintain persistent connectivity for autonomous agent actions by issuing refresh tokens with a renewed full 30-day lifetime instead of expiring with the initial login.",
+      "in_guide": true,
+      "warning": "Requesting the extended scope during Authorization Code Grant issues a refresh token with a renewed full 30-day lifetime instead of retaining the original login expiry."
+    },
+    {
+      "scope": "openid",
+      "purpose": "Authenticate user identity during the OAuth flow",
+      "justification": "Required to verify the connecting user's identity and account context during OAuth 2.0 authorization.",
+      "in_guide": true
+    },
+    {
+      "scope": "impersonation",
+      "purpose": "Allow the agent to act autonomously on behalf of users",
+      "justification": "Required to perform background API actions and document operations autonomously on behalf of external users once one-time consent is obtained.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "What is the intended use of this integration and why are these scopes requested?",
+      "draft": "This is a multi-tenant public integration where external DocuSign customers connect and authorize our AI agent via OAuth. The integration uses the signature scope to read and send documents on the user's account, extended to maintain operational refresh tokens, openid to authenticate connecting accounts, and impersonation to perform automated document actions."
+    },
+    {
+      "question": "How does the application authenticate and interact with DocuSign?",
+      "draft": "The application authenticates using OAuth 2.0 against DocuSign's production account service. It performs multi-tenant API operations on behalf of external authorized users according to their permissions."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "DOCUSIGN_INTEGRATION_KEY",
+      "note": "Integration key / Client ID generated in Developer Console and duplicated to production."
+    },
+    {
+      "name": "DOCUSIGN_CLIENT_SECRET",
+      "note": "Secret key generated in demo and regenerated in production for Authorization Code Grant."
+    },
+    {
+      "name": "DOCUSIGN_RSA_PRIVATE_KEY",
+      "note": "Private key generated if using JWT Grant authentication."
+    },
+    {
+      "name": "DOCUSIGN_REDIRECT_URI",
+      "note": "Registered OAuth callback URI."
+    },
+    {
+      "name": "DOCUSIGN_AUTH_SERVER",
+      "note": "OAuth server base URL (account-d.docusign.com for demo, account.docusign.com for production)."
+    },
+    {
+      "name": "DOCUSIGN_API_BASE_PATH",
+      "note": "API base path (demo.docusign.net for demo, regional server base paths for production)."
+    }
+  ],
+  "caveats": [
+    "DocuSign Partner Program onboarding timeline (stated as 1 to 4 weeks) and the standard Go-Live manual review window (24–48 hours) are marked [uncertain] in the guide; verify approval timelines directly with DocuSign Partner support.",
+    "Partner approval requirements and validation steps rely partly on an uncertain statement; confirm exact Partner Program requirements prior to submitting the Go-Live request."
+  ],
+  "slug": "docusign",
+  "generated_at": "2026-12-05T19:19:47.317Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T17:18:11.076Z"
+}

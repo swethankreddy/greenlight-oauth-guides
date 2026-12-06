@@ -1,0 +1,90 @@
+{
+  "portal_fields": [
+    {
+      "field": "App/Power-Up Container Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Security Type",
+      "value": "Confidential",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "must be HTTPS"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback",
+    "http://localhost:{{PORT}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "read:board:trello",
+      "purpose": "Read boards and cards data for the agent",
+      "justification": "Allows the agent to view boards and cards to assist users with their tasks. Required to fetch context on Trello boards and items.",
+      "in_guide": true
+    },
+    {
+      "scope": "write:board:trello",
+      "purpose": "Act on and modify boards and cards",
+      "justification": "Enables the agent to create and update cards or lists directly on behalf of the user. Essential for acting on board tasks.",
+      "in_guide": true
+    },
+    {
+      "scope": "read:organization:trello",
+      "purpose": "Read workspace and organization data",
+      "justification": "Permits the agent to inspect workspace details and structure to accurately locate relevant boards. Needed for multi-board discovery.",
+      "in_guide": true
+    },
+    {
+      "scope": "write:organization:trello",
+      "purpose": "Update workspace and organization data",
+      "justification": "Allows the agent to modify workspace settings or metadata when instructed by the user. Necessary for managing workspace resources.",
+      "in_guide": true
+    },
+    {
+      "scope": "read:member:trello",
+      "purpose": "Read member data and user profile info",
+      "justification": "Used to identify the connected user and member assignments on cards. Ensures actions are attributed and scoped appropriately.",
+      "in_guide": true
+    },
+    {
+      "scope": "write:member:trello",
+      "purpose": "Update member data",
+      "justification": "Enables the agent to update member-related information on boards or cards as requested by the user. Needed for member profile updates.",
+      "in_guide": true
+    },
+    {
+      "scope": "offline_access",
+      "purpose": "Obtain a refresh token for background access",
+      "justification": "Allows the agent to maintain authorization and obtain fresh access tokens when working with boards without requiring re-authentication every hour.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Trello data privacy compliance",
+    "Personal data and GDPR storage requirements when storing user data"
+  ],
+  "env": [
+    {
+      "name": "TRELLO_CLIENT_ID",
+      "note": "Client ID generated in the OAuth 2.0 settings"
+    },
+    {
+      "name": "TRELLO_CLIENT_SECRET",
+      "note": "Client Secret generated in the OAuth 2.0 settings"
+    }
+  ],
+  "caveats": [
+    "The offline_access scope must be included in the authorization URL parameter to get a refresh token, as it does not appear as a selectable checkbox in the portal UI."
+  ],
+  "slug": "trello",
+  "generated_at": "2026-12-05T19:20:38.982Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:20:37.143Z"
+}

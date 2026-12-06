@@ -1,0 +1,93 @@
+{
+  "portal_fields": [
+    {
+      "field": "User type",
+      "value": "External",
+      "note": ""
+    },
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "User support email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "Authorized domains",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "Ownership must be verified in Google Search Console by an Owner or Editor of the Cloud project."
+    },
+    {
+      "field": "Application home page",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Must be hosted on your verified domain."
+    },
+    {
+      "field": "Application privacy policy link",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be hosted on your verified domain."
+    },
+    {
+      "field": "Authorized redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must be HTTPS."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/spreadsheets",
+      "purpose": "Read and write user spreadsheets for arbitrary external users.",
+      "justification": "Our application allows users to automate the creation, reading, and updating of spreadsheet data directly within their connected Google Sheets. The read/write scope is required to both pull current sheet data and write back user-authorized changes. Narrower read-only scopes cannot fulfill the write requirements of this feature.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Why are the requested sensitive scopes necessary, and why can narrower scopes not suffice?",
+      "draft": "Our application needs to read and write spreadsheet data directly to fulfill the user's explicit workflow requests. The read-only scope (https://www.googleapis.com/auth/spreadsheets.readonly) is insufficient because the service must also update and write new rows and data to user spreadsheets. Narrower scopes do not permit modification of spreadsheet records."
+    }
+  ],
+  "demo_video_script": [
+    "Open a web browser and display the application's login or integration page.",
+    "Click the OAuth connect button to initiate authentication, clearly showing the full Google OAuth URL including the client ID in the browser address bar.",
+    "Display the Google OAuth consent screen, showing the app name and requested spreadsheet permissions matching the console configuration.",
+    "Complete authentication and return to the application.",
+    "Demonstrate functional spreadsheet usage in English by showing the app actively reading and writing data to a user spreadsheet."
+  ],
+  "privacy_checklist": [
+    "Hosted on the verified domain.",
+    "Disclose how Google user data is accessed.",
+    "Disclose how Google user data is used.",
+    "Disclose how Google user data is stored.",
+    "Disclose how Google user data is shared."
+  ],
+  "env": [
+    {
+      "name": "GOOGLE_SHEETS_CLIENT_ID",
+      "note": "OAuth 2.0 Web application Client ID from Google Cloud Console"
+    },
+    {
+      "name": "GOOGLE_SHEETS_CLIENT_SECRET",
+      "note": "OAuth 2.0 Web application Client Secret from Google Cloud Console"
+    },
+    {
+      "name": "GOOGLE_SHEETS_REDIRECT_URI",
+      "note": "HTTPS callback URL registered under Authorized redirect URIs"
+    }
+  ],
+  "caveats": [
+    "The guide lists both https://www.googleapis.com/auth/spreadsheets and https://www.googleapis.com/auth/spreadsheets.readonly for the headline tier; only the read/write scope was included as minimum required since it subsumes read capabilities, avoiding redundant sensitive scope review requests.",
+    "The step to create a project and enable the API is marked [uncertain] in the guide; double-check that the Google Sheets API is properly enabled on the target project.",
+    "Internal bypass rules for Google Workspace are marked [uncertain] in the guide, but this kit configures an External user type as required for arbitrary external users."
+  ],
+  "slug": "google-sheets",
+  "generated_at": "2026-12-05T19:20:05.825Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:07:58.745Z"
+}

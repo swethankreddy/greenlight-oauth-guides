@@ -1,0 +1,74 @@
+{
+  "portal_fields": [
+    {
+      "field": "App Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Development Slack Workspace",
+      "value": "{{DEVELOPMENT_WORKSPACE}}",
+      "note": "A development Slack workspace is required to own the app during initial setup."
+    },
+    {
+      "field": "Redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "All OAuth redirect URLs, event URLs, and interaction endpoints must support SSL (HTTPS)."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "channels:history",
+      "purpose": "Read conversation data in public channels",
+      "justification": "Allows the agent to read message history in public channels to understand context and act on user requests. This scope is essential for processing conversation data within the workspace. It only accesses messages in channels where the app has been added.",
+      "in_guide": true
+    },
+    {
+      "scope": "channels:read",
+      "purpose": "View basic channel information",
+      "justification": "Enables the agent to list and identify public channels within the workspace. This is necessary to determine context and locate relevant conversation channels. It does not provide access to private channels.",
+      "in_guide": true
+    },
+    {
+      "scope": "chat:write",
+      "purpose": "Post messages in channels",
+      "justification": "Allows the agent to send automated responses and notifications to channels on behalf of the application. It is required to post replies to workspace queries. Access is limited to channels where the integration is permitted.",
+      "in_guide": true
+    },
+    {
+      "scope": "incoming-webhook",
+      "purpose": "Post messages to specific channels via webhook",
+      "justification": "Provides an incoming webhook URL to post automated status updates and messages to a designated channel. This allows asynchronous notifications to be delivered reliably. The destination channel is selected during installation.",
+      "in_guide": true
+    },
+    {
+      "scope": "commands",
+      "purpose": "Add slash commands",
+      "justification": "Allows users to trigger agent actions directly using custom slash commands. This enables immediate user interaction from within the chat interface. It only activates when explicitly invoked by a user.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "SLACK_CLIENT_ID",
+      "note": "Client ID issued in the Slack API app dashboard"
+    },
+    {
+      "name": "SLACK_CLIENT_SECRET",
+      "note": "Client Secret issued in the Slack API app dashboard"
+    }
+  ],
+  "caveats": [
+    "The guide notes as uncertain whether new unlisted commercial apps face tighter rate limits on conversations.history and conversations.replies (1 request per minute) compared to listed Marketplace apps. Verify actual rate limits if high conversation volume is expected."
+  ],
+  "slug": "slack",
+  "generated_at": "2026-12-05T19:20:28.318Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T16:12:41.204Z"
+}

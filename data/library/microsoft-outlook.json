@@ -1,0 +1,418 @@
+{
+  "app_name": "Microsoft Outlook",
+  "company": "Microsoft",
+  "supports_oauth": "yes",
+  "difficulty": 5,
+  "band": "partner-gated",
+  "one_liner": "Accessing Outlook mail on behalf of multi-tenant work or school users requires linking a vetted Microsoft AI Cloud Partner Program account (Publisher Verification), otherwise users in foreign tenants are blocked by risk-based step-up consent policies.",
+  "tiers": [
+    {
+      "text": "Delegated access for personal Microsoft accounts (Outlook.com) using basic profile and mail permissions works via self-serve consent prompts without requiring publisher verification.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Personal Outlook.com mail read and send",
+      "scopes": "User.Read, Mail.Read, Mail.Send, offline_access",
+      "access": "self-serve"
+    },
+    {
+      "text": "Accessing mail data for multi-tenant enterprise/work accounts requires Publisher Verification via a verified Microsoft AI Cloud Partner Program account; unverified apps requesting mail permissions are blocked by risk-based step-up consent.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Multi-tenant work or school email access (AI agent acting on behalf of users)",
+      "scopes": "User.Read, Mail.Read, Mail.ReadWrite, Mail.Send, offline_access",
+      "access": "partner-gated"
+    },
+    {
+      "text": "Application permissions (daemon/app-only access across the entire organization without a signed-in user) require tenant-wide Global Administrator or Privileged Role Administrator consent.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Tenant-wide background daemon access",
+      "scopes": "Mail.Read.All, Mail.ReadWrite.All",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Multi-tenant work or school email access (AI agent acting on behalf of users)",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 3,
+  "wait_max_days": 30,
+  "wait_basis": {
+    "text": "Publisher verification linking takes minutes once partner account vetting is complete, but Microsoft AI Cloud Partner Program organizational vetting typically takes days to weeks depending on business verification checks.",
+    "ev": [
+      "S3",
+      "S4"
+    ],
+    "unsure": true
+  },
+  "next_step": "Enroll your business in the Microsoft AI Cloud Partner Program and register a multi-tenant app registration in Microsoft Entra admin center.",
+  "steps": [
+    {
+      "text": "Go to Microsoft Entra admin center, authenticate with MFA, and register a new multi-tenant application supporting appropriate account types.",
+      "ev": [
+        "S1",
+        "S3",
+        "A1"
+      ],
+      "unsure": true,
+      "title": "Register Entra ID App",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Configure delegated permissions (Mail.Read, Mail.Send, Mail.ReadWrite, offline_access, User.Read) and set redirect URIs.",
+      "ev": [
+        "S1",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Configure Scopes and Redirects",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Enroll your company in the Microsoft AI Cloud Partner Program (CPP) using your organization's legal entity information and obtain a Partner Global Account (PGA) Partner One ID.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Join Microsoft AI Cloud Partner Program",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Wait for Microsoft Partner Center to verify your organization's legal identity and documentation.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": true,
+      "title": "Wait for Partner Program Legal Vetting",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Set up and verify a custom publisher domain on your Entra tenant (cannot be *.onmicrosoft.com) that matches the email domain used during CPP account verification.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Configure Publisher Domain",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "In the Entra admin center under Branding & properties, enter your verified Partner One ID and click Verify and save.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Apply Publisher Verification to App",
+      "owner": "you",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A verified Microsoft AI Cloud Partner Program (CPP) Partner Global Account (PGA) Partner One ID.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The app must be registered with a Microsoft Entra work or school account (not a personal Microsoft account).",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A custom publisher domain configured on the app registration matching the email domain used during CPP account verification or a DNS-verified custom domain on the tenant (cannot be *.onmicrosoft.com).",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The user performing verification must have Application Administrator or Cloud Application Administrator in Entra ID, Partner Admin or Account Admin in Partner Center, and must sign in using multifactor authentication (MFA).",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Acceptance of the Microsoft identity platform for developers Terms of Use.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Due to risk-based step-up consent introduced in November 2020, multitenant apps registered after that date that request scopes beyond basic sign-in (like Mail.Read) cannot be consented to by users in other tenants unless publisher verified.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Even with Publisher Verification, customer tenant admins can configure strict user consent policies requiring tenant admin consent for all external apps or high-privilege scopes.",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publisher verification is not supported in Azure AD B2C tenants or sovereign national cloud tenants.",
+      "ev": [
+        "S3",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publisher verification only verifies organizational authenticity with a blue badge; it is not an application security review or Microsoft 365 App Certification.",
+      "ev": [
+        "S3",
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the OAuth 2.0 authorization URL and token exchange requests using Microsoft Graph endpoints.",
+    "Formulate code to store, refresh, and rotate access tokens received using offline_access.",
+    "Construct API payloads to query, read, and send mail via Microsoft Graph endpoints."
+  ],
+  "you_must": [
+    "Sign in to the Entra admin center and Partner Center using MFA.",
+    "Complete legal business entity verification for the Microsoft AI Cloud Partner Program.",
+    "Configure DNS records for the custom publisher domain on your Entra tenant.",
+    "Associate the verified Partner One ID in the Branding & properties blade of the app registration."
+  ],
+  "blockers": [
+    {
+      "text": "Users from outside your Entra tenant see an unverified publisher warning and are blocked from consenting to Mail.Read/Mail.Send due to risk-based step-up consent.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Complete Publisher Verification by associating a verified Microsoft AI Cloud Partner Program account with the app registration."
+    },
+    {
+      "text": "The organization's IT admin policy completely restricts non-admin consent even for verified apps.",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Implement an admin consent URL workflow or prompt users to request approval from their organization's Global Administrator."
+    },
+    {
+      "text": "Publisher domain is set to *.onmicrosoft.com or does not match the verified partner account email domain.",
+      "ev": [
+        "S3",
+        "S4",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Add and verify a custom domain via DNS in the Entra tenant and set it as the app's publisher domain."
+    }
+  ],
+  "open_questions": [
+    "What specific external documentation or business proof does Microsoft Partner Center demand during business verification if automatic vetting fails?",
+    "Does Microsoft place any specific API rate limits on personal Microsoft accounts vs. enterprise Microsoft 365 mailboxes when syncing messages in bulk?"
+  ],
+  "slug": "microsoft-outlook",
+  "input": "Microsoft Outlook",
+  "generated_at": "2026-12-05T18:17:48.175Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://entra.microsoft.com/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+      "title": "Get access on behalf of a user - Microsoft Graph | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+      "title": "Microsoft Graph permissions reference - Microsoft Graph | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "title": "Publisher verification overview - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8005,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+      "title": "Mark an app as publisher verified - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4257,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://supermail.best/docs/guides/microsoft-graph-mail-publisher-verification",
+      "title": "https://supermail.best/docs/guides/microsoft-graph-mail-publisher-verification",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5321,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-overview",
+      "title": "Overview of Microsoft Graph permissions - Microsoft Graph | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.nylas.com/docs/provider-guides/microsoft/verification-guide/",
+      "title": "Microsoft publisher verification guide | Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2604,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://safeguard.sh/resources/blog/entra-publisher-verification-what-the-badge-proves",
+      "title": "Entra verified publisher badge: what it proves and what it",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5210,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/6027526/microsoft-graph-outlook-email-api-production-and-s",
+      "title": "Microsoft Graph Outlook Email API Production and Security Requirements - Microsoft Q&A",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5466,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://learn.microsoft.com/en-us/answers/questions/519137/publisher-verification-successful-still-unverified",
+      "title": "Publisher verification successful, still \"unverified\" on privacy settings - Microsoft Q&A",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3569,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-and-permissions-in-identity-platform",
+      "title": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-and-permissions-in-identity-platform",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://entra.microsoft.com/",
+      "title": "Microsoft Entra admin center",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 28,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://stackoverflow.com/questions/42029389/does-the-permission-mail-read-really-mean-mail-read-all-in-the-microsoft-gra",
+      "title": "https://stackoverflow.com/questions/42029389/does-the-permission-mail-read-really-mean-mail-read-all-in-the-microsoft-gra",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:17:27.758Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://entra.microsoft.com/",
+      "final_url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2F.default%20openid%20profile%20offline_access&redirect_uri=https%3A%2F%2Fentra.microsoft.com%2Fauth%2Flogin%2F&client-request-id=01a2476c-869d-7c77-af5a-4c57eb46eeff&response_mode=fragment&client_info=1&clidata=1&nonce=01a2476c-869e-78f0-8ead-4b802f4fcdab&state=eyJpZCI6IjAxYTI0NzZjLTg2OWQtNzVlNy04ZTRiLTg1YjRiZTUwNjEzMCIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D&claims=%7B%22id_token%22%3A%7B%22signin_state%22%3A%7B%22essential%22%3Afalse%7D%2C%22login_hint%22%3A%7B%22essential%22%3Afalse%7D%7D%7D&x-client-SKU=msal.js.browser&x-client-VER=5.18.0&response_type=code&code_challenge=h44owP6MZ2xWoP_lzxfRQuQC44HX_RFtOLOMUy_Rmmw&code_challenge_method=S256&site_id=501430&instance_aware=true",
+      "title": "Sign in to Microsoft Azure",
+      "login_wall": true,
+      "observation": "Opened https://entra.microsoft.com/ → landed on https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?… (“Sign in to Microsoft Azure”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: ....",
+      "shot": "microsoft-outlook-mxaqipk3-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:17:12.336Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade",
+      "final_url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2F.default%20openid%20profile%20offline_access&redirect_uri=https%3A%2F%2Fentra.microsoft.com%2Fauth%2Flogin%2F&client-request-id=01a2476c-a895-7fb5-abd9-9c53714e8c54&response_mode=fragment&client_info=1&clidata=1&nonce=01a2476c-a896-7d8e-9026-e7168717ad2c&state=eyJpZCI6IjAxYTI0NzZjLWE4OTUtNzYyNS1hYThhLTczMjYyYWI5ZTM2MSIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D&claims=%7B%22id_token%22%3A%7B%22signin_state%22%3A%7B%22essential%22%3Afalse%7D%2C%22login_hint%22%3A%7B%22essential%22%3Afalse%7D%7D%7D&x-client-SKU=msal.js.browser&x-client-VER=5.18.0&response_type=code&code_challenge=VSEQmxiKzeOKq1OHL9_7UIPkZbfdRanSJeKrgcH5B64&code_challenge_method=S256&site_id=501430&instance_aware=true",
+      "title": "Sign in to Microsoft Azure",
+      "login_wall": true,
+      "observation": "Opened https://entra.microsoft.com/ → landed on https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?… (“Sign in to Microsoft Azure”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: ....",
+      "shot": "microsoft-outlook-mxaqivmm-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:17:19.979Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Go to Microsoft Entra admin center, authenticate with MFA, and register a new multi-tenant…”: A1 simply shows a login page failure where the agent stopped. S1 and S3 mention app registration and MFA for verification, but neither source instructs authenticating with MFA specifically to register a new multi-tenant app."
+    ]
+  }
+}

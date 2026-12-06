@@ -1,0 +1,86 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Integration type",
+      "value": "Web app",
+      "note": ""
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    },
+    {
+      "field": "Company URL",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "accounting.transactions",
+      "purpose": "Access accounting transaction data for processing by the agent",
+      "justification": "The AI agent requires access to accounting transactions across customer organizations to perform automated accounting actions. It reads and manages transactional entries on behalf of the authorized organization.",
+      "in_guide": true
+    },
+    {
+      "scope": "accounting.contacts",
+      "purpose": "Access contact records associated with accounting actions",
+      "justification": "The application requires access to contacts to associate invoices, bills, and transactions with correct entities. This allows the AI agent to maintain accurate relationship records without manual user intervention.",
+      "in_guide": true
+    },
+    {
+      "scope": "accounting.settings",
+      "purpose": "Read organization configuration and accounting settings",
+      "justification": "The agent reads organizational accounting settings to ensure transactions adhere to the organization's currency, tax, and ledger configurations.",
+      "in_guide": true
+    },
+    {
+      "scope": "offline_access",
+      "purpose": "Obtain refresh tokens for autonomous, long-lived background execution",
+      "justification": "Our multi-tenant AI agent runs automated tasks asynchronously when users are offline. This scope allows the agent to refresh access tokens continuously without requiring repeated manual logins.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How will your integration store and protect customer data and authentication tokens?",
+      "draft": "Persistent refresh tokens are encrypted at rest using AES-128 or higher symmetric encryption. All data in transit is encrypted using TLS version 1.2 or higher. Multi-tenant customer data is strictly separated by storing and validating the specific tenant_id per organization."
+    },
+    {
+      "question": "How does the application manage OAuth callback endpoints securely?",
+      "draft": "Redirect endpoints receiving tokens issue an HTTP 302 redirect rather than serving HTML response bodies, ensuring tokens are not leaked via Referer headers."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Publicly accessible privacy policy published on the integration website"
+  ],
+  "env": [
+    {
+      "name": "XERO_CLIENT_ID",
+      "note": "OAuth 2.0 Client ID generated from the Configuration tab"
+    },
+    {
+      "name": "XERO_CLIENT_SECRET",
+      "note": "OAuth 2.0 Client Secret generated from the Configuration tab"
+    }
+  ],
+  "caveats": [
+    "Partner certification and review timeline typically requiring 2 to 6 weeks (and 30 to 60 days for security remediation) is marked uncertain in the guide.",
+    "Awaiting partner approval and evaluation feedback steps are based on uncertain guide statements.",
+    "The headline tier specifies 'All standard accounting scopes at scale + offline_access'; the specific standard scopes selected (accounting.transactions, accounting.contacts, accounting.settings) reflect the standard scopes detailed in the initial tier."
+  ],
+  "slug": "xero",
+  "generated_at": "2026-12-05T19:20:46.794Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:34:59.273Z"
+}

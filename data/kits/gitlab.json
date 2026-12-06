@@ -1,0 +1,75 @@
+{
+  "portal_fields": [
+    {
+      "field": "Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Redirect URI",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "using HTTPS for production"
+    },
+    {
+      "field": "Confidential",
+      "value": "true",
+      "note": "check the 'Confidential' box if running a server-side app"
+    },
+    {
+      "field": "Scopes",
+      "value": "api, read_api, read_repository, write_repository",
+      "note": "Select required scopes such as api, read_api, or repository scopes according to least privilege."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "read_api",
+      "purpose": "Read API resources on behalf of the user",
+      "justification": "Allows the application to query GitLab API endpoints to read project and user resources necessary for agent operations. Access is strictly bound by the authorizing user's assigned role permissions.",
+      "in_guide": true
+    },
+    {
+      "scope": "read_repository",
+      "purpose": "Read repository contents and code",
+      "justification": "Enables the agent to read repository code and metadata to understand repository state. This access respects the authorizing user's underlying repository access level.",
+      "in_guide": true
+    },
+    {
+      "scope": "write_repository",
+      "purpose": "Commit code and act on repositories",
+      "justification": "Required for the agent to push changes, branches, or code updates directly to target repositories. Operations are constrained by the user's project role permissions.",
+      "in_guide": true
+    },
+    {
+      "scope": "api",
+      "purpose": "Full read and write API access to orchestrate workflows",
+      "justification": "Required to execute broader API actions and workflow orchestration beyond repository read/write. Actions are limited by the authorizing user's underlying permissions.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "GITLAB_APPLICATION_ID",
+      "note": "Client ID issued by GitLab upon registration"
+    },
+    {
+      "name": "GITLAB_APPLICATION_SECRET",
+      "note": "Client Secret issued upon saving the application"
+    }
+  ],
+  "caveats": [
+    "The headline tier includes both broad 'api' and narrower scopes ('read_api', 'read_repository', 'write_repository'); select only the minimum required based on least privilege.",
+    "Credentials created on GitLab.com do not work on GitLab Self-Managed instances.",
+    "Access tokens expire after 7200 seconds (2 hours) and require refresh token handling."
+  ],
+  "slug": "gitlab",
+  "generated_at": "2026-12-05T19:20:00.851Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:22:48.815Z"
+}

@@ -1,0 +1,363 @@
+{
+  "app_name": "X",
+  "company": "X Corp.",
+  "supports_oauth": "yes",
+  "difficulty": 2,
+  "band": "self-serve",
+  "one_liner": "Configuring OAuth 2.0 user authentication with Read and Write permissions is self-serve in the developer portal with no mandatory upfront app review, though billing and automation policies apply.",
+  "tiers": [
+    {
+      "text": "Self-serve OAuth 2.0 authentication with Read-only access to user profile, posts, or bookmarks.",
+      "ev": [
+        "S3",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Read user data (profile, posts, bookmarks)",
+      "scopes": "Read (or tweet.read, users.read)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Self-serve OAuth 2.0 authentication with Read and Write permissions for posting or interacting on behalf of users under pay-per-use or subscription plans.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on user accounts (post tweets, manage account actions)",
+      "scopes": "Read and write",
+      "access": "self-serve"
+    },
+    {
+      "text": "Enterprise access level for high-volume endpoints, custom rate limits, and dedicated account management.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "use_case": "High-volume enterprise operations and custom rate limits",
+      "scopes": "Enterprise endpoints",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Read and act on user accounts (post tweets, manage account actions)",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Basic developer account access and app creation are generally approved instantly with no human app review waiting period before users can connect.",
+    "ev": [
+      "S3",
+      "S7"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign in to the X Developer Portal at https://developer.x.com/en/portal/dashboard and create a project and app.",
+  "steps": [
+    {
+      "text": "Navigate to the X Developer Portal and authenticate with your X account.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Sign in to Developer Portal",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Submit the developer account application, accept the Developer Agreement, and configure payment or billing if prompted.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Enroll in Developer Platform",
+      "owner": "you",
+      "minutes": 7
+    },
+    {
+      "text": "Create a new Project and App in the developer portal dashboard.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Create Project and App",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Under User authentication settings, select Read and write permissions, choose Web App / Automated App / Bot, and provide exact Callback URI and Website URL.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth 2.0 User Authentication",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Save settings, obtain your OAuth 2.0 Client ID and generate Client Secret, and store them in your agent application environment.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Retrieve OAuth Credentials",
+      "owner": "agent",
+      "minutes": 3
+    }
+  ],
+  "requirements": [
+    {
+      "text": "An active X account with Developer Platform access.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid Website URL and exact Callback URI / Redirect URL.",
+      "ev": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Terms of Service and Privacy Policy URLs may be required when setting up user authentication details or requesting email addresses.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Payment card or billing setup for pay-per-use X API credits depending on access tier.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "The Callback URI / Redirect URL must match the authorization request exactly; differences in port, path, trailing slashes, or using localhost instead of 127.0.0.1 can cause OAuth errors.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If operating an API-based bot account, developers must clearly disclose who is responsible for the account and indicate that the account is a bot.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Automated write actions (posting, following, DMs) must strictly follow platform automation rules and require explicit consent before sending automated replies or DMs.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Redistribution of X content to third parties is strictly capped and regulated.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Format OAuth 2.0 authorization URLs including required redirect URIs and scopes.",
+    "Draft application descriptions and required metadata for developer registration.",
+    "Store and manage OAuth Client ID and Secret in backend environment variables."
+  ],
+  "you_must": [
+    "Authenticate through the X login wall with your account credentials.",
+    "Accept the X Developer Agreement and Developer Policy.",
+    "Enter credit card or billing details for pay-per-use X API credits.",
+    "Provide public URLs for your application website, Terms of Service, and Privacy Policy."
+  ],
+  "blockers": [
+    {
+      "text": "Signing in to developer.x.com requires active X credentials; automated sign-in is blocked by the login screen.",
+      "ev": [],
+      "unsure": true,
+      "fix": "Manually log in via web browser at https://developer.x.com/en/portal/dashboard before configuring your application."
+    },
+    {
+      "text": "Policy violations or aggressive automated actions can result in suspension or permanent revocation of API access.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Comply with the X Developer Policy and Automation Rules, ensuring explicit user consent and avoiding bulk or spammy posting."
+    }
+  ],
+  "open_questions": [
+    "Does X enforce any maximum user connection caps or prompt unverified warnings for newly registered OAuth 2.0 apps prior to enterprise onboarding?",
+    "What specific baseline monthly cost or credit top-up is mandatory to initiate pay-per-use write operations for OAuth user-context calls?"
+  ],
+  "slug": "x",
+  "input": "X (Twitter)",
+  "generated_at": "2026-12-05T19:09:01.103Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.x.com/en/portal/dashboard",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.x.com/overview",
+      "title": "X Developer Platform - X",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.x.com/developer-terms/policy",
+      "title": "X Developer Policy - X",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.cdp.coinbase.com/wallets/authentication/social-login/x",
+      "title": "X (Twitter) OAuth Configuration - Coinbase Developer Documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.mixpost.app/v6/services/social/x/",
+      "title": "X Integration | Mixpost Documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3366,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://faable.com/docs/auth/social/x",
+      "title": "X (Twitter) Social Login | Faable Auth Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8522,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://github.com/joedanz/xbook/blob/main/docs/x-developer-setup.md",
+      "title": "xbook/docs/x-developer-setup.md at main · joedanz/xbook · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3669,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://techdocs.akamai.com/identity-cloud/docs/the-twitter-social-login-configuration-guide",
+      "title": "Twitter social login guide",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13652,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.swissuplabs.com/m2/extensions/social-login/api/twitter/",
+      "title": "Twitter API Configuration",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2406,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://x.com/login?redirect_after_login=https%3A%2F%2Fdeveloper.x.com%2Fen%2Fportal%2Fdashboard",
+      "title": "X - The Everything App / X",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 60,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://help.salesforce.com/s/articleView?id=005228382&language=en_US&type=1",
+      "title": "Salesforce Help",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 78,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://stackoverflow.com/questions/72390055/twitter-oauth-2-0-making-requests-on-behalf-of-other-users",
+      "title": "https://stackoverflow.com/questions/72390055/twitter-oauth-2-0-making-requests-on-behalf-of-other-users",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T19:08:43.983Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.x.com/en/portal/dashboard",
+      "final_url": "https://x.com/i/jf/onboarding/web?mode=login&redirect_after_login=https%3A%2F%2Fdeveloper.x.com%2Fen%2Fportal%2Fdashboard",
+      "title": "X - The Everything App / X",
+      "login_wall": true,
+      "observation": "Opened https://developer.x.com/en/portal/dashboard → landed on https://x.com/i/jf/onboarding/web?… (“X - The Everything App / X”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Continue with phone | Continue with Apple.",
+      "shot": "x-mxaschkh-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:08:20.851Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://developer.x.com/en/portal/projects-and-apps",
+      "final_url": "https://x.com/i/jf/onboarding/web?mode=login&redirect_after_login=https%3A%2F%2Fdeveloper.x.com%2Fen%2Fportal%2Fprojects-and-apps",
+      "title": "X - The Everything App / X",
+      "login_wall": true,
+      "observation": "Opened https://developer.x.com/en/portal/projects-and-apps → landed on https://x.com/i/jf/onboarding/web?… (“X - The Everything App / X”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Continue with phone | Continue with Apple.",
+      "shot": "x-mxasco24-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:08:29.263Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "18 chars or fewer"
+    },
+    {
+      "field": "Audience",
+      "value": "Anyone on Canva",
+      "note": "Cannot be changed after app creation"
+    },
+    {
+      "field": "Redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must be HTTPS on a domain directly controlled by you; localhost must be removed before production"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "asset:read",
+      "purpose": "Read user assets in Canva",
+      "justification": "Allows the agent to read existing assets from the user's Canva account. Write permissions do not grant read access, making explicit read access necessary for viewing files. This enables users to select and inspect assets within the application workflow.",
+      "in_guide": true
+    },
+    {
+      "scope": "asset:write",
+      "purpose": "Upload or modify user assets in Canva",
+      "justification": "Allows the agent to upload or update assets directly into the user's Canva library. This permission is required explicitly because asset:read does not confer write capabilities. It ensures the application can store generated or modified media on behalf of the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "design:content:read",
+      "purpose": "Read design content data",
+      "justification": "Enables the agent to retrieve the content of designs created in the user's account. This read permission is strictly required to process or display design data, as granular permissions do not overlap. It allows external workflows to analyze or inspect user designs.",
+      "in_guide": true
+    },
+    {
+      "scope": "design:content:write",
+      "purpose": "Create or update design content",
+      "justification": "Grants permission to write and update design content in the user's Canva workspace. This explicit write scope is needed because design:content:read does not permit content changes. It enables the agent to apply edits or create new design elements on behalf of the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "design:meta:read",
+      "purpose": "Read design metadata",
+      "justification": "Allows the agent to view metadata associated with user designs, such as titles and attributes. This scope is necessary to display design information and listings without modifying design data. It provides the context needed for users to select designs within the application.",
+      "in_guide": true
+    },
+    {
+      "scope": "folder:read",
+      "purpose": "Read folder structure and contents",
+      "justification": "Permits reading the user's Canva folder hierarchy and organization. Because folder write access does not implicitly permit reading, this scope is required to list and view folders. It allows users to browse and locate their storage locations within the integration.",
+      "in_guide": true
+    },
+    {
+      "scope": "folder:write",
+      "purpose": "Create and manage folders",
+      "justification": "Allows the application to organize assets and designs by creating or editing folders in Canva. This explicit write scope is required to support file management workflows. It ensures the app can structure output files directly within the user's selected workspace folders.",
+      "in_guide": true
+    },
+    {
+      "scope": "profile:read",
+      "purpose": "Read basic user profile information",
+      "justification": "Enables the application to identify the connected Canva user and display their account details. It confirms user identity during the authorization flow and provides contextual account state. This read-only permission is necessary to personalize the integration interface.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How does your app interact with the requested Canva APIs?",
+      "draft": "Our backend server handles the OAuth 2.0 authorization code flow with PKCE (S256 code challenge method) to act on behalf of external Canva users. It requests granular scopes (assets, designs, folders, and profile) strictly through server-to-server REST calls, without using any preview APIs or client-side calls."
+    },
+    {
+      "question": "How does the app protect user data and credentials?",
+      "draft": "All OAuth tokens and client secrets are stored and processed exclusively in a secure backend vault, avoiding browser/client-side storage and CORS issues. The application communicates only via HTTPS and adheres to Canva's submission checklist regarding security and production domain ownership."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Verify that the production domain hosting the app is directly controlled by you",
+    "Ensure localhost/127.0.0.1 redirect URIs are completely removed from production configurations"
+  ],
+  "env": [
+    {
+      "name": "CANVA_CLIENT_ID",
+      "note": "Obtained from Developer Portal under Outside Canva -> Configuration"
+    },
+    {
+      "name": "CANVA_CLIENT_SECRET",
+      "note": "Generated in Developer Portal under Outside Canva -> Configuration and stored in secure backend vault"
+    },
+    {
+      "name": "CANVA_REDIRECT_URI",
+      "note": "Production HTTPS redirect URI registered under Outside Canva -> Redirect URLs"
+    }
+  ],
+  "caveats": [
+    "Review wait times typically spanning 1 to 4 weeks are based on uncertain community experiences; Canva documentation does not provide an official SLA wait time.",
+    "Details of provider app review evaluation against submission checklists rely on an uncertain statement in the guide; double-check the latest submission checklist requirements in the Developer Portal before applying."
+  ],
+  "slug": "canva",
+  "generated_at": "2026-12-05T19:19:47.801Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:22:42.463Z"
+}

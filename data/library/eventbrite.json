@@ -1,0 +1,280 @@
+{
+  "app_name": "Eventbrite",
+  "company": "Eventbrite, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Eventbrite provides immediate self-serve OAuth app registration and API keys with full ambient user access and no mandatory verification or review process for standalone integrations.",
+  "tiers": [
+    {
+      "text": "Standard OAuth access allows an agent to read attendees, manage events, discounts, and organization balances immediately upon user authorization.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Manage events, retrieve attendees, and view organization details",
+      "scopes": "Ambient organizer permissions (no granular scopes required in standard authorization)",
+      "access": "self-serve"
+    },
+    {
+      "text": "App marketplace listing or embedded Organizer App Extensions requires partner approval and application review.",
+      "ev": [],
+      "unsure": true,
+      "use_case": "App Marketplace listing or embedded organizer dashboard extensions",
+      "scopes": "Marketplace distribution",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Manage events, retrieve attendees, and view organization details",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Standard OAuth apps for external SaaS integrations do not require an upfront manual review or app verification process before production use.",
+    "ev": [
+      "S4"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log into your Eventbrite account and navigate to https://www.eventbrite.com/account-settings/apps to create a new OAuth app.",
+  "steps": [
+    {
+      "text": "Sign in to Eventbrite using your developer or organizer credentials.",
+      "ev": [
+        "A1",
+        "A2"
+      ],
+      "unsure": true,
+      "title": "Log in to Eventbrite",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Navigate to the developer application settings at https://www.eventbrite.com/account-settings/apps (or /account-settings/apps/create).",
+      "ev": [
+        "A1",
+        "A2"
+      ],
+      "unsure": false,
+      "title": "Open developer portal",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Fill in the application registration form with application name, description, website URL, and OAuth redirect URI.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Register OAuth app",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Retrieve the Client ID (App Key) and Client Secret from the app settings.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Store API credentials",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Implement the OAuth 2.0 authorization code flow and direct users to consent screen to acquire tokens.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Integrate OAuth flow",
+      "owner": "agent",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "An active Eventbrite account is required to access the developer app settings and register an app.",
+      "ev": [
+        "A1",
+        "A2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid OAuth redirect URI where users are returned following approval.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An Application Name, Website URL, and Description are required during app registration.",
+      "ev": [],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Eventbrite does not offer an isolated sandbox environment; testing must be performed against the production API using draft events or test accounts.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Pathfix documentation references choosing scopes, but Eventbrite authorization traditionally relies on ambient account permissions rather than explicit fine-grained OAuth scopes.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Sign-in to the developer app dashboard is protected by authentication walls including hCaptcha.",
+      "ev": [],
+      "unsure": true
+    }
+  ],
+  "agent_can": [
+    "Generate code and configuration for OAuth 2.0 authorization code exchange.",
+    "Formulate REST requests against Eventbrite v3 API endpoints (e.g., retrieving attendees, discounts, or balance details).",
+    "Handle refresh tokens and bearer token storage."
+  ],
+  "you_must": [
+    "Sign in to your Eventbrite account through the login wall (bypassing hCaptcha).",
+    "Fill in the application details and callback URL on the Eventbrite developer dashboard.",
+    "Copy the issued Client ID and Client Secret into your secure environment."
+  ],
+  "blockers": [
+    {
+      "text": "Automated agents cannot access the app creation page directly due to a login barrier with hCaptcha.",
+      "ev": [],
+      "unsure": true,
+      "fix": "Manually log in via a standard browser session to create and manage OAuth apps."
+    }
+  ],
+  "open_questions": [
+    "Does Eventbrite enforce any quiet rate limits or unverified user caps on newly created API keys before production usage?",
+    "Does Eventbrite now support granular OAuth scopes for external applications, or is token access strictly ambient to the authorizing user's organization?"
+  ],
+  "slug": "eventbrite",
+  "input": "Eventbrite",
+  "generated_at": "2026-12-05T18:27:41.528Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://www.eventbrite.com/account-settings/apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.alterauth.com/reference/oauth-providers/eventbrite/",
+      "title": "Eventbrite | Alter",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.eventbrite.com/platform/new/api",
+      "title": "Eventbrite API Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.appmixer.com/build-connectors-with-a-coding-agent/daily",
+      "title": "Day-to-Day Work | Appmixer Docs Site",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 12389,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://pathfix.com/integrations/eventbrite/",
+      "title": "Pathfix | Eventbrite OAuth Integration",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2638,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.unified.to/concepts/sandboxes",
+      "title": "Sandbox Accounts - Unified.to",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.eventbrite.com/platform/docs/app-oauth-flow",
+      "title": "Eventbrite for Developers - Eventbrite Platform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 97,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.eventbrite.com/platform/docs/authentication",
+      "title": "Eventbrite for Developers - Eventbrite Platform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 97,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://www.eventbrite.com/platform/docs/app-approval-process",
+      "title": "Eventbrite for Developers - Eventbrite Platform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 97,
+      "accessed_at": "2026-12-05T18:27:27.655Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://www.eventbrite.com/account-settings/apps",
+      "final_url": "https://accounts.eventbrite.com/login",
+      "title": "Eventbrite",
+      "login_wall": true,
+      "observation": "Opened https://www.eventbrite.com/account-settings/apps → landed on https://accounts.eventbrite.com/login (“Eventbrite”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Continue to Eventbrite. Buttons/links: Continue | Continue with Google | Continue with Apple | Continue with Facebook.",
+      "shot": "eventbrite-mxaqvr6f-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:27:21.116Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://www.eventbrite.com/account-settings/apps/create",
+      "final_url": "https://accounts.eventbrite.com/login",
+      "title": "Eventbrite",
+      "login_wall": true,
+      "observation": "Opened https://www.eventbrite.com/account-settings/apps/create → landed on https://accounts.eventbrite.com/login (“Eventbrite”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Continue to Eventbrite. Buttons/links: Continue | Continue with Google | Continue with Apple | Continue with Facebook.",
+      "shot": "eventbrite-mxaqvy1x-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:27:29.835Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Sign in to Eventbrite using your developer or organizer credentials.…”: A1 and A2 merely show a sign-in screen redirect ('Continue to Eventbrite' / 'Enter your email to sign in or create an account'). They do not provide instructions or specify logging in using developer or organizer credentials.",
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

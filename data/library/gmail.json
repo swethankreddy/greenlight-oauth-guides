@@ -1,0 +1,584 @@
+{
+  "app_name": "Gmail",
+  "company": "Google",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Reading Gmail requires restricted-scope review and an annual CASA third-party security assessment, capped at 100 test users until approved.",
+  "tiers": [
+    {
+      "text": "Internal-only access for users within your own Google Workspace organization does not require app verification or security assessment.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Internal Workspace organization use",
+      "scopes": "Any Gmail scope (e.g. gmail.readonly, gmail.send) under domain-wide or internal app config",
+      "access": "self-serve"
+    },
+    {
+      "text": "External testing mode allows connecting up to 100 explicitly invited test users without verification while in Testing status.",
+      "ev": [
+        "S7",
+        "A3",
+        "A5"
+      ],
+      "unsure": false,
+      "use_case": "Development, staging, and prototype testing",
+      "scopes": "Any Gmail scope (e.g. gmail.readonly, gmail.send)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Non-sensitive scopes such as label management do not require scope verification, though brand verification is needed to show custom branding.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Label management and non-sensitive metadata",
+      "scopes": "gmail.labels",
+      "access": "self-serve"
+    },
+    {
+      "text": "Sending emails on behalf of a user is classified as a sensitive scope, requiring Google Trust and Safety review and a demo video, but not a third-party CASA security assessment.",
+      "ev": [
+        "S5",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Send email on user behalf",
+      "scopes": "https://www.googleapis.com/auth/gmail.send",
+      "access": "review required"
+    },
+    {
+      "text": "Reading email messages, modifying mailboxes, or full mail access falls under restricted scopes, requiring brand verification, demo video, strict Limited Use compliance, and an annual third-party CASA security assessment.",
+      "ev": [
+        "S5",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on user emails (triage, extract content, summarize)",
+      "scopes": "https://www.googleapis.com/auth/gmail.readonly, https://www.googleapis.com/auth/gmail.modify, https://mail.google.com/",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and act on user emails (triage, extract content, summarize)",
+  "hands_on_min": 180,
+  "hands_on_max": 480,
+  "wait_min_days": 14,
+  "wait_max_days": 45,
+  "wait_basis": {
+    "text": "Brand and automated checks take 2-3 business days, but Google's restricted scope verification takes several weeks (often cited around 6 weeks) plus a third-party CASA security assessment to obtain a Letter of Validation.",
+    "ev": [
+      "S5",
+      "S7",
+      "S8",
+      "S10"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign in to the Google Cloud Console, create or select a project, and enable the Gmail API in the API Library.",
+  "steps": [
+    {
+      "text": "Sign in to Google Cloud Platform Console and create a dedicated project for your agent.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Create Google Cloud Project",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to APIs & Services > Library and enable the Gmail API on the project.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Enable Gmail API",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Open the Google Auth Platform (formerly OAuth consent screen) and configure the app information: app name, user support email, and developer contact details.",
+      "ev": [
+        "S7",
+        "A3",
+        "A4"
+      ],
+      "unsure": false,
+      "title": "Configure App Information",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Set Audience to 'External' and confirm agreement with the Google API Services User Data Policy. The app defaults to 'Testing' status.",
+      "ev": [
+        "S7",
+        "A3"
+      ],
+      "unsure": false,
+      "title": "Set Audience to External",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Verify your domain in Google Search Console using a project owner/editor account, then enter authorized domains, public homepage, and privacy policy URLs in Branding.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Verify Domain and Set Branding URLs",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "In Data Access, add the required Gmail scopes (e.g., https://www.googleapis.com/auth/gmail.readonly or gmail.send) and confirm least-privilege scope selection.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Add Gmail Scopes",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Create an OAuth Client ID under Clients. For Web Applications, specify HTTPS redirect URIs (production rejects HTTP; localhost is permitted for local dev). Note the 'Use this client for an AI-powered agent' checkbox if prompted.",
+      "ev": [
+        "S1",
+        "S2",
+        "A6"
+      ],
+      "unsure": false,
+      "title": "Create OAuth Client Credentials",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Draft scope justifications explaining why narrower access will not suffice and ensure the privacy policy explicitly includes Google Limited Use clauses.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Draft Justifications and Privacy Disclosures",
+      "owner": "agent",
+      "minutes": 45
+    },
+    {
+      "text": "Record an end-to-end demo video in English displaying the full OAuth consent screen, client ID in URL, and the app features that utilize the requested scopes.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Record App Demonstration Video",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Submit the app for verification in the Verification Centre, triggering brand verification and the restricted scope review queue.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Submit for Google Verification",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Wait for Google Trust & Safety evaluation, respond to clarification emails, and await instructions for the security assessment.",
+      "ev": [
+        "S7",
+        "S8",
+        "S10"
+      ],
+      "unsure": true,
+      "title": "Google Trust & Safety Review",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Complete the CASA Tier 2 / AL2 security assessment via an authorized third-party assessor to receive a Letter of Validation (LOV).",
+      "ev": [
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Complete CASA Security Assessment",
+      "owner": "you",
+      "minutes": 120
+    },
+    {
+      "text": "Wait for Google to process the assessor's Letter of Validation and approve the app for public production use.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Final Approval and Production Release",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Verified domain ownership in Google Search Console using a Google account that is an Owner or Editor on the GCP project.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publicly accessible homepage hosted on the verified domain that describes app functionality (cannot be only a login page).",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Public privacy policy hosted on the same domain as the homepage, linked on the consent screen and homepage, disclosing data practices and adhering to Google Limited Use rules.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An English demonstration video showing the full end-to-end flow, OAuth consent screen with client ID visible, and features exercising the requested scopes.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Written detailed justification explaining why narrower or non-restricted scopes cannot fulfill the app's functionality.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Annual third-party CASA security assessment resulting in a Letter of Validation (LOV) for server-side apps accessing restricted scope data.",
+      "ev": [
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Unverified apps in External Testing mode are strictly capped at 100 total test users across the entire lifetime of the app.",
+      "ev": [
+        "A3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "The portal was recently revamped into the 'Google Auth Platform' with subpages (Branding, Audience, Clients, Data access, Verification centre) instead of the legacy 'OAuth consent screen' layout.",
+      "ev": [
+        "A3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Production redirect URIs must use HTTPS; HTTP is rejected as an invalid redirect when sensitive or restricted scopes are declared, although http://localhost is allowed for development.",
+      "ev": [
+        "A6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Uploading a custom application logo triggers mandatory verification unless the app is Internal or kept in Testing status.",
+      "ev": [
+        "S3",
+        "A4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Editing branding, homepage, or privacy policy while an application review is in progress can cancel verification or reset queue position.",
+      "ev": [
+        "S7",
+        "S10"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Restricted scope verification and CASA security assessment must be recertified annually every 12 months.",
+      "ev": [
+        "S3",
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft scope justifications explaining least-privilege compliance for Gmail endpoints.",
+    "Draft privacy policy disclosure sections conforming to Google API Services User Data Policy and Limited Use clauses.",
+    "Generate OAuth 2.0 authorization code redirect URLs and token exchange client logic using official client libraries.",
+    "Track and poll token expiration and implement refresh token handling."
+  ],
+  "you_must": [
+    "Authenticate to Google Cloud Console with your organization's Google Account.",
+    "Verify authorized domain ownership in Google Search Console.",
+    "Record and host the required English end-to-end OAuth flow demonstration video.",
+    "Engage with the Google-approved CASA third-party security assessor and pay any associated lab assessment fees.",
+    "Submit the app for verification in Google Auth Platform's Verification centre."
+  ],
+  "blockers": [
+    {
+      "text": "Using an unverified domain or mismatched privacy policy URL prevents passing brand verification.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Verify domain ownership in Google Search Console with the project owner account and ensure the privacy policy URL matches on both homepage and consent screen."
+    },
+    {
+      "text": "Attempting to use an HTTP redirect URI in production when requesting sensitive or restricted scopes fails client creation.",
+      "ev": [
+        "A6"
+      ],
+      "unsure": false,
+      "fix": "Serve your application redirect endpoint over HTTPS (or use http://localhost only for local testing)."
+    },
+    {
+      "text": "Requesting broad scopes like https://mail.google.com/ when narrower scopes (like gmail.readonly or gmail.send) suffice triggers review rejection.",
+      "ev": [
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Audit code endpoints and request the narrowest required scope under Data access."
+    },
+    {
+      "text": "Failure to obtain a CASA Letter of Validation halts restricted scope approval.",
+      "ev": [
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Work with a Google-empanelled CASA assessor to remediate DAST/ASVS findings and submit the required security questionnaire."
+    }
+  ],
+  "open_questions": [
+    "What specific configuration options and behavioral restrictions are enabled when checking the 'Use this client for an AI-powered agent' checkbox on OAuth client creation (seen in Google Cloud Console form A6)? Check Google Cloud documentation or experiment in a test project.",
+    "What are the current commercial lab fees charged by authorized CASA assessors for Tier 2/AL2 assessments, as Google does not publish fixed pricing on its documentation?"
+  ],
+  "slug": "gmail",
+  "input": "Gmail",
+  "generated_at": "2026-12-05T22:26:34.282Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://console.cloud.google.com/apis/credentials",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/workspace/guides/auth-overview",
+      "title": "Learn about authentication and authorization | Google Workspace | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 12826,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://support.google.com/cloud/answer/13463073",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 3193,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://support.google.com/cloud/answer/13463073?visit_id=639321063742208099-1046197471&rd=1",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 3192,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+      "title": "Google OAuth Verification and CASA for AI Apps — Agentic Fabriq",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.activepieces.com/blog/gmail-api-scopes-quotas-and-error-codes-2026-guide",
+      "title": "Gmail API: Scopes, Quotas and Error Codes (2026 Guide)",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "title": "Restricted scope verification | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://support.google.com/cloud/answer/13465431?hl=en",
+      "title": "Security Assessment - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 2584,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://support.google.com/cloud/answer/13464321?hl=en",
+      "title": "Verification requirements - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": true,
+      "chars": 10524,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://discuss.google.dev/t/oauth-verification-stuck-on-privacy-policy-review-for-6-weeks-no-trust-safety-email-no-way-to-file-a-case/415469",
+      "title": "OAuth verification stuck on Privacy Policy review for 6+ weeks — no Trust & Safety email, no way to file a case - Cloud Foundations & Onboarding - Google Developer forums",
+      "ok": true,
+      "status": 200,
+      "read_via": "fetch",
+      "official": false,
+      "chars": 5359,
+      "accessed_at": "2026-12-05T22:26:15.334Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1187203097:1796509559987989",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "gmail-mxazeuez-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T22:26:08.127Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://console.cloud.google.com/apis/credentials/oauthclient",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials/oauthclient&followup=https://console.cloud.google.com/apis/credentials/oauthclient&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1172873547:1796509568904409",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials/oauthclient → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "gmail-mxazf14o-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T22:26:16.827Z"
+    },
+    {
+      "url": "https://console.cloud.google.com/apis/credentials/consent",
+      "final_url": "https://console.cloud.google.com/auth/audience",
+      "title": "Google Auth Platform – Audience",
+      "login_wall": false,
+      "observation": "Signed in to Google Cloud. The old OAuth consent screen URL redirects to \"Google Auth Platform\" (Overview, Branding, Audience, Clients, Data access, Verification centre, Settings). Setup is a 4-step wizard (App information, Audience, Contact information, Finish with agreement to the Google API Services User Data Policy). With user type External the app starts in Testing; Publish app stays disabled until Branding is complete.",
+      "shot": "walk-gmail-1",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A3"
+    },
+    {
+      "url": "https://console.cloud.google.com/auth/branding",
+      "final_url": "https://console.cloud.google.com/auth/branding",
+      "title": "Google Auth Platform – Branding",
+      "login_wall": false,
+      "observation": "Branding page: app name, support email, logo, app domain links and authorised domains. It states that uploading a logo requires verification unless the app is internal or in Testing.",
+      "shot": "walk-gmail-2",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A4"
+    },
+    {
+      "url": "https://console.cloud.google.com/auth/scopes",
+      "final_url": "https://console.cloud.google.com/auth/scopes",
+      "title": "Google Auth Platform – Data access",
+      "login_wall": false,
+      "observation": "Data access: pasted https://www.googleapis.com/auth/gmail.readonly and https://www.googleapis.com/auth/gmail.send through \"Manually add scopes\" and saved. Google listed gmail.send under \"Your sensitive scopes\" and gmail.readonly under \"Your restricted scopes\". While the app was in Testing, the Verification centre still said verification is not required.",
+      "shot": "walk-gmail-3",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A5"
+    },
+    {
+      "url": "https://console.cloud.google.com/auth/clients/create",
+      "final_url": "https://console.cloud.google.com/auth/clients/create",
+      "title": "Create OAuth client ID",
+      "login_wall": false,
+      "observation": "Create OAuth client (Web application), with the Gmail scopes saved: the redirect URI http://example.com/callback was rejected because a sensitive scope is in use; http://localhost:3000/callback was accepted without an error. The form also has a \"Use this client for an AI-powered agent\" checkbox. The client was not created.",
+      "shot": "walk-gmail-4",
+      "via": "signed-in walk (local Chrome, throwaway test account)",
+      "at": "2026-12-06T09:30:00.000Z",
+      "id": "A6"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "8 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  },
+  "human_review": {
+    "by": "spot-check against official docs (exact-quote match)",
+    "at": "2026-12-06",
+    "notes": [
+      "Signed-in walk (2026-12-06, throwaway test account): set up Google Auth Platform in Testing, saw gmail.send listed as sensitive and gmail.readonly as restricted, and saw http://example.com rejected as a redirect while localhost was accepted. No client was created and nothing was submitted for verification.",
+      "Confirmed on developers.google.com (restricted scope verification): restricted scopes “require additional verification and potentially a security assessment”.",
+      "Confirmed: apps accessing restricted data via a third-party server “must undergo an annual security assessment by a Google-approved third party”.",
+      "Not verified: total wait in weeks. Google states no SLA, so the wait range relies on third-party write-ups and is labelled accordingly."
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Owning team or organization",
+      "value": "{{YOUR_FIGMA_TEAM_OR_ORG}}",
+      "note": "OAuth apps must be associated with an owning Figma team or organization, not an unattached personal user."
+    },
+    {
+      "field": "Redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    },
+    {
+      "field": "App logo/icon",
+      "value": "{{LOGO_URL}}",
+      "note": "Must match the brand."
+    },
+    {
+      "field": "App description",
+      "value": "{{YOUR_APP_NAME}} enables AI agents to read Figma file content and post comments on behalf of users.",
+      "note": "Must accurately describe the app functionality."
+    },
+    {
+      "field": "Support contact",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": "Support email or help center URL required."
+    },
+    {
+      "field": "Privacy policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": ""
+    },
+    {
+      "field": "Reviewer testing instructions",
+      "value": "{{TESTING_INSTRUCTIONS}}",
+      "note": "Must include test credentials, a free trial link or sandbox URL, and optionally a demo walkthrough video."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "current_user:read",
+      "purpose": "Identify the authenticated Figma user.",
+      "justification": "This scope is used to identify the connected Figma user and establish their session within the application. It ensures actions performed by the agent correspond to the authenticated user account without requesting broader permissions.",
+      "in_guide": true
+    },
+    {
+      "scope": "file_content:read",
+      "purpose": "Read file contents to inspect designs and generate contextual feedback.",
+      "justification": "This scope is needed to access specific design file content on behalf of the user to provide automated feedback and analysis. The application processes individual user-requested files and does not perform bulk file export or general model training.",
+      "in_guide": true
+    },
+    {
+      "scope": "file_comments:read",
+      "purpose": "Read comments on Figma files.",
+      "justification": "This scope allows the agent to read existing comment threads on files selected by the user. It enables the agent to provide contextual replies and understand existing discussion.",
+      "in_guide": true
+    },
+    {
+      "scope": "file_comments:write",
+      "purpose": "Post automated comments on Figma files.",
+      "justification": "This scope is required to post feedback, status updates, or responses directly as comments on the user's Figma files. Comments are posted exclusively upon user action or defined automated workflow triggers.",
+      "in_guide": true
+    },
+    {
+      "scope": "file_dev_resources:write",
+      "purpose": "Manage developer resources linked to files.",
+      "justification": "This scope is used to link or write relevant external developer resources directly to design layers and files. It ensures synchronized documentation for design and engineering workflows.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "What is the primary function of your app and how does it use Figma data?",
+      "draft": "The application is an AI agent that allows users to analyze specific Figma designs, receive contextual feedback, and automate comment posting on their files. Data is read exclusively to fulfill explicit user requests, and the app strictly avoids bulk ingestion, full-organization indexing, or general LLM training on file contents."
+    },
+    {
+      "question": "How can reviewers access and test the integration?",
+      "draft": "Reviewers can access the sandbox environment using the provided test account credentials at {{YOUR_DOMAIN}}. Follow the provided testing steps to connect a test Figma account, open a sample design file, and verify comment generation and resource linking."
+    }
+  ],
+  "demo_video_script": [],
+  "privacy_checklist": [
+    "Compliance with Figma Developer Terms.",
+    "Prohibition on bulk export, indexing of file content for AI/LLM training, or enterprise search across an entire team/org.",
+    "Handling and protection of user-authorized Figma file and comment data."
+  ],
+  "env": [
+    {
+      "name": "FIGMA_CLIENT_ID",
+      "note": "Figma OAuth Client ID"
+    },
+    {
+      "name": "FIGMA_CLIENT_SECRET",
+      "note": "Figma OAuth Client Secret, displayed only once upon creation"
+    }
+  ],
+  "caveats": [
+    "Review turnaround times vary: official docs state times vary by volume, but developer reports cite up to 5 business days.",
+    "Reviewer notification mechanism via email is marked uncertain.",
+    "There is an uncertain blocker stating reviewers cannot test the app because OAuth authorization fails for accounts outside the owner organization prior to approval."
+  ],
+  "slug": "figma",
+  "generated_at": "2026-12-05T19:19:56.038Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:21:56.503Z"
+}

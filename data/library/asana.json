@@ -1,0 +1,404 @@
+{
+  "app_name": "Asana",
+  "company": "Asana, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Fully self-serve OAuth 2.0 with granular scopes that can be set to allow any external Asana workspace to connect immediately without app review.",
+  "tiers": [
+    {
+      "text": "Self-serve API access for standard resources like tasks and projects using granular OAuth scopes or legacy full permissions, with distribution set to any workspace.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on user tasks, projects, and workspaces",
+      "scopes": "tasks:read, tasks:write, tasks:delete, projects:read, projects:write, users:read, workspaces:read, attachments:write, or Full permissions",
+      "access": "self-serve"
+    },
+    {
+      "text": "MCP apps connecting to Asana's MCP server at mcp.asana.com/v2/mcp are scoped to a single workspace per connection.",
+      "ev": [
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Model Context Protocol (MCP) server access",
+      "scopes": "MCP app type (connection scoped to a single workspace)",
+      "access": "self-serve"
+    },
+    {
+      "text": "App Directory and in-product App Gallery publishing, including native App Components (widgets, modal forms, rule actions), requires manual Asana QA and security review.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Public listing in Asana App Directory and native UI App Components",
+      "scopes": "Any registered OAuth scopes plus App Components",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and act on user tasks, projects, and workspaces",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Submitting for review is only required for directory listing or native App Components; setting distribution to 'Any workspace' lets external users authorize immediately with zero wait time.",
+    "ev": [
+      "S3",
+      "S4"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the Asana Developer Console at https://app.asana.com/0/my-apps and click 'Create new app'.",
+  "steps": [
+    {
+      "text": "Log in to Asana and open the Developer Console at https://app.asana.com/0/my-apps.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Access Developer Console",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Click 'Create new app' and specify the application name and purpose.",
+      "ev": [
+        "S1",
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Create app entry",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Navigate to the OAuth tab in your app settings, add your HTTPS redirect URL, and note the Client ID and Client Secret.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Configure redirect URL and credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Select the required granular scopes (e.g., tasks:read, tasks:write, projects:read) or toggle Full permissions under OAuth > Permission scopes.",
+      "ev": [
+        "S1",
+        "S6",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure permission scopes",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Navigate to the 'Manage distribution' tab and select 'Any workspace' to allow external users from any Asana domain to authorize your app.",
+      "ev": [
+        "S1",
+        "S4",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Set distribution to Any workspace",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Implement the authorization code grant flow using https://app.asana.com/-/oauth_authorize and https://app.asana.com/-/oauth_token, including refresh token handling.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth flow in agent",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "An active Asana account with access to the Developer Console.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A secure HTTPS redirect URL for non-native web applications (native/CLI apps can use urn:ietf:wg:oauth:2.0:oob).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Pre-registered permission scopes in the Developer Console matching the scopes requested at runtime.",
+      "ev": [
+        "S1",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If submitting for public App Directory listing: app icon, short description, long description (at least 250 characters), company name, company URL, support URL, privacy policy URL, and a screencast video link.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Submitting for review is not required to obtain tokens or serve users across workspaces; you only need review to list in the App Directory or install UI App Components.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "New apps can request granular scopes, but only scopes pre-approved in the Developer Console will be accepted during user authorization.",
+      "ev": [
+        "S1",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Access tokens expire after 1 hour; your server must store refresh tokens and use the token exchange endpoint to refresh them without user interaction.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "In enterprise organizations, Asana workspace admins can restrict or block third-party app authorizations via their admin console even if your app distribution is set to Any workspace.",
+      "ev": [
+        "S4",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "MCP apps connect per-workspace; 'Any workspace' allows connecting from any workspace, but each connection is scoped to only one workspace at a time.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate code for the OAuth 2.0 authorization code grant and token refresh flows.",
+    "Formulate authorization URLs with correct URL-encoded scope parameters, PKCE code challenge, and state values.",
+    "Draft application descriptions, support copy, and setup documentation required for the developer console."
+  ],
+  "you_must": [
+    "Sign in to the Asana Developer Console at https://app.asana.com/0/my-apps.",
+    "Create the app entry and set distribution to 'Any workspace'.",
+    "Copy and securely store the client secret and client ID.",
+    "Register redirect URLs and toggle the necessary permission scopes in the console UI."
+  ],
+  "blockers": [
+    {
+      "text": "User authorization fails with an 'app is not available to your Asana workspace' error.",
+      "ev": [
+        "S1",
+        "S4",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Open the developer console, navigate to 'Manage distribution', and change the setting to 'Any workspace' or explicitly add the target workspace."
+    },
+    {
+      "text": "User authorization fails because requested scopes are rejected.",
+      "ev": [
+        "S1",
+        "S9"
+      ],
+      "unsure": false,
+      "fix": "Check the developer console under OAuth > Permission scopes and ensure every scope requested in the authorization query string is pre-selected."
+    },
+    {
+      "text": "Enterprise organization admin has blocked third-party apps.",
+      "ev": [
+        "S4",
+        "S10"
+      ],
+      "unsure": false,
+      "fix": "Have the end user contact their Asana organization admin to approve the app from the Asana admin console."
+    }
+  ],
+  "open_questions": [
+    "Whether Asana plans to fully deprecate the legacy 'Full permissions' toggle once granular scopes are generally available."
+  ],
+  "slug": "asana",
+  "input": "Asana",
+  "generated_at": "2026-12-05T18:20:02.057Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://app.asana.com/0/my-apps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.asana.com/docs/oauth",
+      "title": "OAuth",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.asana.com/docs/building-app-components",
+      "title": "Building app components",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developers.asana.com/docs/publish-your-app",
+      "title": "Publish your app",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8786,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.asana.com/docs/share-your-app",
+      "title": "Share your app",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5248,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developers.freshworks.com/docs/tutorials/intermediate/asana-github-oauth-app/authorization/",
+      "title": "Freshworks Developer Docs | Authorization with OAuth 2.0",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3735,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.leena.ai/docs/asana",
+      "title": "Asana",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://integrations.sh/asana.com/",
+      "title": "asana.com — integrations",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2093,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/devrev/airsync-asana-snap-in/blob/main/README.md",
+      "title": "airsync-asana-snap-in/README.md at main · devrev/airsync-asana-snap-in · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5072,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556",
+      "title": "[ New ] OAuth permission scopes - Changelog - Asana Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8939,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://forum.asana.com/t/mcp-app-can-only-access-one-of-my-workspaces/1159200",
+      "title": "MCP app can only access one of my workspaces - API & Developers - Asana Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3789,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.asana.com/docs/oauth-code-samples-libraries",
+      "title": "https://developers.asana.com/docs/oauth-code-samples-libraries",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://developers.asana.com/docs/manage-your-app",
+      "title": "https://developers.asana.com/docs/manage-your-app",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://app.asana.com/-/login?u=%2F0%2Fmy-apps",
+      "title": "Log in - Asana",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 215,
+      "accessed_at": "2026-12-05T18:19:51.288Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://app.asana.com/0/my-apps",
+      "final_url": "https://app.asana.com/-/login?u=%2F0%2Fmy-apps",
+      "title": "Log in - Asana",
+      "login_wall": true,
+      "observation": "Opened https://app.asana.com/0/my-apps → landed on https://app.asana.com/-/login?u=%2F0%2Fmy-apps (“Log in - Asana”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Welcome to Asana | To get started, please sign in | Privacy Preference Center | Manage Consent Preferences | Cookie List. Buttons/links: Allow All | Cookies Details | Cookies Details | Cookies Details | Cookies Details | Back Button | Filter Icon | Clear.",
+      "shot": "asana-mxaqlqsc-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:19:33.734Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

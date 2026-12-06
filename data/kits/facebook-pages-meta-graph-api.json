@@ -1,0 +1,109 @@
+{
+  "portal_fields": [
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Privacy Policy URL",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Publicly accessible, covering Facebook data usage."
+    },
+    {
+      "field": "Terms of Service URL",
+      "value": "{{TERMS_URL}}",
+      "note": "Publicly accessible."
+    },
+    {
+      "field": "User data deletion instructions / flow URL",
+      "value": "{{YOUR_DOMAIN}}/deletion",
+      "note": ""
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": ""
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "pages_show_list",
+      "purpose": "List the user's Facebook Pages to select which Page the agent connects to.",
+      "justification": "The application allows users to select which Facebook Page they manage to connect to the agent. This permission is required to list the user's Pages so they can choose the target Page. The agent only accesses Pages selected by the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "pages_read_engagement",
+      "purpose": "Read Page engagement and satisfy dependency requirements for publishing.",
+      "justification": "Our application needs to verify Page configuration and engagement before interacting. It is also a documented prerequisite to allow page post management. Without it, managing posts and evaluating Page interactions cannot function.",
+      "in_guide": true
+    },
+    {
+      "scope": "pages_manage_posts",
+      "purpose": "Publish and manage content on behalf of the user's Facebook Page.",
+      "justification": "The core feature of our agent is creating and publishing posts directly to the user's authorized Facebook Page. This scope is required to create draft or scheduled posts upon the user's instruction. No unauthorized posts or personal profile content are accessed.",
+      "in_guide": true
+    },
+    {
+      "scope": "pages_manage_engagement",
+      "purpose": "Manage engagement on the authorized Facebook Page.",
+      "justification": "The agent manages Page interactions and engagement alongside content publishing for the user's Page. This permission is used strictly to handle engagement on posts authorized by the Page admin. Content is only processed for the designated Page.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "How does your app use the requested permissions?",
+      "draft": "The app uses pages_show_list to allow users to select their Facebook Page, pages_read_engagement to view interactions, and pages_manage_posts and pages_manage_engagement to publish updates and manage Page engagement as configured by the user."
+    },
+    {
+      "question": "How do you handle user data deletion?",
+      "draft": "Users can request deletion of their data at any time through our documented user data deletion instructions flow. Upon request, all stored tokens and Page data associated with the user account are purged."
+    },
+    {
+      "question": "Data Protection Assessment: How is platform data safeguarded and used?",
+      "draft": "Platform data is strictly restricted to managing the user's authorized Facebook Page. Data is secured using standard safeguards, accessed only to perform requested Page management tasks, and deleted upon account termination or user data deletion request."
+    }
+  ],
+  "demo_video_script": [
+    "Log into the application and initiate the Facebook Login for Business flow.",
+    "Display the OAuth permission grant screen showing all requested scopes (pages_show_list, pages_read_engagement, pages_manage_posts, pages_manage_engagement).",
+    "Authorize the app and show the user selecting the destination Facebook Page.",
+    "Demonstrate the agent publishing a post to the authorized Facebook Page using pages_manage_posts.",
+    "Show the resulting post and manage engagement on the live Facebook Page within the 3-minute limit."
+  ],
+  "privacy_checklist": [
+    "Explicit coverage of Facebook data usage and processing",
+    "Published and publicly accessible Terms of Service",
+    "Clear user data deletion instructions and flow mechanism",
+    "Data handling details aligned with the Data Protection Assessment"
+  ],
+  "env": [
+    {
+      "name": "FACEBOOK_PAGES_META_GRAPH_API_APP_ID",
+      "note": "The client ID / App ID from the Meta developer dashboard."
+    },
+    {
+      "name": "FACEBOOK_PAGES_META_GRAPH_API_APP_SECRET",
+      "note": "The client secret / App Secret from the Meta developer dashboard."
+    },
+    {
+      "name": "FACEBOOK_PAGES_META_GRAPH_API_REDIRECT_URI",
+      "note": "The registered OAuth redirect URI."
+    }
+  ],
+  "caveats": [
+    "Headline tier scopes (pages_show_list, pages_read_engagement, pages_manage_posts, pages_manage_engagement) and review requirement are marked [uncertain] in the guide.",
+    "The requirement to perform active test API calls in Development Mode prior to review submission is marked [uncertain].",
+    "Requirements for Meta Business Verification, screencasts under 3 minutes per permission, and the Data Protection Assessment are marked [uncertain].",
+    "The guide marks the access distinction between Standard Access (Development Mode) and Advanced Access (Live Mode) as [uncertain]."
+  ],
+  "slug": "facebook-pages-meta-graph-api",
+  "generated_at": "2026-12-05T19:20:00.204Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:23:59.777Z"
+}

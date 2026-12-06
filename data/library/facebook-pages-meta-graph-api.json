@@ -1,0 +1,385 @@
+{
+  "app_name": "Facebook Pages (Meta Graph API)",
+  "company": "Meta Platforms, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Publishing and managing Page content for real users requires formal App Review, Business Verification, and a data protection assessment.",
+  "tiers": [
+    {
+      "text": "Standard Access covers only developers, testers, and admins explicitly assigned an app or business role in Development Mode without App Review.",
+      "ev": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "unsure": true,
+      "use_case": "Development and internal testing with app-role users",
+      "scopes": "pages_show_list, pages_read_engagement, pages_manage_posts",
+      "access": "self-serve"
+    },
+    {
+      "text": "Advanced Access allows external users without an app role to grant permissions so the agent can read and publish to Facebook Pages, requiring App Review per permission and Meta Business Verification.",
+      "ev": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "unsure": true,
+      "use_case": "Manage and publish to user Facebook Pages",
+      "scopes": "pages_show_list, pages_read_engagement, pages_manage_posts, pages_manage_engagement",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Manage and publish to user Facebook Pages",
+  "hands_on_min": 180,
+  "hands_on_max": 420,
+  "wait_min_days": 3,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "Third-party developer sources state that Meta reviews decisions typically land within a week, though Business Verification and review iterations can extend wait times.",
+    "ev": [
+      "S4",
+      "S5"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log into https://developers.facebook.com and register a business app to begin configuration in Development Mode.",
+  "steps": [
+    {
+      "text": "Go to developers.facebook.com, log in, create a new app, and select the appropriate business/use-case configuration.",
+      "ev": [],
+      "unsure": true,
+      "title": "Register Meta Developer App",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Add Facebook Login for Business, set redirect URIs, and assign test users or developers to the app for sandbox testing.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": true,
+      "title": "Configure Login and Test Users",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Execute successful test API calls for the requested scopes (such as pages_show_list, pages_read_engagement, and pages_manage_posts) using Development Mode credentials.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": true,
+      "title": "Perform Test API Calls",
+      "owner": "agent",
+      "minutes": 45
+    },
+    {
+      "text": "Complete Meta Business Verification in Meta Business Manager by submitting corporate identity and address verification documents.",
+      "ev": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "unsure": true,
+      "title": "Complete Business Verification",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Publish a publicly accessible Privacy Policy, Terms of Service, and user data deletion instructions/flow.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": true,
+      "title": "Publish Legal and Data Compliance Docs",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Complete the Data Protection Assessment questionnaire detailing security safeguards, data deletion flows, and platform data usage.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": true,
+      "title": "Complete Data Protection Assessment",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Record clear screencast walkthroughs under 3 minutes per permission, demonstrating login, user permission grant, and the feature handling posts on the Page.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": true,
+      "title": "Record App Review Screencasts",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Submit permissions for App Review and wait for Meta review team evaluation.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": true,
+      "title": "Submit App Review and Await Decision",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Switch the app from Development to Live mode once Advanced Access permissions and Business Verification are approved.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": true,
+      "title": "Switch App to Live Mode",
+      "owner": "you",
+      "minutes": 5
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Verified Business Manager entity (Business Verification).",
+      "ev": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Publicly accessible Privacy Policy specifically covering Facebook data usage.",
+      "ev": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Public Terms of Service and user data deletion mechanism.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Dedicated screencast video demonstrations showing the full OAuth grant flow and visible feature usage for each requested permission.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Completion of Meta's Data Protection Assessment / data handling questions.",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Standard Access works only for individuals holding an administrative, developer, or tester role directly on the app; external users require Advanced Access.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "The connecting user must have appropriate task permissions (such as CREATE_CONTENT) on the destination Facebook Page, not just on a personal profile.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Permission dependencies must be respected (e.g. pages_manage_posts requires pages_read_engagement and pages_show_list).",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Apps must have performed active test API calls for requested permissions prior to review submission.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": true
+    }
+  ],
+  "agent_can": [
+    "Draft configuration files and redirect URIs",
+    "Generate Graph API test scripts and make test requests for target endpoints",
+    "Inspect returned user token accounts and tasks arrays to check for CREATE_CONTENT rights",
+    "Monitor OAuth callback handling and error responses"
+  ],
+  "you_must": [
+    "Log in to the Meta Developer dashboard with a verified Facebook developer account",
+    "Provide legal business registration documentation for Business Verification",
+    "Host the public Privacy Policy, Terms of Service, and data deletion instructions",
+    "Record screencast videos demonstrating the user OAuth flow and agent actions",
+    "Answer data protection and compliance questionnaires during submission"
+  ],
+  "blockers": [
+    {
+      "text": "Lack of legal entity or documentation required for Meta Business Verification blocks Advanced Access.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": true,
+      "fix": "Ensure you have official company registration and billing/tax documents matching your Business Manager account before applying."
+    },
+    {
+      "text": "Over-scoped permissions or screencasts that do not demonstrate the exact requested permission being used leads to review rejection.",
+      "ev": [
+        "S2",
+        "S4"
+      ],
+      "unsure": true,
+      "fix": "Trim requested permissions down to what the product actively consumes and record targeted walkthroughs showing the entire login-to-publish sequence."
+    },
+    {
+      "text": "Connecting Facebook accounts do not possess the CREATE_CONTENT task on the target Page.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": true,
+      "fix": "Ensure Page administrators grant the connecting user appropriate content creation or Admin roles in Page settings."
+    }
+  ],
+  "open_questions": [
+    "What are Meta's official 2025/2026 SLAs for initial App Review responses? (Check directly in the App Dashboard submission status panel)",
+    "Does Meta require specific AI disclosures or human-in-the-loop controls for automated Page publishing? (Review Meta's latest Platform Terms and Developer Policies via developers.facebook.com)"
+  ],
+  "slug": "facebook-pages-meta-graph-api",
+  "input": "Facebook Pages",
+  "generated_at": "2026-12-05T18:23:59.777Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developers.facebook.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://postwharf.com/blog/facebook-api-publishing-accounts-pages-and-breaks",
+      "title": "Facebook API Publishing Requirements and Breaks | PostWharf",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13293,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://reintech.io/blog/understanding-implementing-facebook-app-review",
+      "title": "Understanding and Implementing Facebook's App Review Process",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 10764,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.nightfall.ai/blog/how-to-comply-with-facebooks-new-data-protection-assessment",
+      "title": "How to Comply with Facebook’s New Data Protection Assessment | Nightfall AI",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6941,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://postgate.studio/blog/facebook-app-review",
+      "title": "Facebook App Review in 2026: Permissions, Screencasts, Fixes | PostGate",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 12452,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.saurabhdhar.com/blog/6-meta-app-review-approvals-in-one-day-our-secrets",
+      "title": "6 Meta App Review Approvals in One Day: Our Secrets",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developers.facebook.com/docs/pages-api/overview",
+      "title": "https://developers.facebook.com/docs/pages-api/overview",
+      "ok": false,
+      "status": 400,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow",
+      "title": "https://developers.facebook.com/docs/facebook-login/guides/advanced/manual-flow",
+      "ok": false,
+      "status": 400,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developers.facebook.com/docs/pages-api/get-started",
+      "title": "https://developers.facebook.com/docs/pages-api/get-started",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:23:47.591Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developers.facebook.com",
+      "final_url": "https://developers.facebook.com/",
+      "title": "Social technologies | Meta for Developers",
+      "login_wall": false,
+      "observation": "Opened https://developers.facebook.com/ → landed on https://developers.facebook.com/ (“Social technologies | Meta for Developers”). No sign-in wall; page content was readable. Headings: Social technologies | Get started | What's new | Build with us | 200M+ businesses use our services every month to connect with customers and grow. | Explore all our products. Buttons/links: Facebook | Messenger | Instagram | WhatsApp | Threads | View success stories | Explore all products | More on the blog.",
+      "shot": "facebook-pages-meta-graph-api-mxaqqnkx-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:23:24.124Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://developers.facebook.com/apps/creation/",
+      "final_url": "https://developers.facebook.com/apps/creation/",
+      "title": "Page Not Found - Meta for Developers",
+      "login_wall": false,
+      "observation": "Opened https://developers.facebook.com/apps/creation/ → landed on https://developers.facebook.com/apps/creation/ (“Page Not Found - Meta for Developers”). No sign-in wall; page content was readable.",
+      "shot": "facebook-pages-meta-graph-api-mxaqqvfs-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:23:32.980Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

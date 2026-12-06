@@ -1,0 +1,325 @@
+{
+  "app_name": "GitLab",
+  "company": "GitLab Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "GitLab OAuth registration is entirely self-serve with immediate credential issuance and no review process or user caps.",
+  "tiers": [
+    {
+      "text": "Sign-in and basic user profile information can be accessed via standard OpenID Connect and profile scopes without review.",
+      "ev": [
+        "S1",
+        "S2",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Sign in + basic profile",
+      "scopes": "openid, profile, email, read_user",
+      "access": "self-serve"
+    },
+    {
+      "text": "Full API and repository access for reading, writing code, and orchestrating workflows is self-serve, bound only by the authorizing user's underlying permissions.",
+      "ev": [
+        "S1",
+        "S2",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Read and act on repositories and API on user's behalf",
+      "scopes": "api, read_api, read_repository, write_repository",
+      "access": "self-serve"
+    }
+  ],
+  "headline_tier": "Read and act on repositories and API on user's behalf",
+  "hands_on_min": 10,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "GitLab issues OAuth client credentials instantly upon saving the application form; no review or waiting period exists.",
+    "ev": [
+      "S1",
+      "S2"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to GitLab and navigate to User Settings > Applications (or Group Settings > Applications) to register your OAuth app.",
+  "steps": [
+    {
+      "text": "Select whether to create a user-owned application (User Settings > Applications) or a group-owned application (Group Settings > Applications).",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Choose application ownership level",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Enter the application name, configure redirect URIs (using HTTPS for production), and check the 'Confidential' box if running a server-side app.",
+      "ev": [
+        "S1",
+        "S2",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Configure application details and redirect URI",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Select required scopes such as api, read_api, or repository scopes according to least privilege.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Select OAuth scopes",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Save the application and immediately copy the Application ID and Secret, storing the secret securely in an environment manager.",
+      "ev": [
+        "S1",
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Save application and capture credentials",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Implement the authorization code flow (recommended with PKCE) and configure token refresh logic for 7200-second access token expiry.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Integrate OAuth flow and token handling",
+      "owner": "agent",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid GitLab account (or group owner access if registering a group-owned application).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid HTTPS redirect URI for production environments.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Scopes do not override user roles. Even with full 'api' scope, the token cannot perform actions beyond the authorizing user's project/group role permissions.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "GitLab access tokens expire after 7200 seconds (2 hours) and require exchanging the refresh token to maintain access.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Applications registered on GitLab.com cannot authenticate users on GitLab Self-Managed instances; apps must be registered on the target instance.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Fine-grained permissions are introduced under a feature flag for group-owned applications, but legacy scope applications remain standard.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate code_verifier, code_challenge, and state parameters for PKCE authorization requests.",
+    "Construct the OAuth authorization redirect URL with required scopes.",
+    "Implement the /oauth/token exchange and automatic refresh token rotation logic."
+  ],
+  "you_must": [
+    "Log in to GitLab and create the OAuth application in settings.",
+    "Copy and securely store the Application ID and Client Secret upon initial creation.",
+    "Ensure your user account has appropriate project or group access roles to test actions."
+  ],
+  "blockers": [
+    {
+      "text": "Attempting to use GitLab.com OAuth credentials against a self-managed GitLab instance will fail.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Instruct self-managed customers to register your OAuth application on their own instance or provide a personal/project access token."
+    },
+    {
+      "text": "Authorizing user lacks the necessary role (e.g. Guest vs Developer/Maintainer) in target repositories, causing 403 Forbidden errors.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Ensure end users grant appropriate team access roles to their account within the target project or group."
+    }
+  ],
+  "open_questions": [
+    "Whether GitLab imposes rate limits on public OAuth token exchange or refresh endpoints during high-concurrency multi-tenant operations."
+  ],
+  "slug": "gitlab",
+  "input": "GitLab",
+  "generated_at": "2026-12-05T18:22:48.815Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://gitlab.com/-/user_settings/applications",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.gitlab.com/integration/oauth_provider/",
+      "title": "Configure GitLab as an OAuth 2.0 authentication identity provider | GitLab Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.gitlab.com/api/oauth2/",
+      "title": "OAuth 2.0 identity provider API | GitLab Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://brand.com/brandpedia/gitlab-oauth",
+      "title": "Gitlab Oauth — BrandPedia",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4177,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.gitlab.com/administration/auth/test_oidc_oauth/",
+      "title": "Test OIDC/OAuth in GitLab | GitLab Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2690,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://hoop.dev/blog/the-simplest-way-to-make-gitlab-oauth-work-like-it-should",
+      "title": "The simplest way to make GitLab OAuth work like it should",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5004,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.snaplogic.com/snaps/sp-gitlab/gitlab-oauth2-account.html",
+      "title": "GitLab OAuth2 Account",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 10718,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://unified.to/blog/gitlab_access_token_how_to_create_and_use_it_scopes_types_and_best_practices",
+      "title": "GitLab Access Token: How to Create and Use It (Scopes,",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 8347,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://oauthenticator.readthedocs.io/en/latest/topic/gitlab.html",
+      "title": "GitLab-specific scopes — OAuthenticator",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 1666,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://gitlab.com/users/sign_in",
+      "title": "https://gitlab.com/users/sign_in",
+      "ok": false,
+      "status": 403,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://gitlab.com/gitlab-org/gitlab/-/blob/12ae4ef99a5c89b3fc24c7966b645e14c0de3059/doc/integration/oauth_provider.md",
+      "title": "doc/integration/oauth_provider.md · 12ae4ef99a5c89b3fc24c7966b645e14c0de3059 · GitLab.org / GitLab · GitLab",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 165,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://stackoverflow.com/questions/68606851/what-is-the-scope-in-gitlab-to-let-user-only-access-to-public-repos-with-the-oau",
+      "title": "https://stackoverflow.com/questions/68606851/what-is-the-scope-in-gitlab-to-let-user-only-access-to-public-repos-with-the-oau",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:22:35.186Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://gitlab.com/-/user_settings/applications",
+      "final_url": "https://gitlab.com/users/sign_in",
+      "title": "Just a moment...",
+      "login_wall": false,
+      "observation": "Opened https://gitlab.com/-/user_settings/applications → landed on https://gitlab.com/users/sign_in (“Just a moment...”). No sign-in wall; page content was readable. Headings: gitlab.com | Performing security verification | Verification successful. Waiting for gitlab.com to respond.",
+      "shot": "gitlab-mxaqpc6c-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:22:21.373Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

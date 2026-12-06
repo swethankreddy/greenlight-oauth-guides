@@ -1,0 +1,387 @@
+{
+  "app_name": "Twitch",
+  "company": "Twitch Interactive, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Twitch OAuth registration is completely self-serve with instant access to standard user scopes, requiring only an account with two-factor authentication enabled.",
+  "tiers": [
+    {
+      "text": "Server-to-server calls for public/non-sensitive data (e.g., getting public videos or public channel info) use client credentials and app access tokens with no user consent required.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Public data access and server-to-server operations",
+      "scopes": "None (App Access Tokens do not use scopes)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Standard user access tokens allowing AI agents to read channel info, manage chat, moderate, manage polls, or create clips on behalf of authorizing users are available self-serve upon app creation without pre-approval or user testing caps.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "unsure": true,
+      "use_case": "Act on behalf of streamer or user (read/manage channel, chat, polls, moderation)",
+      "scopes": "channel:bot, channel:manage:broadcast, channel:manage:polls, moderation:read, clips:edit, user:read:email",
+      "access": "self-serve"
+    },
+    {
+      "text": "Twitch Extensions that embed interactive widgets or front-end components into Twitch stream pages require hosted testing, walkthrough documentation, and a formal manual review (8-14 days).",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Embedded native stream overlay or panel extensions",
+      "scopes": "Extension capabilities and identity linking",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Act on behalf of streamer or user (read/manage channel, chat, polls, moderation)",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Standard OAuth apps for API access require no manual review or app verification before real users can connect; credentials and scope grants take effect immediately upon registration.",
+    "ev": [
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "unsure": true
+  },
+  "next_step": "Enable two-factor authentication on your Twitch account, navigate to https://dev.twitch.tv/console, and register a new application.",
+  "steps": [
+    {
+      "text": "Sign up or log in to Twitch and enable Two-Factor Authentication (2FA) under Security and Privacy settings.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Enable 2FA on Twitch account",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Navigate to the Twitch Developer Console (dev.twitch.tv/console), click the Applications tab, and select Register Your Application.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Open registration console",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "Enter a globally unique application name, specify your OAuth redirect URL(s), select an application category (e.g., Application Integration or Chat Bot), complete the CAPTCHA, and click Create.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Configure and create application",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click Manage on your registered app to view the Client ID, and click New Secret to generate and store your confidential Client Secret.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Generate Client ID and Secret",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Implement Authorization Code or PKCE flow targeting https://id.twitch.tv/oauth2/authorize with only the specific scopes your AI agent needs, and set up mandatory token validation calls against /validate.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth flow and token validation",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Two-factor authentication (2FA) must be enabled on the registered developer account before app registration is permitted.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A verified Twitch account email address is required.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A globally unique application name among all Twitch applications.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "At least one valid OAuth redirect URI added to the application settings.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Third-party apps that maintain OAuth sessions must call the /validate endpoint to verify token validity, as tokens expire or can be revoked when users change passwords or disconnect the app.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Applications must request only the minimum scopes necessary; requesting more scopes than required to support app functionality risks suspension.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "User access tokens expire in relatively short timeframes (e.g., under 4 hours per third-party benchmarks), necessitating automated refresh token handling.",
+      "ev": [
+        "S1",
+        "S7",
+        "S9"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Generating a new Client Secret immediately invalidates the previous secret, which can break running instances until updated.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Do not share client IDs across multiple applications; Twitch prohibits client ID sharing and may suspend API access.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft the OAuth 2.0 authorization URL with encoded scopes, client_id, redirect_uri, and state parameters",
+    "Implement the Authorization Code or PKCE exchange logic to trade auth codes for access and refresh tokens",
+    "Automate the required periodic calls to the /validate endpoint to maintain session validity",
+    "Handle token refresh requests when user tokens expire or return 401 Unauthorized"
+  ],
+  "you_must": [
+    "Log in to Twitch and complete 2FA security setup",
+    "Complete the CAPTCHA check during application registration in the Twitch Developer Console",
+    "Generate and safely store the Client Secret without exposing it in front-end code"
+  ],
+  "blockers": [
+    {
+      "text": "Registration is blocked if two-factor authentication is not active on the Twitch account.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Go to Twitch Security and Privacy settings, enable 2FA, and refresh the developer console."
+    },
+    {
+      "text": "Application name collisions prevent app creation because application names must be globally unique across Twitch.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Pick a distinct and unique name that does not infringe on existing Twitch app names."
+    }
+  ],
+  "open_questions": [
+    "Whether specific high-risk scopes or high-volume chat bot actions face automated shadow-banning or rate limits without explicit bot verification, which can be tested by checking Helix rate limit headers and consulting the Twitch developer forums."
+  ],
+  "slug": "twitch",
+  "input": "Twitch",
+  "generated_at": "2026-12-05T18:27:09.904Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://dev.twitch.tv/console",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://dev.twitch.tv/docs/authentication/",
+      "title": "Authentication | Twitch Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5363,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "title": "Register Your App | Twitch Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2576,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://dev.twitch.tv/docs/authentication/getting-tokens-oauth/",
+      "title": "Getting OAuth Access Tokens | Twitch Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://dev.twitch.tv/docs/authentication/scopes/",
+      "title": "Twitch Access Token Scopes | Twitch Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://dev.twitch.tv/docs/extensions/guidelines-and-policies/",
+      "title": "Extensions Guidelines & Policies | Twitch Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 10872,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://dev.twitch.tv/docs/extensions/life-cycle/",
+      "title": "Life Cycle Management | Twitch Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.activepieces.com/blog/twitch-api-access-tokens-and-rate-limits-2026",
+      "title": "Twitch API: Access, Tokens and Rate Limits (2026)",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://twitchio.dev/en/stable/references/web.html",
+      "title": "Web/OAuth Reference — TwitchIO 3.3.2 documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://dev.to/fedor-pasynkov/unlock-your-twitch-bots-potential-the-ultimate-oauth2-guide-22he",
+      "title": "Twitch OAuth2 Explained for twitchio Bots: Getting Authorized - DEV Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.educative.io/courses/channel-and-video-data-with-the-twitch-api-in-javascript/scopes",
+      "title": "Understanding Twitch API User Access Token Scopes",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2391,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://dev.twitch.tv/docs/extensions/review-checklist-and-submission-best-practices/",
+      "title": "https://dev.twitch.tv/docs/extensions/review-checklist-and-submission-best-practices/",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://dev.twitch.tv/console",
+      "title": "Twitch Developers",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 33,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.slideshare.net/twitchdev/twitch-extension-review-process-the-missing-manual",
+      "title": "Client Challenge",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 230,
+      "accessed_at": "2026-12-05T18:26:51.959Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://dev.twitch.tv/console",
+      "final_url": "https://dev.twitch.tv/login",
+      "title": "Twitch Developers",
+      "login_wall": true,
+      "observation": "Opened https://dev.twitch.tv/console → landed on https://dev.twitch.tv/login (“Twitch Developers”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Log in | Login with Twitch.",
+      "shot": "twitch-mxaqv457-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:51.142Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://dev.twitch.tv/console/apps/create",
+      "final_url": "https://dev.twitch.tv/login",
+      "title": "Twitch Developers",
+      "login_wall": true,
+      "observation": "Opened https://dev.twitch.tv/console/apps/create → landed on https://dev.twitch.tv/login (“Twitch Developers”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: Log in | Login with Twitch.",
+      "shot": "twitch-mxaqva69-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:26:58.763Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 2,
+    "notes": [
+      "Downgraded: “Standard OAuth apps for API access require no manual review or app verification before rea…”: The cited sources (S1, S2, S3) explain how registration and OAuth flows work, but they do not explicitly state that standard OAuth apps require no manual review or verification before real users can connect, nor that credentials take effect immediately upon registration.",
+      "Downgraded: “Standard user access tokens allowing AI agents to read channel info, manage chat, moderate…”: While S1, S2, S3, and S4 list scopes and token flows for chat, moderation, polls, and clips, the cited texts do not state that these are available self-serve without pre-approval or user testing caps, nor do they mention AI agents.",
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

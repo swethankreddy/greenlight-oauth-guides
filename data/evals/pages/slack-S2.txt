@@ -1,0 +1,24 @@
+Scopes | Slack Developer Docs
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+- reference
+Skip to main content
+Copy as markdown
+Scopes are the permissions your Slack app requests in order to act.
+Each scope grants access to a specific set of actions or data, such as reading messages in a channel or viewing a user's profile. An app has no access by default. It can only do what its scopes allow. You choose the scopes your app needs when configuring it, then request them during installation through the OAuth flow .
+Scopes are granted to your app's tokens when a user installs your app. Two types of scopes cover most situations:
+- Bot scopes grant permissions to your app's bot user, which acts with its own identity. Most apps use bot scopes.
+- User scopes let your app act on behalf of the user who installed or authorized it, accessing only what that user can.
+The full list of available scopes is below. Each entry notes the token types it applies to and the API methods it unlocks.
+All
+Name
+Description
+Token Types

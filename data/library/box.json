@@ -1,0 +1,364 @@
+{
+  "app_name": "Box",
+  "company": "Box, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Box OAuth 2.0 apps can be registered and used immediately for custom integrations without mandatory platform review or certification.",
+  "tiers": [
+    {
+      "text": "Self-serve custom OAuth 2.0 app allowing user authentication to read and write files and folders the user has permission to access.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Read and write user files and folders",
+      "scopes": "Read all files and folders stored in Box, Read and write all files and folders stored in Box",
+      "access": "self-serve"
+    },
+    {
+      "text": "Submitting a platform app to the public Box Integrations marketplace requires checklist completion and Box Partner team review.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "List app in Box Integrations directory",
+      "scopes": "Application scopes configured in developer console",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and write user files and folders",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Unpublished custom OAuth 2.0 applications require no upfront Box review or approval before users can connect.",
+    "ev": [
+      "S1",
+      "S3",
+      "S7"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the Box Developer Console and create a new Platform App with User Authentication (OAuth 2.0).",
+  "steps": [
+    {
+      "text": "Sign in to Box and open the Developer Console at https://account.box.com/developers/console.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Log in to Box Developer Console",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click New App (or Create Platform App), select User as the app type to configure OAuth 2.0, and create the application.",
+      "ev": [
+        "S2",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Create User Authentication App",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "In the Configuration tab, set the exact OAuth 2.0 redirect URIs (HTTPS or localhost/loopback).",
+      "ev": [
+        "S2",
+        "S3",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure Redirect URIs",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Select the application scopes required (e.g., read or read/write access to files and folders) and save changes.",
+      "ev": [
+        "S2",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Set Application Scopes",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy Client ID and Client Secret from App Details / OAuth 2.0 Credentials into your AI agent environment.",
+      "ev": [
+        "S3",
+        "S7",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Copy OAuth Credentials",
+      "owner": "agent",
+      "minutes": 2
+    },
+    {
+      "text": "Direct users to https://account.box.com/api/oauth2/authorize and exchange returned authorization codes at https://api.box.com/oauth2/token.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Implement Authorization & Token Exchange",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Box account (free developer or enterprise account) with access to the Developer Console.",
+      "ev": [
+        "S1",
+        "S2",
+        "S7",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Pre-registered exact-match HTTPS redirect URIs (HTTP permitted only for localhost or loopback addresses).",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Listing in Box Integrations requires a production-ready OAuth app, category, descriptions, Add button URL, screenshots, and app icon.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "If an enterprise has 'Disable unpublished apps by default' turned on, an enterprise Box Admin or Co-Admin must enable the app or authorize it by Client ID before enterprise users can use it.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Box scopes are account-wide; user grants cannot be restricted to a single folder at the OAuth scope level, though tokens only access content the user owns or collaborates on.",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Redirect URIs must match strictly. If multiple URIs are configured, the authorization request must explicitly include a matching redirect_uri parameter or Box returns a redirect_uri_missing error.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If front-end browser Javascript makes direct API requests to Box, the caller origin domain must be added to the CORS Domains list in the Configuration tab.",
+      "ev": [
+        "S2",
+        "S10"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Construct the OAuth 2.0 authorization URL with client_id, redirect_uri, response_type, and state parameters.",
+    "Exchange the received authorization code with client_id and client_secret for access and refresh tokens at the token endpoint.",
+    "Handle refresh token rotation and token storage."
+  ],
+  "you_must": [
+    "Sign up or log in to Box Developer Console.",
+    "Create the Platform App and choose User Authentication (OAuth 2.0).",
+    "Enter redirect URIs and select required file/folder scopes.",
+    "Provide the Client ID to enterprise customers if their admins require manual app enablement for unpublished apps."
+  ],
+  "blockers": [
+    {
+      "text": "Enterprise users receive an error or cannot connect if their tenant disables unpublished apps by default.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Instruct the customer's Box Admin to navigate to Admin Console > Platform Apps (or Custom App Manager) and add/enable the app using your Client ID."
+    },
+    {
+      "text": "Redirect URI mismatch or missing parameter error during user authorization.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "fix": "Ensure the redirect_uri query parameter exactly matches one of the URIs configured in the developer console."
+    }
+  ],
+  "open_questions": [
+    "What is the exact review turnaround timeline when submitting an app for public listing in the Box Integrations marketplace (official docs state only 'as soon as possible')?"
+  ],
+  "slug": "box",
+  "input": "Box",
+  "generated_at": "2026-12-05T18:18:38.033Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.box.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.box.com/guides/authentication/oauth2",
+      "title": "OAuth 2.0 authentication - Box Dev Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developer.box.com/guides/authentication/oauth2/oauth2-setup",
+      "title": "Setup with OAuth 2.0 - Box Dev Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://developer.box.com/guides/authentication/oauth2/without-sdk",
+      "title": "OAuth 2.0 without SDKs - Box Dev Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developer.box.com/guides/applications/integrations",
+      "title": "Integrations - Box Dev Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+      "title": "Platform app approval - Box Dev Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://developer.box.com/",
+      "title": "Home - Box Dev Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.apideck.com/apis/file-storage/box/configuration",
+      "title": "Box configuration - Apideck",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 9020,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://medium.com/box-developer-blog/oauth-2-0-custom-application-enablement-fd17b7a30ea3",
+      "title": "Medium",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2216,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://github.com/box/developer.box.com/blob/main/content/guides/authentication/oauth2/oauth2-setup.md",
+      "title": "developer.box.com/content/guides/authentication/oauth2/oauth2-setup.md at main · box/developer.box.com · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5244,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://developer.box.com/guides/getting-started/first-application",
+      "title": "Create your first application - Box Dev Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://stackoverflow.com/questions/32875253/what-are-all-possible-values-that-can-be-passed-for-scope-in-box-content-api-a",
+      "title": "https://stackoverflow.com/questions/32875253/what-are-all-possible-values-that-can-be-passed-for-scope-in-box-content-api-a",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:18:26.559Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.box.com",
+      "final_url": "https://developer.box.com/",
+      "title": "Home - Box Dev Docs",
+      "login_wall": false,
+      "observation": "Opened https://developer.box.com/ → landed on https://developer.box.com/ (“Home - Box Dev Docs”). No sign-in wall; page content was readable. Headings: Documentation Index | Getting started | Applications & integrations | Identity & access | Using the API | Troubleshooting. Buttons/links: English | Search...\nCtrl K | Ask Assistant\nCtrl+I | Search... | NavigationHome | Platform Apps | Web App Integrations | Slack integration mappings.",
+      "shot": "box-mxaqjtkq-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:18:04.226Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://app.box.com/developers/console",
+      "final_url": "https://account.box.com/login?redirect_url=%2Fdevelopers%2Fconsole",
+      "title": "Box | Login",
+      "login_wall": true,
+      "observation": "Opened https://app.box.com/developers/console → landed on https://account.box.com/login?redirect_url=%2Fdevelopers%2Fconsole (“Box | Login”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign In to Your Account. Buttons/links: English (US) | Sign Up | Next | Sign in with Google.",
+      "shot": "box-mxaqjzw1-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:18:12.514Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

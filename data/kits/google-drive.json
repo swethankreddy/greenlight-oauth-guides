@@ -1,0 +1,92 @@
+{
+  "portal_fields": [
+    {
+      "field": "User type",
+      "value": "External",
+      "note": ""
+    },
+    {
+      "field": "App name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "User support email",
+      "value": "{{SUPPORT_EMAIL}}",
+      "note": ""
+    },
+    {
+      "field": "Authorized domains",
+      "value": "{{YOUR_DOMAIN}}",
+      "note": "Ownership must be verified in Google Search Console using the same account managing your GCP project."
+    },
+    {
+      "field": "Application home page",
+      "value": "https://{{YOUR_DOMAIN}}",
+      "note": "Must be hosted on an authorized domain."
+    },
+    {
+      "field": "Application privacy policy link",
+      "value": "{{PRIVACY_POLICY_URL}}",
+      "note": "Must be publicly accessible and hosted on an authorized domain."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/drive",
+      "purpose": "Read, search, and manage all Drive files across a user's account.",
+      "justification": "The application requires access to read, search, and manage files across the user's entire Google Drive to support automated workflows. Narrower scopes like per-file access do not suffice because the agent needs ongoing ability to index, organize, and update files across folders without requiring individual manual file-by-file selections. All user data is handled in strict compliance with the Google API Services User Data Policy and Limited Use requirements.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [
+    {
+      "question": "Why do narrower scopes like drive.file not suffice for your application?",
+      "draft": "Our application needs to read, search, and manage files across the user's entire Drive to perform automated management and productivity workflows. Narrower scopes such as drive.file require explicit per-file user selection via a picker, which prevents the agent from searching across directories or managing files autonomously on the user's behalf."
+    },
+    {
+      "question": "How does your application use, store, and protect Google user data?",
+      "draft": "User data accessed through the Drive API is processed strictly to provide user-facing file management and productivity features. Data is handled in compliance with Google's Limited Use requirements and is never used to train, improve, or fine-tune generalized machine learning or foundational AI models. Infrastructure handling server-transmitted data complies with CASA security assessment requirements based on OWASP ASVS controls."
+    }
+  ],
+  "demo_video_script": [
+    "Show the user starting the OAuth connection flow in the application.",
+    "Display the full browser URL bar clearly showing the OAuth Client ID parameter during the consent flow.",
+    "Show the Google OAuth consent screen displaying the requested permissions and user-facing disclosures.",
+    "Complete authentication and grant the requested permissions.",
+    "Demonstrate the actual application feature reading, searching, or managing Drive files using the granted access."
+  ],
+  "privacy_checklist": [
+    "Must be publicly accessible and hosted on an authorized domain verified in Google Search Console.",
+    "Explicitly detail how Google user data is accessed, stored, and used.",
+    "Describe adherence to the Google API Services User Data Policy.",
+    "Confirm compliance with Limited Use requirements.",
+    "Affirm that Google user data is not used to train, improve, or fine-tune machine learning or foundational AI models."
+  ],
+  "env": [
+    {
+      "name": "GOOGLE_DRIVE_CLIENT_ID",
+      "note": "Client ID generated in Google Cloud Console under OAuth 2.0 Client IDs."
+    },
+    {
+      "name": "GOOGLE_DRIVE_CLIENT_SECRET",
+      "note": "Client secret generated alongside the Client ID in Google Cloud Console."
+    },
+    {
+      "name": "GOOGLE_DRIVE_REDIRECT_URI",
+      "note": "Configured authorized redirect URI matching the Cloud Console settings."
+    }
+  ],
+  "caveats": [
+    "The requirement and specific contents of the demo video script (showing the client ID in the URL bar and full consent flow) are marked [uncertain] in the guide and should be double-checked against current Google review documentation.",
+    "The headline tier lists https://www.googleapis.com/auth/drive alongside https://www.googleapis.com/auth/drive.readonly and https://www.googleapis.com/auth/drive.metadata.readonly; only the full drive scope is included because the headline tier requires managing (writing/modifying) all files, but Google rejects broad requests if functionality can be achieved with narrower access.",
+    "Restricted scope verification requires an annual third-party CASA security assessment against OWASP ASVS controls if data touches a server, which may add review turnaround time."
+  ],
+  "slug": "google-drive",
+  "generated_at": "2026-12-05T19:20:05.903Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T19:07:55.554Z"
+}

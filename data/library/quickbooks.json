@@ -1,0 +1,380 @@
+{
+  "app_name": "QuickBooks Online",
+  "company": "Intuit",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Standard accounting read/write scopes are self-serve in sandbox, but accessing production customer data requires completing and passing Intuit's App Assessment Questionnaire.",
+  "tiers": [
+    {
+      "text": "Sandbox development and testing with standard accounting scopes (com.intuit.quickbooks.accounting) using automatically provisioned sandbox companies.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Sandbox testing & prototyping",
+      "scopes": "com.intuit.quickbooks.accounting",
+      "access": "self-serve"
+    },
+    {
+      "text": "Direct/unlisted production access to read and write accounting entities (invoices, bills, customers, journal entries) for real users, requiring submission and approval of the App Assessment Questionnaire.",
+      "ev": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S6",
+        "S7"
+      ],
+      "unsure": true,
+      "use_case": "Read and write accounting entities for production users",
+      "scopes": "com.intuit.quickbooks.accounting",
+      "access": "review required"
+    },
+    {
+      "text": "Payment processing scope (com.intuit.quickbooks.payment) to charge cards or execute bank debits.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": true,
+      "use_case": "Process customer payments and card charges",
+      "scopes": "com.intuit.quickbooks.payment",
+      "access": "review required"
+    },
+    {
+      "text": "App Store listing or scaling past 500 connected QuickBooks companies, which triggers an annual third-party security review, or using premium partner APIs (e.g., Workforce API) requiring upgraded Partner Program tiers.",
+      "ev": [
+        "S5",
+        "S7"
+      ],
+      "unsure": false,
+      "use_case": "Public App Store listing, 500+ active connections, or premium APIs",
+      "scopes": "com.intuit.quickbooks.accounting (plus premium endpoints)",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Read and write accounting entities for production users",
+  "hands_on_min": 45,
+  "hands_on_max": 90,
+  "wait_min_days": 1,
+  "wait_max_days": 7,
+  "wait_basis": {
+    "text": "Third-party documentation notes Intuit's questionnaire assessment is generally fast once submitted, but delays occur if follow-ups or additional security details are requested.",
+    "ev": [
+      "S6",
+      "S7"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign in to developer.intuit.com, create a developer app under QuickBooks Online and Payments, and configure your OAuth redirect URI.",
+  "steps": [
+    {
+      "text": "Create or sign in to an Intuit Developer account at developer.intuit.com.",
+      "ev": [
+        "S3",
+        "A1",
+        "A2"
+      ],
+      "unsure": false,
+      "title": "Sign in to Intuit Developer Portal",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'Create an app', select 'QuickBooks Online and Payments', and select the accounting scope (com.intuit.quickbooks.accounting).",
+      "ev": [
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Register App & Scopes",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Configure OAuth redirect URIs and verify the authorization code flow against provisioned sandbox companies using development credentials.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "unsure": false,
+      "title": "Configure Redirect URI & Test Sandbox",
+      "owner": "agent",
+      "minutes": 20
+    },
+    {
+      "text": "Navigate to Production Settings > App assessment questionnaire and fill out all legal, technical, app information, and industry sections.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Complete App Assessment Questionnaire",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Wait for Intuit to assess the submission and unblock production keys, or respond if prompted for additional clarification.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Production Access Assessment",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Retrieve production Client ID and Client Secret from Keys & Credentials to enable live customer OAuth connections.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "title": "Activate Production Keys",
+      "owner": "agent",
+      "minutes": 5
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Submission of the Intuit App Assessment Questionnaire detailing app functionality, company background, and security/industry settings.",
+      "ev": [
+        "S2",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Acceptance of updated Intuit Developer Terms of Service and compliance with the Intuit App Partner Program.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An exact matching redirect URI registered in the app settings.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Access tokens expire after 60 minutes and rolling refresh tokens last 100 days; your agent must implement proactive token refresh logic.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "OAuth responses return a unique realmId (Company ID) per authorizing user, which must be stored and passed alongside bearer tokens on every API call.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Rate limits enforce a cap of 500 requests per minute and 10 concurrent requests per realmId.",
+      "ev": [
+        "S1",
+        "S4"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Apps crossing 500 connected QuickBooks companies or listing on the App Store must undergo an annual external security review.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Scopes cannot be removed from an app once added in the portal, so configure them deliberately.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": true
+    }
+  ],
+  "agent_can": [
+    "Implement the OAuth 2.0 authorization code exchange and token refresh handlers.",
+    "Draft technical and architectural answers for the App Assessment Questionnaire.",
+    "Execute sandbox accounting queries and test invoice/customer synchronization."
+  ],
+  "you_must": [
+    "Sign in to developer.intuit.com with your human/company credentials.",
+    "Review and accept the Intuit Developer Terms of Service.",
+    "Submit the App Assessment Questionnaire under Production Settings."
+  ],
+  "blockers": [
+    {
+      "text": "Production keys remain locked until the App Assessment Questionnaire is submitted and accepted.",
+      "ev": [
+        "S2",
+        "S6"
+      ],
+      "unsure": true,
+      "fix": "Navigate to Production Settings > App assessment questionnaire and submit complete responses."
+    },
+    {
+      "text": "Failing to pass or respond to Intuit's questionnaire requests blocks access to production keys.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "fix": "Check the developer portal dashboard and associated email for requests for additional information and respond promptly."
+    }
+  ],
+  "open_questions": [
+    "What is the exact automated vs manual SLA for Intuit reviewing the App Assessment Questionnaire for newly submitted SaaS apps?",
+    "Does Intuit enforce automated static code analysis or live penetration testing for private unlisted apps before granting production keys below the 500-connection limit?"
+  ],
+  "slug": "quickbooks",
+  "input": "QuickBooks",
+  "generated_at": "2026-12-05T18:25:41.416Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.intuit.com",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://bindbee.dev/feeds/blog/quickbooks-integration-api",
+      "title": "QuickBooks API Integration Guide",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://help.railz.ai/en/articles/6395617-steps-to-complete-the-quickbooks-online-app-assessment-questionnaire",
+      "title": "Steps to complete the Quickbooks Online App Assessment Questionnaire | Accounting Data as a Service™ Help Center",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2830,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://dev.to/zuplo/quickbooks-api-complete-developers-guide-2026-3l77",
+      "title": "QuickBooks API: Complete Developer's Guide (2026) - DEV Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://unified.to/blog/quickbooks_api_integration_a_complete_guide",
+      "title": "QuickBooks API Integration: A Complete Guide | Unified.to",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://static.developer.intuit.com/output_html/qbo/docs/get-started/partner-faq.html",
+      "title": "static.developer.intuit.com",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://help.railz.ai/en/articles/6289296-how-to-request-quickbooks-online-production-access",
+      "title": "How to request Quickbooks Online production access? | Accounting Data as a Service™ Help Center",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 2639,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.apideck.com/blog/quickbooks-security-review",
+      "title": "QuickBooks security review: what Intuit requires each year",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization",
+      "title": "Intuit Developer",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 114,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+      "title": "Intuit Developer",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 114,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://help.developer.intuit.com/s/article/New-app-assessment-process-FAQ",
+      "title": "Intuit Developer Support",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 87,
+      "accessed_at": "2026-12-05T18:25:31.013Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.intuit.com",
+      "final_url": "https://developer.intuit.com/app/developer/homepage",
+      "title": "Intuit Developer",
+      "login_wall": false,
+      "observation": "Opened https://developer.intuit.com/ → landed on https://developer.intuit.com/app/developer/homepage (“Intuit Developer”). No sign-in wall; page content was readable. Headings: Create the next big thing | Start building with us | Join thousands of fintech apps helping Intuit customers grow. | Updates | Stay Connected | Your Privacy Choices. Buttons/links: Sign In | Sign Up | Documentation | API Explorer | App Partner Program | Solution Center | Tools\nNEW | Support.",
+      "shot": "quickbooks-mxaqt29z-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:25:15.205Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://developer.intuit.com/app/developer/dashboard",
+      "final_url": "https://accounts.intuit.com/app/sign-in?app_group=ExternalDeveloperPortal&asset_alias=Intuit.devx.devx&iux_target_aal=25&iux_sso_mfa=true&redirect_uri=https%3A%2F%2Fdeveloper.intuit.com%2Fapp%2Fdeveloper%2Fdashboard%3FdevXlogin%3Dtrue",
+      "title": "Intuit Developer",
+      "login_wall": true,
+      "observation": "Opened https://developer.intuit.com/app/developer/dashboard → landed on https://accounts.intuit.com/app/sign-in?… (“Intuit Developer”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Let's get you in to Intuit | Your Privacy Choices | Manage Consent Preferences | Cookie List. Buttons/links: Show | Sign in | I forgot my user ID or password | Create an account | Customize Settings | I Understand | Back Button | Filter Icon.",
+      "shot": "quickbooks-mxaqt8fo-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:25:23.156Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

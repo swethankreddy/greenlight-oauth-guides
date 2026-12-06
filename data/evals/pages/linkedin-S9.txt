@@ -1,0 +1,257 @@
+Quickstart on Development Tier - LinkedIn | Microsoft Learn
+-
+-
+Table of contents
+Exit editor mode
+Ask Learn
+Ask Learn
+Reading mode
+Table of contents
+Read in English
+Add
+Add to Plans
+Edit
+Copy Markdown
+Print
+Note
+Access to this page requires authorization. You can try signing in or changing directories .
+Access to this page requires authorization. You can try changing directories .
+## Quickstart on Development Tier
+Feedback
+Summarize this article for me
+Get started quickly with the Verified on LinkedIn APIs in 10 minutes using the Development tier. This tier is designed for rapid prototyping and internal testing using your own LinkedIn administrator accounts .
+Warning
+This version of the API is not available to request. New access and upgrade
+options will be announced soon. All Developers currently using this tier
+will continue to have access until further notice.
+## Development Tier Capabilities
+The table below summarizes what the Development tier includes and what it does not —covering access, usage limits, and available APIs.
+Capability / API Access
+Development Tier
+Notes
+Access to your own admin accounts
+Available
+Only app administrators can be queried
+Access to all LinkedIn members
+Not available
+Requires Lite or Plus tier
+Use in production
+Not allowed
+Intended only for testing
+3-legged OAuth testing
+Yes
+Full OAuth flow supported
+UI badge integration testing
+Yes
+For development environments only
+API: /identityMe
+Available
+Basic profile info (name, email, photo, profile URL)
+API: /verificationReport
+Available
+Verification categories only
+API: /validationStatus
+Not available
+Plus tier only (bulk validation)
+Cost
+Free
+For testing purposes
+For full tier details, see Overview .
+## Start Building Now
+## Prerequisites
+Before you begin, you’ll need:
+- A LinkedIn account
+- Add at least one verification (Identity or Workplace) at linkedin.com/verify to your profile to test the verification APIs with real data.
+## Step 1: Create Developer Application (2 minutes)
+Create a LinkedIn developer application to get your API credentials and enable the Verified on LinkedIn product in the Developer Portal.
+Follow these steps:
+- Go to the LinkedIn Developer Portal
+- Click Create app
+- Fill in the required fields and create your application
+## How to Create a Developer Application and Add an API
+Note
+App logo requirement: The logo must be a square image , and at least one dimension must be 100px or larger .
+If you don’t have a logo ready, you can use a temporary demo logo for quick setup.
+Download a sample demo logo:
+Download demo app logo
+This is the starting point for both Development and Lite tier integrations.
+- When to complete: before requesting Development or Lite tier access
+- Learn more about Verified on LinkedIn
+- Related docs: Overview , Upgrade to Lite tier .
+## Step 2: Request Development Tier Access (1 minute)
+- In your new app, go to the Products tab
+- Find Verified on LinkedIn in the product list
+- Click Request access
+- Review and accept Terms and Conditions
+- Automatic approval - Refresh page after 1-2 minutes to see status change
+Note
+Development tier is provisioned automatically. No review required!
+## Step 3: Get Your Credentials (1 minute)
+- Go to the Auth tab in your app
+- Copy these credentials (you'll need them):
+- Client ID
+- Client Secret
+Warning
+Keep your Client Secret secure. Never expose it in client-side code or public repositories.
+## Step 4: Test with Sample App (Optional)
+This video walks you through using the sample application to test the Verified on LinkedIn APIs end-to-end — including running the OAuth flow, reviewing verification responses, and seeing how badges appear in UI examples. It’s an easy way to validate your credentials before writing any code.
+Try our Sample App to see your credentials in action:
+- Test OAuth flow securely
+- View real verification responses
+- See verification badge display examples
+Note
+The sample app does not store or share your credentials.
+## Step 5: Generate Access Token (3-legged OAuth)
+This video explains how LinkedIn OAuth works for Verified on LinkedIn, including scopes, redirects, and token exchange.
+To generate a token during development:
+## Option A: Use OAuth Tool (Fastest)
+- Go to OAuth Tool and select your developer app
+- Select scopes: r_profile_basicinfo and r_verify
+- Click Request access token
+- Authorize with your LinkedIn account
+- Copy the generated access token
+## Option B: Build OAuth Flow (Production-Ready)
+For production use, implement the full 3-legged OAuth flow in your application:
+- Review the authentication documentation for the complete OAuth sequence, including authorization, token exchange, and refresh handling.
+- Follow the integration best practices guide for secure token storage, redirect handling, and recommended architecture.
+Note
+The state parameter is a standard OAuth 2.0 parameter used to pass per-request session data, such as CSRF tokens, session identifiers, or routing context.
+Example:
+https://example.com/callback?state=abc123
+When used with Verified on LinkedIn verification flows, the state parameter is preserved and returned to your registered redirectUri after verification completes.
+## Step 6: Call the APIs
+## Try the APIs instantly (Postman)
+Use our Postman collection to call /identityMe and /verificationReport without writing code.
+Tip
+You can make your first API call in under 10 minutes using Development tier with admin-only data.
+## Making an API call
+This video demonstrates how to call the Verified on LinkedIn APIs with a valid access token and interpret the response. It complements the /identityMe and /verificationReport API reference pages.
+- When to watch: once OAuth is working and you’re ready to test real API calls.
+- Related docs: Profile Details API (/identityMe) , Verification Report API (/verificationReport) .
+## Test Profile API
+Get basic profile information:
+curl -X GET 'https://api.linkedin.com/rest/identityMe' \
+-H 'Authorization: Bearer {YOUR_ACCESS_TOKEN}' \
+-H 'LinkedIn-Version: {LATEST_VERSION}'
+Sample Response:
+{
+"id": "abc123",
+"lastRefreshedAt": 1760631246905,
+"basicInfo": {
+"firstName": {
+"localized": { "en_US": "John" },
+"preferredLocale": { "country": "US", "language": "en" }
+},
+"lastName": {
+"localized": { "en_US": "Doe" },
+"preferredLocale": { "country": "US", "language": "en" }
+},
+"primaryEmailAddress": "john.doe@example.com",
+"profileUrl": "https://www.linkedin.com/profile-thirdparty-redirect/...",
+"profilePicture": {
+"croppedImage": {
+"downloadUrl": "https://media.licdn.com/dms/image/...",
+"downloadUrlExpiresAt": 1763596800000
+}
+}
+}
+}
+## Test Verification Report API
+Check your verification status:
+curl -X GET 'https://api.linkedin.com/rest/verificationReport' \
+-H 'Authorization: Bearer {YOUR_ACCESS_TOKEN}' \
+-H 'LinkedIn-Version: {LATEST_VERSION}'
+Sample Response:
+{
+"id": "abc123",
+"verifications": ["IDENTITY", "WORKPLACE"]
+}
+Note
+See Release Notes for current API versions.
+Tip
+The /verificationReport API also supports the optional verifiedWithinDays query parameter. Use it when your application requires members to periodically re-confirm their identity or workplace verification. If an existing verification is older than the requested freshness window, the response includes a verificationUrl so the member can re-verify.
+See the Verification Report API documentation for details.
+## Understanding Your Limitations
+What You Can Do
+What You Cannot Do
+Test with application administrators
+Access data for other LinkedIn members
+Build and test integration
+Use in production
+Test OAuth flow end-to-end
+Access data for end users
+Display verification badges
+Scale beyond testing
+Test all API endpoints
+Serve production traffic
+Important
+Application Administrator Access Only:
+Development tier can only access verification data for LinkedIn members who are administrators of your developer application.
+To test with additional LinkedIn accounts, add them as application administrators in Developer Portal → Your App → Team members tab.
+## When You're Ready to Upgrade
+Ready for production access? Upgrading to Lite tier is straightforward. For detailed upgrade instructions, see Lite Tier Quickstart .
+Note
+Your Development tier integration will continue to work on Lite tier with no code changes. Lite tier uses the same APIs and implementation as Development tier, and reviews typically complete within a week .
+For detailed upgrade instructions, see Lite Tier Quickstart .
+## Next Steps
+## Continue Testing
+- Implementation Guide - OAuth, tokens, best practices
+## API References
+- /identityMe API - Profile details endpoint
+- /verificationReport API - Verification details endpoint
+- Authentication - OAuth details
+## Ready for Production?
+- Upgrade to Lite Tier - Production access guide
+- Overview - Compare tier features
+## Resources
+- Branding Guidelines - Display badges correctly
+- FAQ - Frequently asked questions
+## Troubleshooting
+## "Insufficient permissions to access" Error
+Cause: Trying to access data for a LinkedIn member who is not an administrator of your developer application
+Solution:
+- Use a LinkedIn account that is an application administrator, OR
+- Add test accounts as application administrators in Developer Portal → Team members tab, OR
+- Upgrade to Lite tier to access all LinkedIn members
+## "Invalid access token" Error
+Cause: Token expired or invalid
+Solution:
+- Generate a new token using the OAuth tool
+- Implement token refresh logic for production
+- See Authentication Guide for token refresh details
+## "Product not assigned" Error
+Cause: Verified on LinkedIn product not enabled
+Solution:
+- Go to Developer Portal → Your App → Products tab
+- Ensure "Verified on LinkedIn" shows as Approved
+- Refresh page if just requested
+🎉 Congratulations! You're now testing Verified on LinkedIn APIs. When you're ready for production, upgrade to Lite tier .
+## Support & Resources
+## Documentation
+- Common FAQ - Frequently asked questions
+- Release Notes - API updates and changes
+## Tools
+- Sample App - Test OAuth flow and API calls
+- Developer Portal - Manage your applications
+- OAuth Tool - Generate test tokens
+## Feedback
+Was this page helpful?
+Yes
+No
+No
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?
+##
+Additional resources
+-
+Last updated on
+2026-10-14
+Was this page helpful?
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?

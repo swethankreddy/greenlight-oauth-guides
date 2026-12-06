@@ -1,0 +1,480 @@
+{
+  "app_name": "Google Calendar",
+  "company": "Google",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "review required",
+  "one_liner": "Calendar read/write scopes require Google sensitive-scope verification with a YouTube demo video, but avoid third-party security audits (CASA) since Calendar has no restricted scopes.",
+  "tiers": [
+    {
+      "text": "Internal users within your Google Workspace organization can access all Calendar scopes without undergoing OAuth verification.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Internal organization automation",
+      "scopes": "https://www.googleapis.com/auth/calendar, https://www.googleapis.com/auth/calendar.events, https://www.googleapis.com/auth/calendar.readonly",
+      "access": "self-serve"
+    },
+    {
+      "text": "External testing mode allows up to 100 allowlisted test users to grant consent, but user tokens expire after 7 days and users see testing warnings.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Development and limited testing",
+      "scopes": "https://www.googleapis.com/auth/calendar, https://www.googleapis.com/auth/calendar.events",
+      "access": "self-serve"
+    },
+    {
+      "text": "Free/busy availability inspection or basic identity scopes are non-sensitive and self-serve, requiring only lightweight brand verification if you display a custom app name and logo.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Check availability and basic identity",
+      "scopes": "https://www.googleapis.com/auth/calendar.freebusy, openid, email, profile",
+      "access": "self-serve"
+    },
+    {
+      "text": "Reading, creating, or editing calendar events for general external users requires Google OAuth app verification for sensitive scopes, requiring scope justifications and an end-to-end demo video.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Read and manage user calendar events",
+      "scopes": "https://www.googleapis.com/auth/calendar.events, https://www.googleapis.com/auth/calendar.events.readonly, https://www.googleapis.com/auth/calendar.readonly, https://www.googleapis.com/auth/calendar",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and manage user calendar events",
+  "hands_on_min": 120,
+  "hands_on_max": 240,
+  "wait_min_days": 3,
+  "wait_max_days": 14,
+  "wait_basis": {
+    "text": "Google documentation notes verification takes multiple business days, with sensitive scope reviews commonly taking 3 to 10 business days depending on iterations.",
+    "ev": [],
+    "unsure": true
+  },
+  "next_step": "Sign in to the Google Cloud Console, enable the Google Calendar API, and configure the OAuth consent screen with an External audience.",
+  "steps": [
+    {
+      "text": "Sign in to Google Cloud Console with your Google account. Real browser attempts confirmed a Google login wall blocks programmatic access without credentials.",
+      "ev": [
+        "A1",
+        "A2"
+      ],
+      "unsure": false,
+      "title": "Log in to Google Cloud Console",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Create or select a Google Cloud project, navigate to the API Library, search for the Google Calendar API, and enable it.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Enable Google Calendar API",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Go to Google Auth platform > Branding. Configure App name, User support email, and developer contact email. Agree to the Google API Services User Data Policy.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth Consent Branding",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Set the audience User Type to External. Add initial developer accounts under Test users to enable local sandbox testing immediately.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Set External Audience and Add Test Users",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Under Credentials, create an OAuth 2.0 Client ID for Web application (or your target runtime), configuring authorized HTTPS redirect URIs and origins.",
+      "ev": [
+        "S1",
+        "S2",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Create OAuth Credentials",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Under Data Access, add the least-privilege Calendar scopes needed (such as https://www.googleapis.com/auth/calendar.events rather than full calendar control).",
+      "ev": [
+        "S1",
+        "S4",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Declare Calendar Scopes",
+      "owner": "agent",
+      "minutes": 10
+    },
+    {
+      "text": "Draft a detailed written justification explaining why each requested scope is needed, why narrower scopes are insufficient, and how user data is handled.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Draft Scope Justifications",
+      "owner": "agent",
+      "minutes": 30
+    },
+    {
+      "text": "Record a YouTube video demonstrating the end-to-end OAuth grant process (showing URL bar with client_id in English), the consent screen, and how the app uses the requested scopes.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Record and Upload Demo Video",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Set publishing status to In Production and submit the application for verification in the Google Cloud Console.",
+      "ev": [
+        "S3",
+        "S5",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Submit for Verification",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Wait for Google Trust & Safety to review your consent screen, demo video, and scope justifications, responding to any clarification emails.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "unsure": true,
+      "title": "Google Verification Review",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A publicly accessible Privacy Policy and User Support email address.",
+      "ev": [
+        "S1",
+        "S3",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Agreement to the Google API Services: User Data Policy.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A YouTube demo video demonstrating the full OAuth flow, visible client_id, and how the app uses Calendar data.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Strict adherence to HTTPS URLs for OAuth clients requesting sensitive data access.",
+      "ev": [
+        "S10"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Calendar API has no restricted scopes; its core scopes (calendar, calendar.events) are sensitive, which requires Google verification but avoids annual third-party CASA security assessments.",
+      "ev": [
+        "S1",
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "In External Testing status, access is capped at 100 test users, and refresh tokens expire after 7 days.",
+      "ev": [
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Publishing an External app without sensitive scope verification triggers an 'Unverified app' danger warning screen and imposes a hard lifetime cap of 100 users.",
+      "ev": [
+        "S4",
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Internal apps restricted to your own Google Workspace domain do not require OAuth verification or scope listings.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Using an unregistered or unapproved scope at runtime will instantly trigger the unverified app warning screen even if other scopes were previously verified.",
+      "ev": [
+        "S8",
+        "S10"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate code implementing OAuth 2.0 authorization code flow and refresh token handling.",
+    "Formulate least-privilege scope lists (e.g. choosing calendar.events over calendar).",
+    "Draft written justifications for the sensitive scope application.",
+    "Prepare the script and checklist for the required YouTube demo video."
+  ],
+  "you_must": [
+    "Authenticate into Google Cloud Console with your Google account.",
+    "Publish and host an official privacy policy and homepage on your domain.",
+    "Record and upload the YouTube demo video showing the app flow and OAuth client ID.",
+    "Submit the consent screen verification form and handle reviewer email exchanges."
+  ],
+  "blockers": [
+    {
+      "text": "Hitting the 100-user cap or showing 'Unverified app' warning screen because sensitive scopes were not verified by Google.",
+      "ev": [
+        "S4",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Submit your app for OAuth app verification in the Google Cloud Console with a compliant demo video and scope justifications."
+    },
+    {
+      "text": "Google Workspace administrators explicitly blocking your external app from accessing organization data.",
+      "ev": [
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Request the Workspace domain administrator to trust your app client ID under Admin Console > API Controls."
+    },
+    {
+      "text": "Authorization failure with 'org_internal' error when external users access an Internal-only app.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Switch project User Type from Internal to External in Google Auth platform settings."
+    }
+  ],
+  "open_questions": [
+    "What is the exact current review turnaround time for sensitive-only scopes, and how many back-and-forth review rounds are typical for AI agents?",
+    "Whether adding a custom app logo mandates a separate Google Search Console domain verification check during brand review."
+  ],
+  "slug": "google-calendar",
+  "input": "Google Calendar",
+  "generated_at": "2026-12-05T19:07:45.815Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://console.cloud.google.com/apis/credentials",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "title": "Configure the OAuth consent screen and choose scopes | Google Workspace | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7536,
+      "accessed_at": "2026-12-05T19:07:27.389Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://support.google.com/cloud/answer/13463073",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3192,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://developers.google.com/workspace/calendar/api/auth",
+      "title": "Choose Google Calendar API scopes | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5325,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://support.google.com/cloud/answer/13463073?hl=en",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3193,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+      "title": "Google OAuth Verification and CASA for AI Apps — Agentic Fabriq",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "title": "OAuth app state overview | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6990,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "title": "Manage App Audience - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7179,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://safeguard.sh/resources/blog/google-oauth-app-verification-sensitive-and-restricted-scopes",
+      "title": "When does a Google OAuth app need verification?",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 5912,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://support.google.com/cloud/answer/15549135?hl=en",
+      "title": "Manage App Data Access - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5448,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://developers.google.com/workspace/marketplace/configure-oauth",
+      "title": "https://developers.google.com/workspace/marketplace/configure-oauth",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-770848908:1796497645296226",
+      "title": "Google Cloud Platform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 248,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://stackoverflow.com/questions/54351702/where-is-the-list-of-which-google-oauth2-scopes-are-considered-sensitive",
+      "title": "https://stackoverflow.com/questions/54351702/where-is-the-list-of-which-google-oauth2-scopes-are-considered-sensitive",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T19:07:27.390Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1127681894:1796497629397267",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "google-calendar-mxasb4o9-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:07:17.483Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://console.cloud.google.com/apis/credentials/oauthclient",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials/oauthclient&followup=https://console.cloud.google.com/apis/credentials/oauthclient&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-636687988:1796497638277913",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials/oauthclient → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "google-calendar-mxasbb23-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:07:25.759Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": []
+  }
+}

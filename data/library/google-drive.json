@@ -1,0 +1,474 @@
+{
+  "app_name": "Google Drive",
+  "company": "Google",
+  "supports_oauth": "yes",
+  "difficulty": 4,
+  "band": "review required",
+  "one_liner": "Accessing full user Drive files requires passing a formal restricted-scope OAuth verification and an independent third-party CASA security assessment.",
+  "tiers": [
+    {
+      "text": "Using non-sensitive scopes like drive.file allows apps to create or modify files selected by the user via file pickers without full restricted verification.",
+      "ev": [
+        "S1",
+        "S5",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Per-file access via picker or user selection",
+      "scopes": "https://www.googleapis.com/auth/drive.file, https://www.googleapis.com/auth/drive.appdata",
+      "access": "self-serve"
+    },
+    {
+      "text": "Sensitive scopes provide access to specific metadata like viewing authorized apps, requiring sensitive scope verification.",
+      "ev": [
+        "S1",
+        "S3",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "View authorized apps list",
+      "scopes": "https://www.googleapis.com/auth/drive.apps.readonly",
+      "access": "review required"
+    },
+    {
+      "text": "Restricted scopes grant wide access to read, search, or manage all files across a user's Drive, requiring Google restricted scope verification and an annual third-party CASA security assessment if data touches a server.",
+      "ev": [
+        "S1",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S10"
+      ],
+      "unsure": false,
+      "use_case": "Read, search, and manage all Drive files",
+      "scopes": "https://www.googleapis.com/auth/drive, https://www.googleapis.com/auth/drive.readonly, https://www.googleapis.com/auth/drive.metadata.readonly",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read, search, and manage all Drive files",
+  "hands_on_min": 600,
+  "hands_on_max": 1800,
+  "wait_min_days": 30,
+  "wait_max_days": 60,
+  "wait_basis": {
+    "text": "Google lists restricted scope verification at roughly 6 weeks, while third-party practitioners report calendar timelines around two months due to CASA security lab queues and review round trips.",
+    "ev": [
+      "S5",
+      "S6",
+      "S8"
+    ],
+    "unsure": false
+  },
+  "next_step": "Sign in to the Google Cloud Console, create a new project, enable the Google Drive API, and configure the OAuth consent screen with external user type.",
+  "steps": [
+    {
+      "text": "Sign in to Google Cloud Console and create a project or select an existing project under your organization.",
+      "ev": [
+        "S2",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Create Google Cloud Project",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Enable the Google Drive API from the APIs & Services library inside Google Cloud Console.",
+      "ev": [
+        "S1",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Enable Google Drive API",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Verify ownership of your application's domain in Google Search Console using the same account managing your GCP project.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Verify Domain in Search Console",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Draft and host a public privacy policy describing data handling, adherence to Google API Services User Data Policy, and compliance with Limited Use requirements.",
+      "ev": [
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Publish Privacy Policy and Disclosures",
+      "owner": "agent",
+      "minutes": 120
+    },
+    {
+      "text": "Configure the OAuth consent screen with External user type, app name, support email, authorized domains, homepage link, and privacy policy URL.",
+      "ev": [
+        "S1",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Configure OAuth Consent Screen",
+      "owner": "you",
+      "minutes": 30
+    },
+    {
+      "text": "Create OAuth 2.0 Client credentials (e.g., Web application) and configure valid redirect URIs.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Create OAuth Client Credentials",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Record a demo video demonstrating the full user journey: the OAuth consent flow showing the client ID in the URL bar, granted permissions, and the actual feature accessing Drive data.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true,
+      "title": "Record Consent Flow Demo Video",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Declare requested restricted Drive scopes in the Cloud Console, justify why narrower scopes like drive.file do not suffice, and submit for verification.",
+      "ev": [
+        "S1",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Submit OAuth Verification Request",
+      "owner": "you",
+      "minutes": 60
+    },
+    {
+      "text": "Undergo the third-party CASA security assessment against OWASP ASVS controls, fix vulnerability scan or dependency findings, and submit results for validation.",
+      "ev": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "unsure": false,
+      "title": "Complete CASA Security Assessment",
+      "owner": "you",
+      "minutes": 360
+    },
+    {
+      "text": "Wait for Google Trust & Safety and the accredited CASA lab to complete scope verification and deliver the Letter of Assessment.",
+      "ev": [
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Await Verification and Lab Approval",
+      "owner": "wait",
+      "minutes": 0
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Publicly accessible homepage and privacy policy hosted on an authorized domain, explicitly detailing how Google user data is accessed, stored, and used.",
+      "ev": [
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Verified domain ownership in Google Search Console using an account with Owner/Editor role on the GCP project.",
+      "ev": [
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Application qualification under permitted categories for restricted Drive scopes (e.g., Backup and sync, Productivity and education, Reporting and security).",
+      "ev": [
+        "S1",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A third-party security assessment (CASA) through an accredited lab if restricted scope data is stored on or transmitted through servers.",
+      "ev": [
+        "S1",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Demo video showing the end-to-end OAuth consent flow, including user-facing disclosures, the client ID in the browser URL bar, and the feature using the scope.",
+      "ev": [
+        "S6"
+      ],
+      "unsure": true
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Unverified external apps requesting sensitive or restricted scopes are subject to a strict 100-user cap over the entire lifetime of the project and show an unverified app warning screen.",
+      "ev": [
+        "S1",
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Workspace API User Data policy strictly prohibits using Google user data to train, improve, or fine-tune machine learning or foundational AI models.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Restricted scope verification and CASA security assessment must be recertified annually every 12 months.",
+      "ev": [
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If an app is configured as Internal within a Google Workspace organization, verification is not required, but only internal domain users can authenticate.",
+      "ev": [
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft application privacy policy text and Limited Use disclosure statements.",
+    "Draft detailed scope justification texts comparing why drive.file is insufficient compared to restricted Drive scopes.",
+    "Generate OAuth 2.0 authorization URLs and exchange authorization codes for access and refresh tokens in code.",
+    "Implement automated refresh token rotation and secure token storage."
+  ],
+  "you_must": [
+    "Log in to Google Cloud Console with your organization account and create OAuth credentials.",
+    "Verify domain ownership in Google Search Console.",
+    "Record and host the user journey walkthrough demo video.",
+    "Engage with the independent CASA security lab, run required vulnerability scans, and remediate code/dependency findings.",
+    "Submit the verification request and sign legal agreements."
+  ],
+  "blockers": [
+    {
+      "text": "Exhausting the 100-user cap on an unverified project causes Google sign-in to be disabled for new users.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Submit for formal verification early and delete unused OAuth clients before reaching production scale."
+    },
+    {
+      "text": "Using Google user data to train generalized AI/ML models violates the Limited Use policy and will cause rejection.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Ensure data architecture and privacy policy explicitly state that user Drive data is only used for the user-facing agent feature and never used for model training."
+    },
+    {
+      "text": "Google rejects broad Drive scope requests if the app functionality could be achieved using per-file access.",
+      "ev": [
+        "S1",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Demonstrate that the agent autonomously searches across directories, or migrate to drive.file using Google Picker API."
+    }
+  ],
+  "open_questions": [
+    "What specific tier of CASA assessment (Tier 2 self-scan vs. Tier 3 manual pen-test) will Google assign to the specific AI agent architecture, and what will the accredited lab charge for it?",
+    "Whether brand verification must be fully completed and approved before submitting restricted scope justifications and CASA lab results, or if they proceed concurrently."
+  ],
+  "slug": "google-drive",
+  "input": "Google Drive",
+  "generated_at": "2026-12-05T19:07:55.554Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://console.cloud.google.com/apis/credentials",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+      "title": "Choose Google Drive API scopes | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 10729,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.google.com/identity/protocols/oauth2",
+      "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://support.google.com/cloud/answer/13463073",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3193,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://support.google.com/cloud/answer/13463073?visit_id=639320944566918069-3022260427&rd=1",
+      "title": "OAuth App Verification Help Center - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3191,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
+      "title": "Google OAuth Verification and CASA for AI Apps — Agentic Fabriq",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.opsaflow.com/blog/passing-google-casa",
+      "title": "Passing Google CASA: what a restricted-scope assessment actually asks for | OpsaFlow",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6120,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "title": "Restricted scope verification | App verification to use Google Authorization APIs | Google for Developers",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+      "title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://www.gsheetconnector.com/connect-google-api-manual-authentication",
+      "title": "Google API Manual Authentication: Step-by-Step Setup Guide",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 12199,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://nhimg.org/google-drive-full-scope-guide",
+      "title": "Google Drive Full Scope: Risk and drive.file Migration",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1374653295:1796497656518728",
+      "title": "Google Cloud Platform",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 248,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S12",
+      "url": "https://stackoverflow.com/questions/76389921/google-app-script-publish-require-casa-verification-after-initial-oauth-verifica",
+      "title": "https://stackoverflow.com/questions/76389921/google-app-script-publish-require-casa-verification-after-initial-oauth-verifica",
+      "ok": false,
+      "status": 403,
+      "official": false,
+      "chars": 0,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    },
+    {
+      "id": "S13",
+      "url": "https://www.reddit.com/r/googlecloud/comments/1moptdt/got_google_oauth_verified_in_3_weeks_with/",
+      "title": "Reddit",
+      "ok": false,
+      "status": 200,
+      "official": false,
+      "chars": 8,
+      "accessed_at": "2026-12-05T19:07:37.712Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials&followup=https://console.cloud.google.com/apis/credentials&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1460145210:1796497628954574",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "google-drive-mxasb4ax-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:07:17.006Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://console.cloud.google.com/apis/credentials/oauthclient",
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/credentials/oauthclient&followup=https://console.cloud.google.com/apis/credentials/oauthclient&osid=1&passive=1209600&service=cloudconsole&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S553896049:1796497637777583",
+      "title": "Google Cloud Platform",
+      "login_wall": true,
+      "observation": "Opened https://console.cloud.google.com/apis/credentials/oauthclient → landed on https://accounts.google.com/v3/signin/identifier?… (“Google Cloud Platform”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in. Buttons/links: Forgot email? | Next | Create account.",
+      "shot": "google-drive-mxasbako-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T19:07:25.131Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 2,
+    "notes": [
+      "Downgraded: “Record a demo video demonstrating the full user journey: the OAuth consent flow showing th…”: S6 mentions a demo video of the flow, but S6 does not mention showing the client ID in the URL bar (that requirement is detailed in S5/S7, not S6).",
+      "Downgraded: “Demo video showing the end-to-end OAuth consent flow, including user-facing disclosures, t…”: The cited source S6 mentions a demo video showing the consent flow, but does not mention showing the client ID in the browser URL bar (that specific detail is in S5).",
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

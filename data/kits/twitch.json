@@ -1,0 +1,81 @@
+{
+  "portal_fields": [
+    {
+      "field": "Name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": "Must be globally unique among all Twitch applications."
+    },
+    {
+      "field": "OAuth Redirect URLs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "At least one valid OAuth redirect URI is required."
+    },
+    {
+      "field": "Category",
+      "value": "Application Integration",
+      "note": "Can select Application Integration or Chat Bot."
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "channel:bot",
+      "purpose": "Operate as a chat bot in the channel",
+      "justification": "Allows the AI agent to connect to channel chat and post messages or interact with viewers on behalf of the channel.",
+      "in_guide": true
+    },
+    {
+      "scope": "channel:manage:broadcast",
+      "purpose": "Manage broadcast and channel configurations",
+      "justification": "Required to update broadcast settings and manage channel information on behalf of the streamer.",
+      "in_guide": true
+    },
+    {
+      "scope": "channel:manage:polls",
+      "purpose": "Create and manage channel polls",
+      "justification": "Enables the agent to initiate, monitor, and end interactive polls during streams.",
+      "in_guide": true
+    },
+    {
+      "scope": "moderation:read",
+      "purpose": "Read channel moderation data",
+      "justification": "Allows the agent to observe moderation events and logs to support moderation tasks.",
+      "in_guide": true
+    },
+    {
+      "scope": "clips:edit",
+      "purpose": "Create and edit clips",
+      "justification": "Used by the agent to generate and manage stream clips on behalf of the user.",
+      "in_guide": true
+    },
+    {
+      "scope": "user:read:email",
+      "purpose": "Read user email address",
+      "justification": "Allows identifying and verifying the authorizing user's account via their verified email address.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "TWITCH_CLIENT_ID",
+      "note": "Application Client ID generated in the Twitch Developer Console."
+    },
+    {
+      "name": "TWITCH_CLIENT_SECRET",
+      "note": "Confidential client secret generated via New Secret; invalidates previous secrets when rotated."
+    }
+  ],
+  "caveats": [
+    "The guide marks the self-serve status of the user-delegated access tier (and lack of manual review/testing caps) as [uncertain]; verify if Twitch requires approval or applies caps for any of these specific scopes.",
+    "User access token lifespans (e.g. expiring under 4 hours) are marked [uncertain]; ensure automated refresh handling and regular /validate calls are tested."
+  ],
+  "slug": "twitch",
+  "generated_at": "2026-12-05T19:20:38.980Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T18:27:09.904Z"
+}

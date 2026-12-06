@@ -1,0 +1,356 @@
+{
+  "app_name": "LinkedIn",
+  "company": "LinkedIn Corporation (Microsoft)",
+  "supports_oauth": "yes",
+  "difficulty": 2,
+  "band": "self-serve",
+  "one_liner": "Self-serve and instant for member identity and posting to personal feeds, but organization management, marketing, and sales APIs require separate partner approval.",
+  "tiers": [
+    {
+      "text": "Sign in with LinkedIn using OpenID Connect and Share on LinkedIn are open permissions available via self-service under the Products tab with no review needed.",
+      "ev": [
+        "S1",
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "Sign in, read basic profile, and post updates on behalf of the member",
+      "scopes": "profile, email, openid, w_member_social",
+      "access": "self-serve"
+    },
+    {
+      "text": "Company page management, advertising, event management, and community engagement require adding the Advertising API or Marketing products and undergoing company review.",
+      "ev": [
+        "S5",
+        "S6",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Manage company pages, post to company feeds, and manage ad campaigns",
+      "scopes": "Advertising API / Community Management API permissions",
+      "access": "review required"
+    },
+    {
+      "text": "Enterprise CRM validation, talent applicant tracking, and sales analytics require explicit partner program approval such as SNAP or Talent programs.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "Access Sales Navigator or Recruiter data",
+      "scopes": "r_sales_nav_analytics, r_sales_nav_display, r_sales_nav_validation, r_sales_nav_profiles, Talent partner suites",
+      "access": "partner-gated"
+    }
+  ],
+  "headline_tier": "Sign in, read basic profile, and post updates on behalf of the member",
+  "hands_on_min": 15,
+  "hands_on_max": 45,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Open consumer permissions (profile, email, and w_member_social) do not require provider approval or manual review before serving real users.",
+    "ev": [
+      "S1",
+      "S5"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the LinkedIn Developer Portal and create a new developer application.",
+  "steps": [
+    {
+      "text": "Log in to https://www.linkedin.com/developers/ with your LinkedIn credentials.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Sign in to Developer Portal",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'Create app', provide the application name, associate your LinkedIn Page, upload a square logo (at least 100x100px), enter a privacy policy URL, and accept the API Terms of Use.",
+      "ev": [
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Register Application",
+      "owner": "you",
+      "minutes": 10
+    },
+    {
+      "text": "Navigate to the Products tab in your developer portal dashboard and add 'Sign In with LinkedIn using OpenID Connect' and 'Share on LinkedIn'.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Add Open Products",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Open the Auth tab, copy your Client ID and Client Secret, and register your absolute HTTPS redirect callback URLs.",
+      "ev": [
+        "S2",
+        "S8"
+      ],
+      "unsure": false,
+      "title": "Configure Redirect URLs and Retrieve Credentials",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Implement the 3-legged authorization code flow directing users to /oauth/v2/authorization with response_type=code and the required scopes.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth 2.0 Flow",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A live, absolute HTTPS callback URL with no fragment identifier.",
+      "ev": [
+        "S2",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A valid Privacy Policy URL describing data collection, storage, and handling.",
+      "ev": [
+        "S8",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A square app logo of at least 100x100 pixels.",
+      "ev": [
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An active LinkedIn Company Page associated with the developer application.",
+      "ev": [
+        "S8",
+        "S10"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Open permissions (Sign In, Share on LinkedIn) do not require review, but company page posting and marketing APIs require application review or partner program enrollment.",
+      "ev": [
+        "S5",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Users must consent to all requested scopes simultaneously during authorization; partial scope selection is not allowed.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Changing requested scopes requires all users to re-authenticate and consent again.",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "2-legged OAuth (Client Credentials) is not supported for Marketing APIs, and application tokens are restricted unless explicitly permitted.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Navigate developer portal settings to generate redirect URIs and configure products.",
+    "Draft application metadata, descriptions, and request payloads.",
+    "Implement the 3-legged authorization code redirect and token exchange logic."
+  ],
+  "you_must": [
+    "Authenticate into the LinkedIn Developer Portal with your personal LinkedIn credentials.",
+    "Provide a verified LinkedIn Company/Organization page to link to the app.",
+    "Accept the LinkedIn API Terms of Use and specific program agreements."
+  ],
+  "blockers": [
+    {
+      "text": "Missing an HTTPS redirect callback or using an invalid URL format (e.g., using URL fragments '#').",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "fix": "Ensure all OAuth callback URLs are absolute HTTPS URLs without fragments or query parameters."
+    },
+    {
+      "text": "Attempting to use partner-gated features like Sales Navigator or private Marketing APIs without approved partner status.",
+      "ev": [
+        "S5",
+        "S6"
+      ],
+      "unsure": false,
+      "fix": "Limit AI agent scope to open permissions (profile, email, w_member_social) or submit a formal partner application under the Products tab."
+    }
+  ],
+  "open_questions": [
+    "Does LinkedIn permit AI agents to read private inboxes or member direct messages via official API? (No inbox endpoints appear in the open consumer docs; inspect LinkedIn Developer Solutions or partner portal to confirm official availability)."
+  ],
+  "slug": "linkedin",
+  "input": "LinkedIn",
+  "generated_at": "2026-12-05T16:14:45.184Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://www.linkedin.com/developers/",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+      "title": "Authenticating with OAuth 2.0 Overview - LinkedIn | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3862,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+      "title": "LinkedIn 2-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5512,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-using-openid-connect",
+      "title": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-using-openid-connect",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "title": "Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4596,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/overview?view=li-lms-2026-11",
+      "title": "LinkedIn Marketing API - Overview - LinkedIn | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5383,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developer.linkedin.com/",
+      "title": "LinkedIn Developer Solutions",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2462,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.wpwebelite.com/social-network-integration/linkedin/",
+      "title": "Creating A LinkedIn Application Documentation by WPWeb",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 6080,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
+      "title": "Quickstart on Development Tier - LinkedIn | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 10492,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://medium.com/@j622amilah/linkedin-developer-api-799f84e159ea",
+      "title": "Medium",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3350,
+      "accessed_at": "2026-12-05T16:14:27.792Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://www.linkedin.com/developers/",
+      "final_url": "https://developer.linkedin.com/",
+      "title": "LinkedIn Developer Solutions",
+      "login_wall": false,
+      "observation": "Opened https://www.linkedin.com/developers/ → landed on https://developer.linkedin.com/ (“LinkedIn Developer Solutions”). No sign-in wall; page content was readable. Headings: Docs and tools | Resources | Legal | Let's bring your\nideas to life | Introducing Verified on LinkedIn API | Introducing Company Intelligence API. Buttons/links: Skip to main content | Close jump menu | Docs and tools | Resources | Legal | Go to previous slide | Go to next slide | Payload builder card for CAPI, Current Slide.",
+      "shot": "linkedin-mxam4k87-1",
+      "via": "local Chrome (headless)",
+      "at": "2026-12-05T16:14:13.353Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://www.linkedin.com/developers/apps/new",
+      "final_url": "https://www.linkedin.com/developers/login",
+      "title": "Login | Developers | LinkedIn",
+      "login_wall": true,
+      "observation": "Opened https://www.linkedin.com/developers/apps/new → landed on https://www.linkedin.com/developers/login (“Login | Developers | LinkedIn”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: 0 notifications total.",
+      "shot": "linkedin-mxam4n1z-2",
+      "via": "local Chrome (headless)",
+      "at": "2026-12-05T16:14:17.016Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  },
+  "human_review": {
+    "by": "spot-check against official docs (exact-quote match)",
+    "at": "2026-12-05",
+    "notes": [
+      "Correction: the first generated version rated LinkedIn 1/5 “self-serve” because it only considered Sign in + Share on LinkedIn. That is misleading for an agent that manages company pages or reads data. The pipeline now splits access into tiers, and this guide shows self-serve vs review vs partner-gated.",
+      "Confirmed on learn.microsoft.com (Getting access): “Open Permissions are the only permissions that are available to all developers without special approval”; advertising/marketing permissions “must be approved”."
+    ]
+  }
+}

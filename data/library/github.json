@@ -1,0 +1,346 @@
+{
+  "app_name": "GitHub",
+  "company": "GitHub, Inc.",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Fully self-serve OAuth application setup with immediate access to all repository and user scopes without mandatory review, unless listing on GitHub Marketplace.",
+  "tiers": [
+    {
+      "text": "Basic identity verification and read-only access to public profile data.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Sign in + basic profile",
+      "scopes": "read:user, user:email, (no scope)",
+      "access": "self-serve"
+    },
+    {
+      "text": "Full read/write access to public and private code, commits, issues, and deployments on behalf of the authorizing user.",
+      "ev": [
+        "S2",
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Read and write repositories, code, and issues",
+      "scopes": "repo, public_repo, repo:status",
+      "access": "self-serve"
+    },
+    {
+      "text": "Administrative actions such as managing organization hooks, workflows, and account settings.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false,
+      "use_case": "Full organization and workflow automation",
+      "scopes": "admin:org, workflow, delete_repo",
+      "access": "self-serve"
+    },
+    {
+      "text": "Listing the app on GitHub Marketplace for public discovery and billing requires review by an onboarding expert.",
+      "ev": [
+        "S4"
+      ],
+      "unsure": false,
+      "use_case": "Marketplace listing and public distribution",
+      "scopes": "N/A (App listing review)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and write repositories, code, and issues",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "Direct OAuth authorization requires no approval or review queue from GitHub; client credentials work immediately upon registration.",
+    "ev": [
+      "S1",
+      "S2"
+    ],
+    "unsure": true
+  },
+  "next_step": "Log in to your GitHub account and navigate to Developer settings to register a new OAuth App.",
+  "steps": [
+    {
+      "text": "Open GitHub Developer Settings at https://github.com/settings/developers and authenticate.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Log in to GitHub Developer Settings",
+      "owner": "you",
+      "minutes": 3
+    },
+    {
+      "text": "In the left sidebar, click 'OAuth apps' and click 'New OAuth App' (or 'Register a new application').",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Create new OAuth application",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Fill in the required fields: Application name, Homepage URL, and Authorization callback URL (up to 10 allowed).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Enter application details",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Decide whether to enable token expiration (enabled by default) and click 'Register application'.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false,
+      "title": "Register application and generate credentials",
+      "owner": "you",
+      "minutes": 2
+    },
+    {
+      "text": "Copy the client ID and generate a client secret, then configure your server with PKCE and the authorization endpoints (GET https://github.com/login/oauth/authorize and POST https://github.com/login/oauth/access_token).",
+      "ev": [
+        "S2"
+      ],
+      "unsure": false,
+      "title": "Implement OAuth 2.0 flow",
+      "owner": "agent",
+      "minutes": 15
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A valid GitHub user account or administrative access to a GitHub organization.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An Application name and a public Homepage URL.",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "At least one valid Authorization callback URL (up to 10 allowed).",
+      "ev": [
+        "S1"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Expiring access tokens expire after 8 hours, and accompanying refresh tokens expire after 6 months of non-use. Starting January 5, 2027, all newly registered apps will enforce token expiration.",
+      "ev": [
+        "S1",
+        "S2"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "If an organization has active application policies, an organization owner must approve the OAuth app before members can access that organization's private data.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Users can edit and reduce the requested scopes during the authorization flow, or alter them later.",
+      "ev": [
+        "S3"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "GitHub documentation strongly recommends considering GitHub Apps instead of OAuth Apps for fine-grained repository access and bot behavior, though OAuth Apps remain fully functional.",
+      "ev": [
+        "S1",
+        "S8",
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Generate code challenge and verifier strings for PKCE",
+    "Construct the authorization URL with required query parameters (client_id, redirect_uri, scope, state, code_challenge)",
+    "Handle the callback exchange by posting code, client_id, and client_secret to https://github.com/login/oauth/access_token",
+    "Handle token refresh rotations when expiring tokens are enabled"
+  ],
+  "you_must": [
+    "Sign in to your GitHub account to access Developer Settings",
+    "Register the application in the GitHub UI and generate the initial client secret",
+    "Store the client secret securely in your production backend environment"
+  ],
+  "blockers": [
+    {
+      "text": "Organization-level application restriction policies may block user authorization until an organization admin explicitly approves access.",
+      "ev": [
+        "S8"
+      ],
+      "unsure": false,
+      "fix": "Instruct connecting users to request access from their organization owner or use a GitHub App architecture instead."
+    }
+  ],
+  "open_questions": [
+    "Does your agent require granular repository-level permissions rather than blanket user access? If so, consider registering a GitHub App instead of a classic OAuth App per GitHub recommendations."
+  ],
+  "slug": "github",
+  "input": "GitHub",
+  "generated_at": "2026-12-05T18:22:59.168Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://github.com/settings/developers",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "title": "Creating an OAuth app - GitHub Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 2582,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "title": "Authorizing OAuth apps - GitHub Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "title": "Scopes for OAuth apps - GitHub Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8056,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
+      "title": "Submitting your listing for publication - GitHub Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 1153,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fsettings%2Fdevelopers",
+      "title": "Sign in to GitHub · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 768,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://nango.dev/blog/github-app-vs-github-oauth/",
+      "title": "GitHub App vs. GitHub OAuth: When to Use Which? | Nango Blog",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 11438,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://blog.logto.io/github-apps-vs-oauth-apps",
+      "title": "GitHub Apps vs. OAuth Apps: Choose the right GitHub connection · Logto blog",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 7912,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "title": "Differences between GitHub Apps and OAuth apps - GitHub Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 12227,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app",
+      "title": "Deciding when to build a GitHub App - GitHub Docs",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7109,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://deviera.dev/blog/github-app-vs-oauth",
+      "title": "GitHub App vs OAuth App: Key Differences (2026) — Deviera Blog",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 12872,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/requirements-for-listing-an-app",
+      "title": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/requirements-for-listing-an-app",
+      "ok": false,
+      "status": 404,
+      "official": true,
+      "chars": 0,
+      "accessed_at": "2026-12-05T18:22:45.256Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://github.com/settings/developers",
+      "final_url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fsettings%2Fdevelopers",
+      "title": "Sign in to GitHub · GitHub",
+      "login_wall": true,
+      "observation": "Opened https://github.com/settings/developers → landed on https://github.com/login?… (“Sign in to GitHub · GitHub”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in to GitHub. Buttons/links: Continue with passkey | Continue with Google | Continue with Apple | Sign in with a passkey | Manage cookies | Do not share my personal information.",
+      "shot": "github-mxaqpcfh-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:22:21.688Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://github.com/settings/applications/new",
+      "final_url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fsettings%2Fapplications%2Fnew",
+      "title": "Sign in to GitHub · GitHub",
+      "login_wall": true,
+      "observation": "Opened https://github.com/settings/applications/new → landed on https://github.com/login?… (“Sign in to GitHub · GitHub”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Sign in to GitHub. Buttons/links: Continue with passkey | Continue with Google | Continue with Apple | Sign in with a passkey | Manage cookies | Do not share my personal information.",
+      "shot": "github-mxaqpiio-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:22:29.710Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 1,
+    "notes": [
+      "Downgraded: “Direct OAuth authorization requires no approval or review queue from GitHub; client creden…”: Neither S1 nor S2 mentions whether direct OAuth authorization requires an approval or review queue from GitHub, or that credentials work immediately upon registration.",
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

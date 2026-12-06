@@ -1,0 +1,339 @@
+{
+  "app_name": "Todoist",
+  "company": "Doist",
+  "supports_oauth": "yes",
+  "difficulty": 1,
+  "band": "self-serve",
+  "one_liner": "Fully self-serve OAuth application setup with immediate access to read and write user data; app review is strictly optional for public directory listing.",
+  "tiers": [
+    {
+      "text": "Read-only access to user tasks, projects, and data via the data:read scope.",
+      "ev": [
+        "S1",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Read tasks and projects",
+      "scopes": "data:read",
+      "access": "self-serve"
+    },
+    {
+      "text": "Read and write tasks, projects, sections, comments, and labels via data:read_write or task:add.",
+      "ev": [
+        "S1",
+        "S6",
+        "S7",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Read and manage tasks and projects",
+      "scopes": "data:read_write, task:add",
+      "access": "self-serve"
+    },
+    {
+      "text": "Optional public app certification to be published on the official Todoist Integrations directory.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false,
+      "use_case": "Public listing on Todoist Integrations directory",
+      "scopes": "Any",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and manage tasks and projects",
+  "hands_on_min": 15,
+  "hands_on_max": 30,
+  "wait_min_days": 0,
+  "wait_max_days": 0,
+  "wait_basis": {
+    "text": "No approval or review is required to create an OAuth application and authenticate users; review is only required if choosing to list on Todoist's public integrations directory.",
+    "ev": [
+      "S5"
+    ],
+    "unsure": false
+  },
+  "next_step": "Log in to the Todoist App Management Console at https://developer.todoist.com/appconsole.html and click Create a new app.",
+  "steps": [
+    {
+      "text": "Navigate to https://developer.todoist.com/appconsole.html and log in using your Todoist credentials.",
+      "ev": [
+        "S4",
+        "S6",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Log in to Todoist App Management Console",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Click 'Create a new app' and enter your application name and service URL.",
+      "ev": [
+        "S4",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Create OAuth Application",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Configure your OAuth redirect URL (HTTPS endpoint) and save changes.",
+      "ev": [
+        "S4",
+        "S6",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Set Redirect URI",
+      "owner": "you",
+      "minutes": 5
+    },
+    {
+      "text": "Copy the provisioned Client ID and Client Secret into your application configuration.",
+      "ev": [
+        "S4",
+        "S6",
+        "S9",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Retrieve Credentials",
+      "owner": "agent",
+      "minutes": 5
+    },
+    {
+      "text": "Implement OAuth 2.0 authorization code flow using https://app.todoist.com/oauth/authorize and token exchange at https://api.todoist.com/oauth/access_token, formatting requested scopes as comma-separated values (e.g., data:read_write).",
+      "ev": [
+        "S1",
+        "S6",
+        "S8",
+        "S9"
+      ],
+      "unsure": false,
+      "title": "Implement Authorization Flow",
+      "owner": "agent",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "An active Todoist user account.",
+      "ev": [
+        "S4",
+        "S5",
+        "S7"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "An OAuth redirect URI to receive the authorization code.",
+      "ev": [
+        "S4",
+        "S6",
+        "S9",
+        "S10"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "For optional directory certification: submission form in English, walkthrough demo video, HTTPS URLs, privacy policy, and brand guideline compliance.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "Submitting for certification is optional and only required to get listed on the public Integrations directory; it is not needed to develop with the API or share the integration with users.",
+      "ev": [
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Todoist requires OAuth scopes to be comma-separated in authorization requests rather than standard space-separated strings.",
+      "ev": [
+        "S6",
+        "S8"
+      ],
+      "unsure": true
+    },
+    {
+      "text": "Todoist also supports Dynamic Client Registration and OAuth Client ID Metadata Documents, permitting zero-credential registration patterns.",
+      "ev": [
+        "S1",
+        "S9"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft code to initiate the OAuth authorization flow and exchange authorization codes for access tokens.",
+    "Parse and construct API requests using REST or /sync endpoints to create, read, update, and complete tasks.",
+    "Handle token refresh and revocation calls."
+  ],
+  "you_must": [
+    "Log in to the Todoist App Management Console.",
+    "Register the application and specify the redirect URL.",
+    "Copy the Client ID and Client Secret into your secret manager or environment variables."
+  ],
+  "blockers": [
+    {
+      "text": "Developer portal login page requires interactive user authentication.",
+      "ev": [
+        "A1"
+      ],
+      "unsure": false,
+      "fix": "Sign in directly at https://app.todoist.com/auth/login using your browser."
+    }
+  ],
+  "open_questions": [
+    "What is the maximum token limit or undocumented user cap for uncertified apps that triggers the API error 'Invalid Application Status'?",
+    "Does Todoist require refresh token rotation when issuing access tokens, or do access tokens remain long-lived?"
+  ],
+  "slug": "todoist",
+  "input": "Todoist",
+  "generated_at": "2026-12-05T18:27:47.939Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://developer.todoist.com/appconsole.html",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://developer.todoist.com/api/v1/",
+      "title": "Todoist API",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://developers.googleblog.com/get-smart-about-preparing-your-app-for-oauth-verification/",
+      "title": "Get smart about preparing your app for OAuth verification - Google Developers Blog",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.todoist.com/security",
+      "title": "Security Policy: Todoist",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 3909,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.cloud.cdata.com/en/Data-Sources/APIP-Todoist",
+      "title": "Todoist - CData",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://www.todoist.com/help/todoist/integrations/market-your-todoist-integration-B6C5sCKkn",
+      "title": "Market your Todoist integration",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 7273,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://github.com/VBA-tools/VBA-Web/wiki/Todoist-API",
+      "title": "Todoist API · VBA-tools/VBA-Web Wiki · GitHub",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 3066,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://developers.frontegg.com/agen-for-work/connectors/marketplace/todoist",
+      "title": "Todoist integration",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 9045,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://docs.superhuman.com/packs/build/latest/connectors/tutorials/build/oauth/",
+      "title": "Learn to authenticate with an API using OAuth2 - Superhuman Plugins SDK",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 13336,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://docs.formal.ai/docs/guides/core-concepts/connectors/mcp-servers/todoist",
+      "title": "Todoist - Formal Documentation",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://automatisch.io/docs/apps/todoist/connection",
+      "title": "Todoist | Automatisch Docs",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 894,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://app.todoist.com/app/settings/integrations/app-management",
+      "title": "Todoist",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 146,
+      "accessed_at": "2026-12-05T18:27:38.393Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://developer.todoist.com/appconsole.html",
+      "final_url": "https://app.todoist.com/auth/login?success_page=%2Fapp%2Fsettings%2Fintegrations%2Fapp-management",
+      "title": "Log in to Todoist",
+      "login_wall": true,
+      "observation": "Opened https://developer.todoist.com/appconsole.html → landed on https://app.todoist.com/auth/login?… (“Log in to Todoist”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Headings: Todoist couldn't load the required files. | Welcome back!. Buttons/links: Log in.",
+      "shot": "todoist-mxaqvvhr-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:27:26.547Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "2 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "app_name": "OneDrive",
+  "company": "Microsoft",
+  "supports_oauth": "yes",
+  "difficulty": 3,
+  "band": "self-serve",
+  "one_liner": "Standard delegated OneDrive scopes (like Files.Read and Files.ReadWrite) do not require a central app approval process from Microsoft, but reaching enterprise users requires completing Publisher Verification through the Microsoft AI Cloud Partner Program.",
+  "tiers": [
+    {
+      "text": "Personal account sandboxed app folder access allows the app to read and write only inside its dedicated app folder without seeing any other files.",
+      "ev": [
+        "S3",
+        "S9"
+      ],
+      "unsure": false,
+      "use_case": "Sandboxed dedicated folder access (Personal OneDrive only)",
+      "scopes": "Files.ReadWrite.AppFolder",
+      "access": "self-serve"
+    },
+    {
+      "text": "Delegated permissions to read or write files accessible by the signed-in user across personal and enterprise accounts do not require tenant admin consent out of the box, though enterprise tenant consent policies may restrict unverified publishers.",
+      "ev": [
+        "S1",
+        "S3",
+        "S4",
+        "S7",
+        "S8"
+      ],
+      "unsure": false,
+      "use_case": "Read and write user OneDrive files on their behalf",
+      "scopes": "Files.Read, Files.ReadWrite, Files.Read.All, Files.ReadWrite.All, offline_access",
+      "access": "self-serve"
+    },
+    {
+      "text": "Application permissions allow an app to read or write all files across entire site collections and drives without any signed-in user present, strictly requiring tenant administrator consent.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false,
+      "use_case": "Daemon/App-only access to all files across the organization",
+      "scopes": "Files.Read.All (Application), Files.ReadWrite.All (Application)",
+      "access": "review required"
+    }
+  ],
+  "headline_tier": "Read and write user OneDrive files on their behalf",
+  "hands_on_min": 60,
+  "hands_on_max": 180,
+  "wait_min_days": 0,
+  "wait_max_days": 5,
+  "wait_basis": {
+    "text": "No wait time is required for personal Microsoft accounts or self-testing. However, if your agent serves enterprise Microsoft 365 tenants, completing Publisher Verification requires a verified Microsoft AI Cloud Partner Program (CPP) account, which typically takes several business days to verify company identity.",
+    "ev": [
+      "S4",
+      "S5",
+      "S7"
+    ],
+    "unsure": true
+  },
+  "next_step": "Sign into the Microsoft Entra admin center with a work or school account and register a new multi-tenant application.",
+  "steps": [
+    {
+      "text": "Sign in to Microsoft Entra admin center and create an app registration with the supported account type set to multitenant and personal accounts.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Register application in Entra admin center",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Generate and securely store a client secret under Certificates & secrets, and configure your OAuth redirect URI.",
+      "ev": [
+        "S1",
+        "S10"
+      ],
+      "unsure": false,
+      "title": "Configure credentials and redirect URIs",
+      "owner": "you",
+      "minutes": 15
+    },
+    {
+      "text": "Configure Microsoft Graph delegated permissions (e.g., Files.Read, Files.ReadWrite, offline_access) in the API permissions tab.",
+      "ev": [
+        "S1",
+        "S3"
+      ],
+      "unsure": false,
+      "title": "Configure Microsoft Graph delegated scopes",
+      "owner": "agent",
+      "minutes": 15
+    },
+    {
+      "text": "Set up the app's publisher domain under Branding & properties using a verified domain associated with your Entra tenant.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Configure branding and publisher domain",
+      "owner": "you",
+      "minutes": 20
+    },
+    {
+      "text": "Enroll your legal business entity in the Microsoft AI Cloud Partner Program (CPP) to acquire a verified Partner One ID.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": true,
+      "title": "Complete Partner Center business verification",
+      "owner": "you",
+      "minutes": 45
+    },
+    {
+      "text": "Wait for Microsoft Partner Center to verify your organization identity credentials.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": true,
+      "title": "Partner Center identity verification wait",
+      "owner": "wait",
+      "minutes": 0
+    },
+    {
+      "text": "Enter your Partner One ID under Branding & properties in the App Registration portal to mark the app as Publisher Verified.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "title": "Link Partner One ID to app registration",
+      "owner": "you",
+      "minutes": 10
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Microsoft Entra work or school account with Application Administrator or Cloud Application Administrator role to register and configure apps.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A verified publisher domain that is not *.onmicrosoft.com and matches the domain used in the Partner Center account.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "A verified Microsoft AI Cloud Partner Program (CPP) Partner global account (PGA) Partner One ID for Publisher Verification.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Agreement to the Microsoft Identity Platform for Developers Terms of Use and multi-factor authentication on the admin user.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false
+    }
+  ],
+  "nuances": [
+    {
+      "text": "The sandboxed scope Files.ReadWrite.AppFolder only functions on personal Microsoft accounts and cannot be used for Microsoft 365 work/school accounts.",
+      "ev": [
+        "S3",
+        "S9"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Since November 2020, end users in enterprise tenants are blocked from consenting to unverified multitenant apps requesting scopes beyond basic profile read under default risk-based consent settings.",
+      "ev": [
+        "S4",
+        "S7",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Delegated scopes like Files.Read and Files.ReadWrite do not strictly require tenant admin consent by default in Microsoft Graph, but enterprise administrators can enforce policies that restrict them.",
+      "ev": [
+        "S3",
+        "S8"
+      ],
+      "unsure": false
+    },
+    {
+      "text": "Application permissions (app roles) bypass user context completely and always require an administrator to grant tenant-wide admin consent.",
+      "ev": [
+        "S3",
+        "S6"
+      ],
+      "unsure": false
+    }
+  ],
+  "agent_can": [
+    "Draft Microsoft Graph OAuth URL construction with authorization code grant and PKCE parameters.",
+    "Formulate Microsoft Graph REST calls for Drive and DriveItem endpoints (/me/drive, /me/drives).",
+    "Monitor token refresh routines using the offline_access scope and refresh token exchanges."
+  ],
+  "you_must": [
+    "Sign in to the Microsoft Entra admin center through authentication and MFA challenges.",
+    "Configure DNS TXT verification records to bind a custom domain to the Entra tenant.",
+    "Submit company registration documentation and legal entity details to the Microsoft AI Cloud Partner Program.",
+    "Associate the verified Partner One ID with the Entra App Registration."
+  ],
+  "blockers": [
+    {
+      "text": "Enterprise users are blocked with an unverified publisher warning or admin consent error when trying to consent to an unverified app.",
+      "ev": [
+        "S4",
+        "S7"
+      ],
+      "unsure": false,
+      "fix": "Complete Publisher Verification by associating a verified Microsoft AI Cloud Partner Program account with the Entra app registration."
+    },
+    {
+      "text": "Publisher verification fails because the publisher domain does not match the Partner Center account email domain or is an onmicrosoft.com domain.",
+      "ev": [
+        "S4",
+        "S5"
+      ],
+      "unsure": false,
+      "fix": "Configure a custom DNS-verified domain in your Entra tenant and ensure it matches your Partner Center registration domain."
+    }
+  ],
+  "open_questions": [
+    "Does Microsoft charge or require active partner competencies in the Microsoft AI Cloud Partner Program for new organizations just completing basic identity verification?",
+    "What specific external validation documents does Microsoft Partner Center demand from non-US entities to complete Partner Global Account verification?"
+  ],
+  "slug": "onedrive",
+  "input": "OneDrive",
+  "generated_at": "2026-12-05T18:17:45.263Z",
+  "mode": "library",
+  "model": "gemini-3.8-flash (search) + gemini-3.8-flash (writing)",
+  "developer_portal_url": "https://entra.microsoft.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/RegisteredApps",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://learn.microsoft.com/en-us/graph/auth-v2-user",
+      "title": "Get access on behalf of a user - Microsoft Graph | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S2",
+      "url": "https://learn.microsoft.com/en-us/graph/api/resources/onedrive?view=graph-rest-1.0",
+      "title": "Working with files in Microsoft Graph - Microsoft Graph v1.0 | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5973,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S3",
+      "url": "https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/permissions_reference?view=odsp-graph-online",
+      "title": "Understanding OneDrive API permission scopes - OneDrive dev center | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 6293,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S4",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "title": "Publisher verification overview - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 8005,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S5",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+      "title": "Mark an app as publisher verified - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 4257,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S6",
+      "url": "https://www.opsinsecurity.com/blog/microsoft-graph-permissions",
+      "title": "Microsoft Graph Permissions: What Your AI Agents Can Reach",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S7",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/publisher-verification-and-app-consent-policies-are-now-generally-available/1257374",
+      "title": "Publisher verification and app consent policies are now generally available | Microsoft Community Hub",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 5873,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S8",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies",
+      "title": "Manage app consent policies - Microsoft Entra ID | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 14000,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S9",
+      "url": "https://community.n8n.io/t/can-you-restrict-which-files-a-onedrive-connection-has-access-to-i-dont-need-the-connection-to-have-full-access-to-all-the-files-in-my-onedrive-only-selected-folders/298719",
+      "title": "Can you restrict which files a OneDrive connection has access to? I don't need the connection to have full access to all the files in my onedrive only selected folders - Questions - n8n Community",
+      "ok": true,
+      "status": 200,
+      "official": false,
+      "chars": 4593,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S10",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-app-types",
+      "title": "Application types for the Microsoft identity platform - Microsoft identity platform | Microsoft Learn",
+      "ok": true,
+      "status": 200,
+      "official": true,
+      "chars": 9225,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    },
+    {
+      "id": "S11",
+      "url": "https://entra.microsoft.com/",
+      "title": "Microsoft Entra admin center",
+      "ok": false,
+      "status": 200,
+      "official": true,
+      "chars": 28,
+      "accessed_at": "2026-12-05T18:17:31.411Z"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "A1",
+      "url": "https://entra.microsoft.com/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/RegisteredApps",
+      "final_url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2F.default%20openid%20profile%20offline_access&redirect_uri=https%3A%2F%2Fentra.microsoft.com%2Fauth%2Flogin%2F&client-request-id=01a2476c-89a0-79a4-9890-87dd919e9aeb&response_mode=fragment&client_info=1&clidata=1&nonce=01a2476c-89a1-7261-a010-d729755d3ea7&state=eyJpZCI6IjAxYTI0NzZjLTg5YTEtNzE0OC1iYzc3LWNkZmY3ZjAyMWIwNSIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D&claims=%7B%22id_token%22%3A%7B%22signin_state%22%3A%7B%22essential%22%3Afalse%7D%2C%22login_hint%22%3A%7B%22essential%22%3Afalse%7D%7D%7D&x-client-SKU=msal.js.browser&x-client-VER=5.18.0&response_type=code&code_challenge=84bDolxrS-NqV1HTXdTdvYqRt7CixPD6567SXmKmZhM&code_challenge_method=S256&site_id=501430&instance_aware=true",
+      "title": "Sign in to Microsoft Azure",
+      "login_wall": true,
+      "observation": "Opened https://entra.microsoft.com/ → landed on https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?… (“Sign in to Microsoft Azure”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: ....",
+      "shot": "onedrive-mxaqiq0s-1",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:17:12.717Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade",
+      "final_url": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?client_id=c44b4083-3bb0-49c1-b47d-974e53cbdf3c&scope=https%3A%2F%2Fmanagement.core.windows.net%2F%2F.default%20openid%20profile%20offline_access&redirect_uri=https%3A%2F%2Fentra.microsoft.com%2Fauth%2Flogin%2F&client-request-id=01a2476c-aa5f-7724-acbf-0ab6b97e54ac&response_mode=fragment&client_info=1&clidata=1&nonce=01a2476c-aa60-75e2-a7d2-f3460cae05cc&state=eyJpZCI6IjAxYTI0NzZjLWFhNjAtNzdkZS1iZDAzLWU4YTg4NjBlMjNjOSIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3D&claims=%7B%22id_token%22%3A%7B%22signin_state%22%3A%7B%22essential%22%3Afalse%7D%2C%22login_hint%22%3A%7B%22essential%22%3Afalse%7D%7D%7D&x-client-SKU=msal.js.browser&x-client-VER=5.18.0&response_type=code&code_challenge=o3e41e81ZgqTNhSfP4ejfsx0wsGP-a46XoE4SGZjsas&code_challenge_method=S256&site_id=501430&instance_aware=true",
+      "title": "Sign in to Microsoft Azure",
+      "login_wall": true,
+      "observation": "Opened https://entra.microsoft.com/ → landed on https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?… (“Sign in to Microsoft Azure”). A sign-in wall appeared; the agent stopped here (it never enters credentials). Buttons/links: ....",
+      "shot": "onedrive-mxaqiw04-2",
+      "via": "Browserbase (hosted Chrome)",
+      "at": "2026-12-05T18:17:20.831Z"
+    }
+  ],
+  "checks": {
+    "downgraded": 0,
+    "notes": [
+      "1 claim(s) cite the browser but were only partly seen there, so they are labelled by their docs instead of “tested”."
+    ]
+  }
+}

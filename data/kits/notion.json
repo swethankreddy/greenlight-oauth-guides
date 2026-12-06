@@ -1,0 +1,88 @@
+{
+  "portal_fields": [
+    {
+      "field": "Integration name / Application name",
+      "value": "{{YOUR_APP_NAME}}",
+      "note": ""
+    },
+    {
+      "field": "Associated workspace",
+      "value": "{{YOUR_DEVELOPMENT_WORKSPACE}}",
+      "note": "Select your development workspace"
+    },
+    {
+      "field": "Distribution",
+      "value": "Public",
+      "note": "Select OAuth / Public under distribution options"
+    },
+    {
+      "field": "Installation scope",
+      "value": "Any workspace",
+      "note": "Must be set to 'Any workspace' for general public access; cannot be changed later"
+    },
+    {
+      "field": "Redirect URIs",
+      "value": "https://{{YOUR_DOMAIN}}/oauth/callback",
+      "note": "Must be HTTPS"
+    },
+    {
+      "field": "Capabilities",
+      "value": "Read content, Update content, Insert content, user info",
+      "note": "Configured via toggles in the Configuration / Capabilities tab"
+    }
+  ],
+  "redirect_uris": [
+    "https://{{YOUR_DOMAIN}}/oauth/callback"
+  ],
+  "scopes": [
+    {
+      "scope": "Read content",
+      "purpose": "Allows the AI agent to read content from authorized user pages and databases",
+      "justification": "The application requires read access to extract text and data from pages selected by the user. This enables the AI agent to analyze content and answer queries based on workspace information. Only pages explicitly chosen during authorization will be accessed.",
+      "in_guide": true
+    },
+    {
+      "scope": "Update content",
+      "purpose": "Allows the AI agent to modify existing content in authorized pages and databases",
+      "justification": "The application requires update permissions to modify text, blocks, and database entries on behalf of the user. This enables the agent to apply automated updates to existing pages chosen by the user. Modifications are restricted to user-selected pages.",
+      "in_guide": true
+    },
+    {
+      "scope": "Insert content",
+      "purpose": "Allows the AI agent to create new pages, blocks, and database items",
+      "justification": "The application requires insert access to create new pages and append blocks to existing documents. This enables the AI agent to generate new documentation and database entries as directed by the user. Content is only added to explicitly shared locations.",
+      "in_guide": true
+    },
+    {
+      "scope": "user info",
+      "purpose": "Allows the AI agent to retrieve user identity details",
+      "justification": "The application requires user info capabilities to identify the authenticated user within their Notion workspace. This ensures actions and records created by the agent are properly mapped to the user. No extraneous user profile data is accessed.",
+      "in_guide": true
+    }
+  ],
+  "review_answers": [],
+  "demo_video_script": [],
+  "privacy_checklist": [],
+  "env": [
+    {
+      "name": "NOTION_CLIENT_ID",
+      "note": "OAuth Client ID extracted from the developer portal"
+    },
+    {
+      "name": "NOTION_CLIENT_SECRET",
+      "note": "OAuth Client Secret extracted from the developer portal"
+    },
+    {
+      "name": "NOTION_REDIRECT_URI",
+      "note": "Configured HTTPS OAuth redirect callback URI"
+    }
+  ],
+  "caveats": [
+    "The guide notes that Marketplace listing requires review [uncertain], but the headline tier (Public OAuth integration) does not require app review or Marketplace submission [sourced].",
+    "It is stated as uncertain whether Notion access tokens do not expire and whether the OAuth API omits a refresh token; verify token lifecycle behavior during implementation."
+  ],
+  "slug": "notion",
+  "generated_at": "2026-12-05T19:17:08.719Z",
+  "model": "gemini-3.8-flash",
+  "guide_generated_at": "2026-12-05T16:11:42.823Z"
+}
